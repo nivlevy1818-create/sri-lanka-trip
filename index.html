@@ -1239,11 +1239,11 @@ function renderPlan(){
     <div class="psec"><div class="pst"><i class="ti ti-bed"></i> איפה ישנים</div><div class="row"><select data-act="dbase" data-date="${s}" aria-label="איפה ישנים" style="flex:1"><option value="">לבחור מקום…</option>${BASES.map(id=>`<option value="${id}" ${d.base===id?'selected':''}>${esc(PI[id].n)}</option>`).join('')}</select>${b?`<button class="btn sm" data-act="fly" data-id="${b.id}" aria-label="במפה"><i class="ti ti-map-2"></i></button>`:''}</div></div>
     <div class="psec"><div class="row"><div class="pst grow"><i class="ti ti-camera"></i> תמונות וסרטונים</div>${ph.length?`<button class="btn sm" data-act="jedit" data-date="${s}">${ed?'סיום':'<i class="ti ti-trash"></i> מחיקה'}</button>`:''}</div>
       <div class="photos">${photos}${assets?`<label class="addph"><i class="ti ti-camera-plus" style="font-size:30px"></i>הוספה<input type="file" accept="image/*,video/*" multiple data-act="jphoto" data-date="${s}" hidden></label>`:''}</div></div>
-    <div class="psec"><div class="pst"><i class="ti ti-checklist"></i> מה עושים</div>
+    <div class="psec"><div class="pst"><i class="ti ti-checklist"></i> מה עשינו</div>
       ${(d.items||[]).map((it,k)=>`<div class="ditem"><input type="checkbox" class="ck" data-act="dtog" data-date="${s}" data-i="${k}" ${it.d?'checked':''} aria-label="בוצע"><span class="grow ${it.d?'done':''}">${it.p&&PI[it.p]?`<button class="plink" data-act="fly" data-id="${it.p}">${esc(it.t)}</button>`:esc(it.t)}</span><button class="x" data-act="ddel" data-date="${s}" data-i="${k}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
       <form class="row" data-act="dadd" data-date="${s}" style="margin-top:6px"><input name="t" placeholder="להוסיף משהו ליום הזה" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>
     <div class="psec"><div class="row"><div class="pst grow"><i class="ti ti-notebook"></i> יומן</div>${j.by&&(j.text||j.heart||j.sea)?`<span class="chip who w-${j.by}">${esc(nm(j.by))}</span>`:''}</div>
-      <textarea data-act="jtext" data-date="${s}" placeholder="משפט אחד על היום" rows="2">${esc(j.text||'')}</textarea>
+      <textarea data-act="jtext" data-date="${s}" placeholder="סיכום יומי - מה עברנו היום" rows="3">${esc(j.text||'')}</textarea>
       <textarea data-act="jheart" data-date="${s}" placeholder="רגע של לב פתוח" rows="2" style="margin-top:8px">${esc(j.heart||'')}</textarea>
       <div style="margin-top:12px"><div class="muted" style="font-size:15px;margin-bottom:6px">איך היה הים היום?</div>${waves}</div></div>
   </div>
@@ -1289,7 +1289,7 @@ const GUIDE=[
 'לחיצה על תמונה פותחת אותה בגדול. שם אפשר לדפדף, לשמור לטלפון, לפתוח, ולשנות לאיזה מקום היא שייכת.'],tip:'סרטונים: עד 32MB לסרטון. סרטון ארוך? קצרו אותו בטלפון לפני ההעלאה.'},
 {k:'journal',ic:'ti-compass',bg:'#FFB3A7',t:'לכתוב ביומן',go:'plan',s:[
 'נכנסים ל"יומן מסע". למעלה יש פס של כל הימים, והיום מסומן באדום. לוחצים על יום כדי לפתוח אותו.',
-'בחלק "יומן" כותבים משפט אחד על היום ורגע של לב פתוח.',
+'בחלק "יומן" כותבים סיכום יומי, מה עברנו היום, ורגע של לב פתוח.',
 'בוחרים איך היה הים: שטוח, קטן ונעים, טוב, אפי, גדול מדי, מבולגן, או שלא נכנסתם למים.',
 'הכל נשמר לבד. בסוף הטיול זה הופך לסיפור של כל המסע.'],tip:'עוברים בין ימים עם החצים ליד התאריך, או בהחלקה על הכרטיס.'},
 {k:'map',ic:'ti-map-2',bg:'#B7E59B',t:'המפה',go:'map',s:[
@@ -1304,7 +1304,7 @@ const GUIDE=[
 'לכל מקום יש "במפה", שמראה אותו על המפה, ו"ניווט בגוגל מפות".'],tip:null},
 {k:'plan',ic:'ti-route',bg:'#FFD45C',t:'לתכנן את המסלול',go:'plan',s:[
 'ב"יומן מסע" בוחרים יום, ובחלק "איפה ישנים" בוחרים את המקום.',
-'בחלק "מה עושים" מוסיפים דברים ליום, ומסמנים וי כשעשיתם.',
+'בחלק "מה עשינו" מוסיפים דברים ליום, ומסמנים וי כשעשיתם.',
 'כשבוחרים בסיס, הוא מתעדכן גם ב"איפה אנחנו במסע" בדף הבית.'],tip:'אפשר גם להוסיף מקום ליום ישר מהמפה, עם "הוספה ליום".'},
 {k:'flights',ic:'ti-plane',bg:'#8EE0D8',t:'טיסות',go:'flights',s:[
 'ביומן הטיסות יש את כל הטיסות, עם שעות, מושבים ומספר הזמנה.',
@@ -1366,11 +1366,11 @@ function renderGuide(){
     ['☀️','בבוקר','פותחים את "יומן מסע" ורואים מה מתוכנן היום ואיפה ישנים.','plan',''],
     ['🗺️','מחליטים לאן','במפה בוחרים סוג (גלישה, אוכל, טבע…), בוחרים מקום, ולוחצים "ניווט בגוגל מפות".','map',''],
     ['📸','במהלך היום','מצלמים? מעלים ליומן מסע. מישהו המליץ על משהו? רושמים בפתקים.','plan',''],
-    ['🌙','בערב','ביומן מסע כותבים משפט אחד על היום ובוחרים איך היה הים.','plan',''],
+    ['🌙','בערב','ביומן מסע כותבים סיכום יומי, מה עברנו היום, ובוחרים איך היה הים.','plan',''],
     ['📖','בסוף הטיול','יש לנו סיפור של כל המסע: תמונות, מקומות ורגעים. לכל החיים.','plan',''],
   ];
   const feats=[
-    ['🧭','יומן מסע','כל יום: איפה ישנים, מה עושים, תמונות ויומן','plan',''],
+    ['🧭','יומן מסע','כל יום: איפה ישנים, מה עשינו, תמונות ויומן','plan',''],
     ['🗺️','מפה','300 מקומות. "איפה אני?" מראה כמה רחוק','map',''],
     ['✨','אטרקציות','חיפוש, ומה הכי קרוב אליכם','places',''],
     ['✈️','טיסות','שעות, מושבים וסטטוס חי','flights',''],
@@ -1498,7 +1498,7 @@ function renderInfo(){
   <p class="muted" style="font-size:14px;margin:8px 0 0">באזור ווליגמה והדרום האפליקציות פחות זמינות. שמרו מספרים של נהגים וטוק־טוקים טובים ב״טלפונים שלנו״.</p></div>
 `+`
   <div class="panel"><h3><i class="ti ti-waves"></i> עונות הגלישה</h3><table class="info-t"><tr><th>איפה</th><th>עונה</th><th>בטיול שלנו</th></tr><tr><td>ווליגמה והדרום־מערב</td><td>נובמבר–מרץ</td><td class="ok">בעונה</td></tr><tr><td>ארוגם / טרינקומלי</td><td>מאי–ספטמבר</td><td class="no">לא בעונה</td></tr><tr><td>אוקטובר, אפריל</td><td>עונות מעבר</td><td class="muted">—</td></tr></table><p class="muted" style="font-size:14px;margin:8px 0 0">אוקטובר הוא החודש הכי גרוע. שייט לווייתנים במיריסה: בערך נובמבר–אפריל.</p><a class="btn sm" style="margin-top:8px" href="https://www.google.com/search?q=Weligama+surf+forecast" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> תחזית גלים לווליגמה</a></div>
-  <div class="panel"><h3><i class="ti ti-phone"></i> טלפונים שלנו</h3>
+  <div class="panel"><h3><i class="ti ti-phone"></i> רשימת טלפונים חשובים</h3>
   ${dbState==='on'&&got.con&&!cons.length?`<button class="btn hot" data-act="seed" data-k="con" style="margin:8px 0"><i class="ti ti-wand"></i> יצירת רשימת טלפונים</button>`:''}
   ${cons.map(c=>`<div class="row" style="padding:6px 0;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)"><input data-act="cset" data-id="${esc(c.id)}" data-f="n" value="${esc(c.n)}" aria-label="שם" style="flex:1 1 140px"><input data-act="cset" data-id="${esc(c.id)}" data-f="ph" value="${esc(c.ph)}" placeholder="מספר" inputmode="tel" dir="ltr" aria-label="מספר" style="flex:1 1 120px">${c.ph?`<a class="btn sm" href="https://wa.me/${esc(String(c.ph).replace(/\D/g,''))}" target="_blank" rel="noopener" aria-label="וואטסאפ"><i class="ti ti-brand-whatsapp"></i></a>`:''}<button class="x" data-act="cdel" data-id="${esc(c.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
   ${dbState==='on'?`<button class="btn sm" data-act="cadd" style="margin-top:10px"><i class="ti ti-plus"></i> טלפון חדש</button>`:''}</div>
