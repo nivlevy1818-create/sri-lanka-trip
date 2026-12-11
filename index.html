@@ -425,7 +425,9 @@ nav.tabs a[aria-current=page]{color:#1B1A2E;background:var(--sun);border:2px sol
 .stat{text-align:center;padding:14px 8px}
 .stat b{display:block;font-family:"Secular One",sans-serif;font-size:clamp(30px,6vw,44px);line-height:1;color:var(--coral)}
 .stat span{font-size:13px;color:var(--muted)}
-.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0;-webkit-overflow-scrolling:touch}
+.strip{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0;-webkit-overflow-scrolling:touch}
+.strip .dcard,.strip .dcard.rv{transform:none!important;opacity:1}
+.strip .dcard:hover,.strip .dcard:active{transform:none!important}
 .strip>*{flex:0 0 min(78%,250px);scroll-snap-align:start;min-width:0}
 .dcard{cursor:pointer;text-align:start;font:inherit;color:inherit;padding:14px}
 .dcard .dt{font-family:"Secular One",sans-serif;font-size:22px}
@@ -1059,7 +1061,7 @@ function renderTodayX(){
   const st=stages(),cur=Math.max(0,st.findIndex(x=>x.st==='now'));
   const visited=Object.values(PL).filter(x=>x.s==='done').length;
   const kmTot=Math.round(range().reduce((acc,s,i,a)=>{const d1=dayOf(s),d0=i?dayOf(a[i-1]):null;return acc+(d1&&d0&&PI[d1.base]&&PI[d0.base]?km(PI[d0.base],PI[d1.base])*1.3:0)},0));
-  const next=range().filter(s=>s>=(before?S.start:t)).slice(0,7);
+  const next=range().filter(s=>s>=(before?S.start:t));
   const jorge=me==='b'&&t<=S.start;
   $('#today-x').innerHTML=`${me==='b'?`<a class="panel pressable" href="#guide" style="background:#FFD45C;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit"><i class="ti ti-help-circle" style="font-size:40px"></i><div class="grow"><h3 style="margin:0">חורחה, איך משתמשים באתר?</h3><p style="margin:4px 0 0;font-size:15px">כל מה שצריך לדעת בשתי דקות. לוחצים כאן.</p></div><i class="ti ti-arrow-left" style="font-size:26px"></i></a>`:''}${jorge?jorgeHTML():''}${before&&!jorge?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-departure"></i> ממריאים בעוד</h3><span class="chip">EY 600 · נתב״ג</span></div><div class="cd" id="cd"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div></div>`:''}
   <div class="panel"><div class="row"><h3 class="grow">איפה אנחנו במסע</h3><span class="muted" style="font-size:14px">${before?'את האמצע נכתוב בדרך':inTrip?'שלב '+(cur+1)+' מתוך '+st.length:'המסע הושלם'}</span></div>
