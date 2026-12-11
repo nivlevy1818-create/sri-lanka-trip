@@ -383,12 +383,24 @@ const M={},L=[];let ready=false,loading=null;
 const snapCol=col=>({docs:Object.keys(M).filter(p=>p.startsWith(col+'/')&&!p.slice(col.length+1).includes('/')).map(p=>({id:p.slice(col.length+1),data:()=>M[p]})),metadata:{fromCache:false}});
 const snapDoc=p=>({exists:p in M,data:()=>M[p]});
 const fire=p=>L.forEach(l=>{if(l.doc?l.path===p:(p===null||(p.startsWith(l.path+'/')&&!p.slice(l.path.length+1).includes('/'))))l.cb(l.doc?snapDoc(l.path):snapCol(l.path))});
+async function fetchAll(){const got={};let from=0;for(;;){const {data,error}=await sb.from('docs').select('path,data').range(from,from+999);if(error)throw error;data.forEach(r=>got[r.path]=r.data);if(data.length<1000)break;from+=1000}
+  const changed=new Set();for(const p in M)if(!(p in got)){delete M[p];changed.add(p)}for(const p in got){if(JSON.stringify(M[p])!==JSON.stringify(got[p])){M[p]=got[p];changed.add(p)}}return changed}
+let chan=null;
+function subscribe(){
+  if(chan){try{sb.removeChannel(chan)}catch(e){}}
+  chan=sb.channel('lk-'+Math.random().toString(36).slice(2)).on('postgres_changes',{event:'*',schema:'public',table:'docs'},pl=>{
+    if(pl.eventType==='DELETE'){const p=pl.old&&pl.old.path;if(p&&p in M){delete M[p];fire(p)}}
+    else{const r=pl.new;if(JSON.stringify(M[r.path])!==JSON.stringify(r.data)){M[r.path]=r.data;fire(r.path)}}}).subscribe(st=>{
+      if(st==='SUBSCRIBED'&&ready)resync();
+      if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED')setTimeout(()=>{if(chan&&chan.state!=='joined')subscribe()},3000)});
+}
+async function resync(){try{const ch=await fetchAll();ch.forEach(p=>fire(p))}catch(e){}}
 async function load(){
-  let from=0;for(;;){const {data,error}=await sb.from('docs').select('path,data').range(from,from+999);if(error)throw error;data.forEach(r=>M[r.path]=r.data);if(data.length<1000)break;from+=1000}
+  subscribe();
+  await fetchAll();
   ready=true;L.forEach(l=>l.cb(l.doc?snapDoc(l.path):snapCol(l.path)));
-  sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},pl=>{
-    if(pl.eventType==='DELETE'){const p=pl.old&&pl.old.path;if(p){delete M[p];fire(p)}}
-    else{const r=pl.new;M[r.path]=r.data;fire(r.path)}}).subscribe();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!chan||chan.state!=='joined')subscribe();resync()}});
+  setInterval(()=>{if(document.visibilityState==='visible')resync()},60000);
 }
 const start=errcb=>{if(!loading)loading=load().catch(e=>{loading=null;errcb&&errcb(e)})};
 function listen(o,cb,err){L.push({...o,cb});start(err);if(ready)cb(o.doc?snapDoc(o.path):snapCol(o.path));return()=>{const i=L.findIndex(x=>x.cb===cb);if(i>=0)L.splice(i,1)}}
