@@ -45,7 +45,7 @@ textarea{min-height:70px;resize:vertical}
 .side a i{font-size:22px}
 .side a:hover{transform:translateX(-4px);border-color:var(--ink)}
 .side a[aria-current=page]{background:var(--sun);color:#1B1A2E;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.side .foot{margin-top:auto;font-size:13px;color:var(--muted);padding:8px}
+.side .foot{margin-top:auto;font-family:'Secular One',sans-serif;font-size:24px;font-weight:700;line-height:1.25;color:var(--ink);padding:12px 8px;text-align:center}
 #menu-btn,#scrim{display:none}
 @media(max-width:899px){
 .shell{grid-template-columns:minmax(0,1fr)}
@@ -221,10 +221,9 @@ body.menu-open #scrim{display:block}
 .dchip.on{background:var(--sun);transform:translateY(-2px)}
 .dchip.tod{outline:3px solid var(--coral);outline-offset:2px}
 .dchip .dotc{width:10px;height:10px}
-.seapick{display:flex;flex-wrap:wrap;gap:8px}
-.seapick button{font:inherit;color:inherit;cursor:pointer;border:2.5px solid var(--ink);border-radius:999px;background:var(--panel);padding:7px 12px;display:flex;align-items:center;gap:6px;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
-.seapick button .e{font-size:20px;line-height:1}
-.seapick button.on{font-weight:700;transform:translateY(-1px);box-shadow:3px 3px 0 var(--ink)}
+.seapick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.seapick .btn{flex-direction:column;justify-content:center;min-height:72px;font-size:14px;text-align:center;padding:6px 4px;line-height:1.2}
+@media (max-width:700px){.seapick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .catl h3{display:flex;align-items:center;gap:6px;font-size:20px}
 .catl-list{display:grid;gap:8px;max-height:520px;overflow:auto;padding:2px}
 .catl-it{display:flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;background:var(--panel)}
@@ -1208,8 +1207,8 @@ function renderPlan(){
   h+=`<div class="dstrip" id="dstrip" role="tablist" aria-label="בחירת יום">${days.map((x,k)=>{const dd=dayOf(x)||{},bb=PI[dd.base],jj=JR[x]||{},has=(jj.photos||[]).length||jj.text||jj.heart||jj.sea,ll=dlabel(x);
     return `<button class="dchip ${x===s?'on':''} ${x===t?'tod':''}" role="tab" aria-selected="${x===s}" data-act="pday" data-day="${x}"><small>${ll.wd.replace('יום ','')}</small><b>${ll.dm}</b><span class="dotc ${bb?'r-'+bb.r:''}" style="${bb?'':'background:transparent;border-style:dashed'}"></span>${has?'<i class="ti ti-notebook" style="font-size:13px"></i>':'<i style="height:13px"></i>'}</button>`}).join('')}</div>`;
   const photos=ph.map((x,k)=>{const m=mItem(x),u=BLOB(m.id);return `<figure data-act="lb" data-date="${s}" data-k="${k}" style="cursor:zoom-in">${m.v?`<video src="${u}#t=0.1" muted playsinline preload="metadata"></video><span class="vbadge"><i class="ti ti-player-play"></i></span>`:`<img src="${u}" alt="תמונה מ${l.dm}" loading="lazy">`}${ed?`<button class="x" data-act="jdelph" data-date="${s}" data-k="${k}" aria-label="הסרה"><i class="ti ti-x"></i></button>`:''}</figure>`}).join('');
-  const SEAD=[['flat','🪞','שטוח כמו אגם','#E0F2FE'],['small','🌊','קטן ונעים','#CCFBF1'],['good','🏄','טוב! גלים כיפיים','#FDE68A'],['epic','🔥','אפי. יום החיים','#FDBA74'],['big','😱','גדול מדי','#FCA5A5'],['messy','🌪️','מבולגן עם רוח','#DDD6FE'],['dry','🏝️','לא נכנסנו למים','#E5E7EB']];
-  const waves=`<div class="seapick" role="group" aria-label="איך היה הים">${SEAD.map(o=>`<button class="${j.sea===o[0]?'on':''}" style="${j.sea===o[0]?'background:'+o[3]:''}" data-act="jsea" data-date="${s}" data-v="${o[0]}" aria-pressed="${j.sea===o[0]}"><span class="e">${o[1]}</span>${o[2]}</button>`).join('')}</div>`;
+  const SEAO=[...SEAL.map((x,k)=>[String(k+1),x[1],x[0],x[2]]),['dry','ti-beach','לא נכנסנו למים','#E5E7EB']];
+  const waves=`<div class="seapick" role="group" aria-label="איך היה הים">${SEAO.map(o=>`<button class="btn pressable ${j.sea===o[0]?'on':''}" style="${j.sea===o[0]?`background:${o[3]};color:#1B1A2E`:''}" data-act="jsea" data-date="${s}" data-v="${o[0]}" aria-pressed="${j.sea===o[0]}"><i class="ti ${o[1]}" style="font-size:24px"></i>${o[2]}</button>`).join('')}</div>`;
   h+=`<div class="panel pday" id="pday">
     <div class="row pnav"><button class="btn sm" data-act="pprev" ${i>0?'':'disabled'} aria-label="יום קודם"><i class="ti ti-chevron-right"></i></button>
       <div class="grow" style="text-align:center"><div class="disp" style="font-size:24px;line-height:1.1">${l.wd} ${l.dm}</div><div class="muted" style="font-size:14px">יום ${i+1} מתוך ${days.length}${s===t?' · <b style="color:var(--coral)">היום</b>':''}</div></div>
