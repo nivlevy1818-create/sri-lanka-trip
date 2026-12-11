@@ -283,6 +283,12 @@ body.menu-open #scrim{display:block}
 .ok{color:var(--leaf);font-weight:700}.no{color:var(--coral);font-weight:700}
 </style>
 <style>
+.gq2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gq2 button{all:unset;cursor:pointer;background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.gq2 button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.gq2 .ge{font-size:38px;line-height:1.1}
+.gq2 b{font-family:'Secular One',sans-serif;font-weight:400;font-size:19px}
+.gq2 span:last-child{font-size:14px;color:var(--muted);line-height:1.3}
 .gd{background:var(--panel);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .gd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font-family:'Secular One',sans-serif;font-size:19px}
 .gd summary::-webkit-details-marker{display:none}
@@ -395,6 +401,12 @@ nav.tabs a[aria-current=page]{color:#1B1A2E;background:var(--sun);border:2px sol
  .legend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.legend>*{flex:none}
  #presets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#presets>*{flex:none}
  .m-hide{display:none!important}
+ .fold:not(.open)>*:not(.fhd){display:none!important}
+ .fold>.fhd{cursor:pointer;position:relative;padding-inline-start:0;padding-inline-end:30px}
+ .fold>.fhd h3,.fold>h3.fhd{margin:0}
+ .fold>.fhd::after{content:'';position:absolute;inset-inline-end:4px;top:50%;width:10px;height:10px;border-inline-start:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-70%) rotate(-45deg);transition:transform .2s}
+ .fold.open>.fhd::after{transform:translateY(-30%) rotate(135deg)}
+ .fold:not(.open){padding-top:12px;padding-bottom:12px}
  .pcard .pd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .pcard .pd.open{display:block}
  .wrap{gap:16px}
@@ -1323,20 +1335,26 @@ const GQ=[
 ['ti-phone','מספר חשוב','אנשי קשר וחירום','info',''],
 ['ti-help-circle','משהו לא ברור','המדריך המלא למטה','',''],
 ];
+const GS=[
+['📸','צילמת משהו?','יומן מסע ← "הוספה"','plan',''],
+['🧭','יומן מסע','בוחרים יום, כותבים, בוחרים איך היה הים','plan',''],
+['🗺️','לאן הולכים?','מפה ← בוחרים סוג ← בוחרים מקום','map',''],
+['📍','איפה אני?','במפה, הכפתור הצהוב','map',''],
+['🚗','איך מגיעים?','לוחצים "ניווט בגוגל מפות"','map',''],
+['🍜','רעבים','מסעדות לידכם','map','rest'],
+['🌾','ללא גלוטן','רק מקומות מתאימים','map','gf'],
+['🏄','גלישה','כל השוברים','map','surf'],
+['✈️','טיסות','מתי טסים','flights',''],
+['🎒','ציוד','וי = ארוז','gear',''],
+['📝','פתקים','המלצות ששמעתם','lists',''],
+['🆘','קרה משהו?','ביטוח ומספרי חירום','info',''],
+];
 function renderGuide(){
-  const order=me==='b'?['jorge','photo','start','journal','map','places','gear','plan','flights','info']:['start','photo','journal','map','places','plan','flights','gear','jorge','info'];
-  const by=Object.fromEntries(GUIDE.map(g=>[g.k,g]));
   const jg=me==='b';
-  $('#guide-body').innerHTML=`<div class="bubble"><p style="margin:0">${jg?'חורחה, ':''}האתר הזה הוא החבר שלכם לכל הטיול: לאן ללכת, איפה לאכול, איך מגיעים, והיומן שנשאר לכם לתמיד. אין פה מה לשבור, הכל נשמר לבד.</p></div>
-  <h3 style="margin:6px 0 0">כל יום בטיול, 3 דברים</h3>
-  <div class="gday">
-    <div class="gs" style="background:#FFD45C"><b>☀️ בבוקר</b><span>פותחים <b style="font-size:16px">יומן מסע</b> ורואים מה היום. אין תוכנית? <b style="font-size:16px">מפה</b> ובוחרים מה בא לכם.</span><a class="btn sm" href="#plan">למסלול</a></div>
-    <div class="gs" style="background:#8EE0D8"><b>📸 במהלך היום</b><span>${jg?'צילמת? ב<b style="font-size:16px">יומן מסע</b> לוחצים "הוספה" בחלק התמונות.':'צילמתם? בדף הבית לוחצים <b style="font-size:16px">"צילמתי משהו"</b>.'} התמונה נכנסת ליומן ולמפה לבד.</span><a class="btn sm" href="#${jg?'plan':'today'}">${jg?'ליומן':'לדף הבית'}</a></div>
-    <div class="gs" style="background:#FFB3A7"><b>🌙 בערב</b><span>ביומן של היום: משפט אחד, רגע של לב פתוח, כמה גלים היה. דקה אחת.</span><a class="btn sm" href="#plan">ליומן</a></div>
-  </div>
-  <h3 style="margin:10px 0 0">מה צריך עכשיו? לוחצים וזה לוקח אתכם לשם</h3>
-  <div class="gq">${GQ.map(q=>jg&&q[1]==='צילמתי משהו'?['ti-camera-plus','צילמתי משהו','מעלים ביומן של היום','plan','']:q).map(q=>`<button data-act="gogo" data-v="${q[3]}" data-c="${q[4]}"><i class="ti ${q[0]}"></i><b>${q[1]}</b><span class="muted">${q[2]}</span></button>`).join('')}</div>
-  <h3 id="guide-full" style="margin:10px 0 0">המדריך המלא, לפי נושא</h3>`+order.map(k=>{const g=by[k];return `<details class="gd" ${jg&&k==='jorge'?'open':''}><summary><span class="gi" style="background:${g.bg}"><i class="ti ${g.ic}"></i></span>${g.t}</summary><div class="gb"><ol>${g.s.map(x=>`<li>${x}</li>`).join('')}</ol>${g.tip?`<div class="tip"><i class="ti ti-bulb"></i> ${g.tip}</div>`:''}<a class="btn sm sea" href="#${g.go}" style="margin-top:12px"><i class="ti ti-arrow-left"></i> קחו אותי לשם</a></div></details>`}).join('');
+  const list=jg?[['🌊','איך הים?','דף הבית ← לוחצים על מצב הים','today',''],...GS]:GS;
+  $('#guide-body').innerHTML=`<p style="margin:0 0 4px;font-size:18px">${jg?'חורחה, ':''}לוחצים על מה שצריך 👇</p>
+  <div class="gq2">${list.map(q=>`<button data-act="gogo" data-v="${q[3]}" data-c="${q[4]}"><span class="ge">${q[0]}</span><b>${q[1]}</b><span>${q[2]}</span></button>`).join('')}</div>
+  <p class="muted" style="text-align:center;margin:8px 0 0">הכל נשמר לבד. אי אפשר לשבור כלום 🙂</p>`;
 }
 function renderGear(){$('#gear-body').innerHTML=gearHTML(Object.values(ITEMS))}
 function renderLists(){
@@ -1423,6 +1441,7 @@ function renderPlaces(){
 }
 
 /* ---------- info ---------- */
+const OPENF={};
 function renderInfo(){
   const cons=Object.values(CON).sort((a,b)=>(a.o||0)-(b.o||0));
   const rate=+S.rate||108;
@@ -1461,6 +1480,7 @@ function renderInfo(){
   <div class="grid" style="gap:10px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label>כינוי ראשון<input data-act="sset" data-f="a" value="${esc(S.a)}"></label><label>כינוי שני<input data-act="sset" data-f="b" value="${esc(S.b)}"></label><label>נחיתה<input type="date" data-act="sset" data-f="start" value="${S.start}"></label><label>טיסה חזרה<input type="date" data-act="sset" data-f="end" value="${S.end}"></label></div>
   <p class="muted" style="font-size:14px;margin:10px 0 0">כל מי שיש לו את הקישור יכול לראות ולערוך. שלחו את הקישור רק למי שאתם רוצים.</p></div>`;
   $('#info-body').insertAdjacentHTML('beforeend',ins);
+  [...$('#info-body').children].forEach((p,i)=>{if(!p.classList||!p.classList.contains('panel'))return;const hd=p.firstElementChild;if(!hd)return;const key=hd.innerText.trim().slice(0,30);p.classList.add('fold');p.dataset.fk=key;hd.classList.add('fhd');if(OPENF[key]===undefined?i===0:OPENF[key])p.classList.add('open')});
 }
 
 /* ---------- router ---------- */
@@ -1543,6 +1563,7 @@ document.addEventListener('click',e=>{
   else if(a==='seed')seed(el.dataset.k,el);
 });
 document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.pcard .pd');if(d)d.classList.toggle('open')});
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.fold>.fhd');if(!h||e.target.closest('input,button,a,select,textarea,label'))return;if(!matchMedia('(max-width:700px)').matches)return;const p=h.parentElement;p.classList.toggle('open');OPENF[p.dataset.fk]=p.classList.contains('open')});
 document.addEventListener('change',async e=>{
   const el=e.target;const a=el.dataset&&el.dataset.act;if(!a)return;
   if(a==='dtog')saveDay(el.dataset.date,d=>{d.items[+el.dataset.i].d=el.checked}),R[view]();
