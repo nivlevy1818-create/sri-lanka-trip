@@ -221,6 +221,10 @@ body.menu-open #scrim{display:block}
 .dchip.on{background:var(--sun);transform:translateY(-2px)}
 .dchip.tod{outline:3px solid var(--coral);outline-offset:2px}
 .dchip .dotc{width:10px;height:10px}
+.seapick{display:flex;flex-wrap:wrap;gap:8px}
+.seapick button{font:inherit;color:inherit;cursor:pointer;border:2.5px solid var(--ink);border-radius:999px;background:var(--panel);padding:7px 12px;display:flex;align-items:center;gap:6px;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.seapick button .e{font-size:20px;line-height:1}
+.seapick button.on{font-weight:700;transform:translateY(-1px);box-shadow:3px 3px 0 var(--ink)}
 .catl h3{display:flex;align-items:center;gap:6px;font-size:20px}
 .catl-list{display:grid;gap:8px;max-height:520px;overflow:auto;padding:2px}
 .catl-it{display:flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;background:var(--panel)}
@@ -1201,10 +1205,11 @@ function renderPlan(){
   const s=PSEL,i=days.indexOf(s),d=dayOf(s)||{base:'',items:[]},b=PI[d.base],l=dlabel(s),j=JR[s]||{},ph=j.photos||[],ed=editJ===s;
   let h='';
   if(dbState==='on'&&got.days&&!Object.keys(DAYS).length)h+=`<div class="bubble"><p style="margin:0 0 10px">המסלול ריק ומחכה לכם.</p><button class="btn hot" data-act="seed" data-k="days"><i class="ti ti-plane"></i> הוספת הימים הקבועים</button></div>`;
-  h+=`<div class="dstrip" id="dstrip" role="tablist" aria-label="בחירת יום">${days.map((x,k)=>{const dd=dayOf(x)||{},bb=PI[dd.base],jj=JR[x]||{},has=(jj.photos||[]).length||jj.text||jj.heart||jj.wave,ll=dlabel(x);
+  h+=`<div class="dstrip" id="dstrip" role="tablist" aria-label="בחירת יום">${days.map((x,k)=>{const dd=dayOf(x)||{},bb=PI[dd.base],jj=JR[x]||{},has=(jj.photos||[]).length||jj.text||jj.heart||jj.sea,ll=dlabel(x);
     return `<button class="dchip ${x===s?'on':''} ${x===t?'tod':''}" role="tab" aria-selected="${x===s}" data-act="pday" data-day="${x}"><small>${ll.wd.replace('יום ','')}</small><b>${ll.dm}</b><span class="dotc ${bb?'r-'+bb.r:''}" style="${bb?'':'background:transparent;border-style:dashed'}"></span>${has?'<i class="ti ti-notebook" style="font-size:13px"></i>':'<i style="height:13px"></i>'}</button>`}).join('')}</div>`;
   const photos=ph.map((x,k)=>{const m=mItem(x),u=BLOB(m.id);return `<figure data-act="lb" data-date="${s}" data-k="${k}" style="cursor:zoom-in">${m.v?`<video src="${u}#t=0.1" muted playsinline preload="metadata"></video><span class="vbadge"><i class="ti ti-player-play"></i></span>`:`<img src="${u}" alt="תמונה מ${l.dm}" loading="lazy">`}${ed?`<button class="x" data-act="jdelph" data-date="${s}" data-k="${k}" aria-label="הסרה"><i class="ti ti-x"></i></button>`:''}</figure>`}).join('');
-  const waves=`<div class="waves" role="group" aria-label="כמה טוב היה הים">${[1,2,3,4,5].map(v=>`<button class="${v<=(j.wave||0)?'on':''}" data-act="jwave" data-date="${s}" data-v="${v}" aria-label="${v} גלים"><i class="ti ti-ripple"></i></button>`).join('')}</div>`;
+  const SEAD=[['flat','🪞','שטוח כמו אגם','#E0F2FE'],['small','🌊','קטן ונעים','#CCFBF1'],['good','🏄','טוב! גלים כיפיים','#FDE68A'],['epic','🔥','אפי. יום החיים','#FDBA74'],['big','😱','גדול מדי','#FCA5A5'],['messy','🌪️','מבולגן עם רוח','#DDD6FE'],['dry','🏝️','לא נכנסנו למים','#E5E7EB']];
+  const waves=`<div class="seapick" role="group" aria-label="איך היה הים">${SEAD.map(o=>`<button class="${j.sea===o[0]?'on':''}" style="${j.sea===o[0]?'background:'+o[3]:''}" data-act="jsea" data-date="${s}" data-v="${o[0]}" aria-pressed="${j.sea===o[0]}"><span class="e">${o[1]}</span>${o[2]}</button>`).join('')}</div>`;
   h+=`<div class="panel pday" id="pday">
     <div class="row pnav"><button class="btn sm" data-act="pprev" ${i>0?'':'disabled'} aria-label="יום קודם"><i class="ti ti-chevron-right"></i></button>
       <div class="grow" style="text-align:center"><div class="disp" style="font-size:24px;line-height:1.1">${l.wd} ${l.dm}</div><div class="muted" style="font-size:14px">יום ${i+1} מתוך ${days.length}${s===t?' · <b style="color:var(--coral)">היום</b>':''}</div></div>
@@ -1215,10 +1220,10 @@ function renderPlan(){
     <div class="psec"><div class="pst"><i class="ti ti-checklist"></i> מה עושים</div>
       ${(d.items||[]).map((it,k)=>`<div class="ditem"><input type="checkbox" class="ck" data-act="dtog" data-date="${s}" data-i="${k}" ${it.d?'checked':''} aria-label="בוצע"><span class="grow ${it.d?'done':''}">${it.p&&PI[it.p]?`<button class="plink" data-act="fly" data-id="${it.p}">${esc(it.t)}</button>`:esc(it.t)}</span><button class="x" data-act="ddel" data-date="${s}" data-i="${k}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
       <form class="row" data-act="dadd" data-date="${s}" style="margin-top:6px"><input name="t" placeholder="להוסיף משהו ליום הזה" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>
-    <div class="psec"><div class="row"><div class="pst grow"><i class="ti ti-notebook"></i> יומן</div>${j.by&&(j.text||j.heart||j.wave)?`<span class="chip who w-${j.by}">${esc(nm(j.by))}</span>`:''}</div>
+    <div class="psec"><div class="row"><div class="pst grow"><i class="ti ti-notebook"></i> יומן</div>${j.by&&(j.text||j.heart||j.sea)?`<span class="chip who w-${j.by}">${esc(nm(j.by))}</span>`:''}</div>
       <textarea data-act="jtext" data-date="${s}" placeholder="משפט אחד על היום" rows="2">${esc(j.text||'')}</textarea>
       <textarea data-act="jheart" data-date="${s}" placeholder="רגע של לב פתוח" rows="2" style="margin-top:8px">${esc(j.heart||'')}</textarea>
-      <div class="row" style="margin-top:8px"><span class="muted grow" style="font-size:15px">כמה טוב היה הים?</span>${waves}</div></div>
+      <div style="margin-top:12px"><div class="muted" style="font-size:15px;margin-bottom:6px">איך היה הים היום?</div>${waves}</div></div>
   </div>
   <details class="panel"><summary style="cursor:pointer;font-family:'Secular One',sans-serif;font-size:18px">כל הטיול במבט אחד</summary>
     <div style="margin-top:10px">${phasesHTML()}</div><div class="row" style="margin-top:10px;font-size:13px">${['south','hills','culture','west'].map(r=>`<span class="chip"><span class="dotc r-${r}"></span>${REG[r]}</span>`).join('')}</div>
@@ -1533,6 +1538,7 @@ document.addEventListener('click',e=>{
   else if(a==='cdel'){delete CON[el.dataset.id];put('contacts/'+el.dataset.id,null);renderInfo()}
   else if(a==='jedit'){editJ=editJ===el.dataset.date?null:el.dataset.date;R[view]()}
   else if(a==='jtoday'){editJ=today()<S.start?S.start:today()}
+  else if(a==='jsea'){const v=el.dataset.v;saveJ(el.dataset.date,j=>{j.sea=j.sea===v?'':v});R[view]()}
   else if(a==='jwave'){const v=+el.dataset.v;saveJ(el.dataset.date,j=>j.wave=j.wave===v?0:v);R[view]()}
   else if(a==='jdelph'){saveJ(el.dataset.date,j=>j.photos.splice(+el.dataset.k,1));R[view]()}
   else if(a==='seed')seed(el.dataset.k,el);
