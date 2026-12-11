@@ -318,7 +318,12 @@ body.menu-open #scrim{display:block}
 .gstep .gn{flex:none;width:40px;height:40px;border-radius:50%;background:#8EE0D8;border:2.5px solid var(--ink);display:grid;place-items:center;font-size:22px}
 .gstep .gt{flex:1;display:flex;flex-direction:column;gap:2px}.gstep .gt b{font-family:'Secular One',sans-serif;font-weight:400;font-size:19px}.gstep .gt span{font-size:15px;line-height:1.4}
 .gjorge{background:#CCFBF1;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.5}
-.gfeat{display:grid;gap:10px}
+.gfeat{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.gf{background:var(--panel);border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.gfh{display:flex;align-items:center;gap:10px}.gfh .ge{font-size:30px}.gfh b{font-family:'Secular One',sans-serif;font-weight:400;font-size:21px}
+.gf dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;line-height:1.45}
+.gf dt{font-weight:800;color:var(--coral);white-space:nowrap}.gf dd{margin:0}
+.gf .btn{align-self:flex-start;margin-top:4px}
 .gfeat button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--panel);border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:12px}
 .gfeat .ge{font-size:32px;flex:none}.gfeat .gt{flex:1;display:flex;flex-direction:column;gap:3px}.gfeat .gt b{font-family:'Secular One',sans-serif;font-weight:400;font-size:19px}.gfeat .gt span{font-size:15px;line-height:1.45}
 .chatlog{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
@@ -1439,14 +1444,36 @@ function renderGuide(){
     ['📖','בסוף הטיול','יש לנו סיפור של כל המסע: תמונות, מקומות ורגעים. לכל החיים.','plan',''],
   ];
   const feats=[
-    ['🧭','יומן מסע','הלב של האתר. בוחרים יום בפס למעלה, ובו: איפה ישנים, מה עשינו (עם וי), תמונות וסרטונים, סיכום יומי ואיך היה הים.','plan',''],
-    ['🗺️','מפה','300 מקומות על מפה אמיתית. לוחצים על סוג (גלישה, אוכל, טבע…) ומקבלים רשימה. "איפה אני?" מראה איפה אתם ומה רחוק.','map',''],
-    ['✨','אטרקציות','אותם מקומות כרשימה. מחפשים לפי שם, מסננים לפי אזור, ו"הכי קרוב אליי" ממיין לפי מרחק.','places',''],
-    ['✈️','טיסות','כל הטיסות שלנו עם שעות ומושבים, וכפתור לסטטוס חי של הטיסה.','flights',''],
-    ['🎒','ציוד','רשימת הציוד לפי תיקים. וי = ארוז. אפשר להוסיף, לשנות ולמחוק.','gear',''],
-    ['📝','רשימות','"חייבים לעשות" ו"פתקים והמלצות מהשטח": מישהו המליץ על מקום? רושמים כאן.','lists',''],
-    ['🆘','מידע שימושי','תחזית גלים לכל חוף, מחשבון שקל־רופי, מוניות, טלפונים חשובים, ביטוח PassportCard וגיבוי.','info',''],
+    ['🧭','יומן מסע','plan','',
+     'היומן של הטיול, יום אחרי יום.',
+     'לדעת מה עושים כל יום, ולשמור את כל הזיכרונות במקום אחד.',
+     'בוחרים יום בפס למעלה. בכל יום: איפה ישנים, מה עשינו, תמונות וסרטונים, סיכום יומי ואיך היה הים.'],
+    ['🗺️','מפה','map','',
+     'מפה אמיתית של סרי לנקה עם 300 מקומות שבחרנו בשבילנו.',
+     'לראות מה יש סביבנו ולהחליט לאן הולכים.',
+     'לוחצים על סוג (גלישה, אוכל, טבע…) ומקבלים רשימה עם הסבר. "איפה אני?" מראה איפה אתם וכמה כל מקום רחוק. לוחצים על מקום ← "ניווט בגוגל מפות".'],
+    ['✨','אטרקציות','places','',
+     'כל המקומות של המפה, כרשימה אחת.',
+     'כשרוצים לחפש משהו מסוים או לראות מה הכי קרוב.',
+     'כותבים בחיפוש (למשל "מפל"), מסננים לפי אזור, או לוחצים "הכי קרוב אליי".'],
+    ['✈️','טיסות','flights','',
+     'כל הטיסות שלנו על גלובוס.',
+     'לדעת מתי טסים, מאיזה טרמינל, ומה הסטטוס.',
+     'לוחצים על טיסה בציר ורואים את כל הפרטים. "סטטוס חי" מראה עיכובים.'],
+    ['🎒','ציוד','gear','',
+     'רשימת הציוד, מחולקת לתיקים.',
+     'לא לשכוח כלום, גם בדרך הביתה.',
+     'וי = ארוז. לוחצים על שם כדי לשנות, על הפח כדי למחוק, ו"להוסיף" לפריט חדש.'],
+    ['📝','רשימות','lists','',
+     'שתי רשימות: "חייבים לעשות" ו"פתקים והמלצות מהשטח".',
+     'כשמישהו ממליץ על מקום או שעולה לכם רעיון, שלא ילך לאיבוד.',
+     'כותבים בשורה ולוחצים +. וי כשעשיתם.'],
+    ['🆘','מידע שימושי','info','',
+     'כל הדברים המעשיים במקום אחד.',
+     'לבדוק גלים, להמיר כסף, להזמין מונית, ולמקרה שקורה משהו.',
+     'תחזית גלים לכל חוף, מחשבון רופי ← שקל, PickMe ו־Uber, טלפונים חשובים, ביטוח PassportCard וגיבוי.'],
   ];
+
 
   $('#guide-body').innerHTML=`
   <div class="gintro"><div class="ge">🏄‍♂️🇱🇰</div><h3>${jg?'חורחה, ':''}זה האתר של הטיול שלנו</h3><p>כל מה שצריך בטיול נמצא כאן, במקום אחד. משתמשים בו כל יום, מהנחיתה ועד הטיסה הביתה.</p><div class="gwhy"><span>🧭 לדעת מה עושים</span><span>📍 למצוא לאן ללכת</span><span>📸 לשמור את הזיכרונות</span></div></div>
@@ -1454,7 +1481,7 @@ function renderGuide(){
   <div class="gflow">${flow.map((f,i)=>`<button class="gstep" data-act="gogo" data-v="${f[3]}" data-c="${f[4]}"><span class="gn">${f[0]}</span><span class="gt"><b>${f[1]}</b><span>${f[2]}</span></span><i class="ti ti-chevron-left"></i></button>`).join('')}</div>
   ${jg?`<div class="gjorge"><b>🌊 עוד משהו אחד, חורחה:</b> עד שלויזו נוחת, בדף הבית אפשר לדווח לו איך הים. לחיצה אחת.</div>`:''}
   <h3 class="gh">מה יש באתר</h3>
-  <div class="gfeat">${feats.map(q=>`<button data-act="gogo" data-v="${q[3]}" data-c="${q[4]}"><span class="ge">${q[0]}</span><span class="gt"><b>${q[1]}</b><span>${q[2]}</span></span><i class="ti ti-chevron-left"></i></button>`).join('')}</div>
+  <div class="gfeat">${feats.map(q=>`<div class="gf"><div class="gfh"><span class="ge">${q[0]}</span><b>${q[1]}</b></div><dl><dt>מה זה?</dt><dd>${q[4]}</dd><dt>בשביל מה?</dt><dd>${q[5]}</dd><dt>איך?</dt><dd>${q[6]}</dd></dl><button class="btn sm sea" data-act="gogo" data-v="${q[2]}" data-c="${q[3]}">ל${q[1]} ←</button></div>`).join('')}</div>
   <h3 class="gh">יש לך שאלה? שאל אותי 💬</h3>
   <div class="panel gchat"><div id="chatlog" class="chatlog"><div class="cm bot">היי${jg?' חורחה':''}! אני העוזר של האתר. מה תרצה לדעת?</div></div>
   <div class="chatsug">${['איך מעלים תמונה?','איך מוצאים מסעדה ליד?','איפה רואים את הגלים?','מה עושים אם קרה משהו?'].map(q=>`<button data-act="askq" data-q="${q}">${q}</button>`).join('')}</div>
