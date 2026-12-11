@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>לויזו וחורחה כובשים את סרי לנקה</title>
+<meta name="claude:search" content="אתר טיול משותף לשני חברים לסרי לנקה בסגנון קומיקס: מפה מאוירת של האי עם מקומות גלישה, טבע ותרבות, מסלול יומי, רשימות ציוד ומשימות, מידע שימושי ויומן מסע עם תמונות. דומה לאפליקציית תכנון טיול או יומן מסע משותף.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+/* VOICE: a goofy comic book about two friends on a surf + soul trip, but the tool works first.
+   IDEA: a comic magazine issue: thick ink panels, halftone dots, speech bubbles, sticker badges.
+   PICTURE: the cover panel (sunset bay, two cartoon muscle surfers) and an illustrated island map.
+   COLOUR and TYPE: paper cream, ink navy, saffron sun, turquoise sea, coral punch; Secular One + Rubik.
+   LAYOUT: one column on phones with a bottom tab bar; wider panels side by side on desktop. */
+:root{color-scheme:light dark;--paper:light-dark(#FFF4DC,#15142A);--ink:light-dark(#1B1A2E,#FFF0D2);--panel:light-dark(#FFFFFF,#23223D);--soft:light-dark(#FFF9EC,#1C1B33);--muted:light-dark(#5E5A73,#BDB6D3);--sun:#FFC93C;--sea:#1FB5AD;--coral:#FF5A36;--grape:#7B4BD1;--leaf:#2E9E4F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.1px,transparent 1.5px) 0 0/14px 14px,var(--paper);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.disp{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,5vw,34px)}h3{font-size:20px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,14px)}
+.panel{background:var(--panel);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:16px}
+.btn{font:500 15px Rubik,sans-serif;color:var(--ink);background:var(--panel);border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn.hot{background:var(--sun);color:#1B1A2E}.btn.sea{background:var(--sea);color:#06201E}.btn.sm{min-height:36px;padding:5px 10px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{font:16px Rubik,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.chip{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500;background:var(--panel);white-space:nowrap}
+.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel);border-inline-end:3px solid var(--ink);padding:18px 12px;display:flex;flex-direction:column;gap:6px;z-index:25}
+.side .brand{font-family:"Secular One",sans-serif;font-size:22px;line-height:1.05;padding:6px 8px 14px;border-bottom:3px dashed color-mix(in srgb,var(--ink) 30%,transparent);margin-bottom:8px}
+.side .brand span{display:block;font-size:14px;color:var(--coral)}
+.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;border:2.5px solid transparent;min-height:46px;transition:transform .15s}
+.side a i{font-size:22px}
+.side a:hover{transform:translateX(-4px);border-color:var(--ink)}
+.side a[aria-current=page]{background:var(--sun);color:#1B1A2E;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.side .foot{margin-top:auto;font-size:13px;color:var(--muted);padding:8px}
+#menu-btn,#scrim{display:none}
+@media(max-width:899px){
+.shell{grid-template-columns:minmax(0,1fr)}
+.side{position:fixed;top:0;bottom:0;right:0;width:min(300px,84vw);height:auto;transform:translateX(105%);transition:transform .25s ease;box-shadow:-6px 0 0 var(--ink)}
+body.menu-open .side{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(10,8,30,.45);z-index:24}
+body.menu-open #scrim{display:block}
+#menu-btn{display:inline-flex}
+}
+@media(min-width:900px){nav.tabs{display:none!important}body{padding-bottom:20px}.toast{bottom:24px}}
+</style>
+<div class="shell">
+<aside class="side" id="side" aria-label="תפריט האתר">
+  <div class="brand">לויזו וחורחה<span>כובשים את סרי לנקה</span></div>
+  <a href="#today" data-v="today"><i class="ti ti-sun"></i>היום</a>
+  <a href="#flights" data-v="flights"><i class="ti ti-plane"></i>יומן טיסות</a>
+  <a href="#plan" data-v="plan"><i class="ti ti-route"></i>מסלול ויומן</a>
+  <a href="#map" data-v="map"><i class="ti ti-map-2"></i>מפה</a>
+  <a href="#places" data-v="places"><i class="ti ti-sparkles"></i>אטרקציות</a>
+  <a href="#gear" data-v="gear"><i class="ti ti-backpack"></i>ציוד</a>
+  <a href="#lists" data-v="lists"><i class="ti ti-checklist"></i>רשימות</a>
+  <a href="#info" data-v="info"><i class="ti ti-info-circle"></i>מידע שימושי</a>
+  <a href="#guide" data-v="guide"><i class="ti ti-help-circle"></i>מדריך לאתר</a>
+  <div class="foot">צ׳אקרה פתוחה, ליש קשור.</div>
+</aside>
+<div id="scrim" data-act="menu"></div>
+<div class="content">
+
+<style>
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.logo{font-family:"Secular One",sans-serif;font-size:19px;line-height:1.1}
+.logo b{display:block;font-size:13px;font-weight:400;color:var(--muted);font-family:Rubik,sans-serif}
+#sync{font-size:12px}
+.banner{margin-top:10px;border:2.5px dashed var(--coral);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--soft)}
+</style>
+<header class="wrap top">
+  <div class="row" style="gap:10px;flex-wrap:nowrap"><button id="menu-btn" class="btn sm" data-act="menu" aria-label="תפריט"><i class="ti ti-menu-2"></i></button></div>
+  <div class="row" style="gap:8px">
+    <span id="sync" class="chip"><i class="ti ti-cloud" aria-hidden="true"></i> מתחבר…</span>
+    <select id="me" aria-label="מי אני" style="width:auto;min-height:38px;padding:4px 8px"></select>
+  </div>
+</header>
+<div class="wrap" style="padding-top:0"><div id="banner" class="banner" hidden></div></div>
+
+<style>
+.cover{position:relative;overflow:hidden;padding:0;aspect-ratio:16/9;min-height:230px}
+.cover svg,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.title-burst{position:absolute;bottom:14px;right:12px;left:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none}
+.cover-edit{top:10px;bottom:auto!important}
+.cover{min-height:0!important;width:100%}
+.hero-title{font-size:clamp(38px,7.5vw,86px);line-height:1;text-align:center;margin:6px 0 0;text-wrap:balance}
+.title-burst h1{background:var(--sun);color:#1B1A2E;border:3px solid #1B1A2E;box-shadow:4px 4px 0 #1B1A2E;border-radius:12px;padding:6px 12px;font-size:clamp(20px,4.4vw,40px);transform:rotate(-1.5deg);max-width:70%}
+.sticker{background:var(--coral);color:#fff;border:3px solid #1B1A2E;border-radius:999px;padding:8px 12px;font-family:"Secular One",sans-serif;font-size:clamp(14px,2.6vw,20px);text-align:center;line-height:1.05;transform:rotate(6deg);box-shadow:3px 3px 0 #1B1A2E;white-space:nowrap}
+.cover-edit{position:absolute;bottom:10px;left:10px;pointer-events:auto}
+.bubble{position:relative;background:var(--panel);border:3px solid var(--ink);border-radius:20px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;bottom:-14px;right:34px;width:22px;height:22px;background:var(--panel);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) skew(10deg,10deg)}
+.big{font-family:"Secular One",sans-serif;font-size:clamp(44px,10vw,84px);line-height:.95}
+.todo-li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)}
+.todo-li:last-child{border-bottom:0}
+.ck{appearance:none;flex:none;width:26px;height:26px;min-height:26px;border:2.5px solid var(--ink);border-radius:8px;background:var(--panel);padding:0;margin-top:1px;cursor:pointer;display:grid;place-items:center}
+.ck:checked{background:var(--sea)}.ck:checked::after{content:"";width:8px;height:13px;border:solid #06201E;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.done{text-decoration:line-through;color:var(--muted)}
+.plink{color:inherit;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+</style>
+<main>
+<section id="v-today" class="wrap grid" style="gap:22px">
+  <h1 class="hero-title">לויזו וחורחה כובשים את סרי לנקה</h1>
+  <div class="panel cover" id="cover"></div>
+  <div id="cover-tools" class="row"></div>
+  <div id="today-x" class="grid" style="gap:22px"></div>
+  <div id="today-body" class="grid g2"></div>
+</section>
+
+<style>
+.mapbox{position:relative;padding:0;overflow:hidden;height:min(68vh,640px);min-height:380px;touch-action:none;background:var(--soft)}
+#map{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none;direction:ltr}
+.mapbox{background:light-dark(#9ADFE0,#123C47)!important}
+@media(max-width:600px){.logo b{display:none}}
+.tiltwrap{width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:50% 60%}
+.mapbox.tilt{background:linear-gradient(light-dark(#FFB86B,#2A1E4A),light-dark(#9ADFE0,#123C47) 45%)!important}
+.mapbox.tilt .tiltwrap{transform:perspective(1100px) rotateX(50deg) scale(1.45) translateY(-4%)}
+.m-ext{fill:light-dark(#5E8F3E,#22381D)}.m-ext2{fill:light-dark(#4B7A31,#1B2E17)}
+.mapbox.tilt .m-lbl{font-size:118%}
+#map:active{cursor:grabbing}
+.m-sea{fill:light-dark(#9ADFE0,#123C47)}.m-land{fill:light-dark(#F4E3A4,#3B3826);stroke:var(--ink);stroke-width:2.6px;stroke-linejoin:round}
+.m-h1{fill:light-dark(#CDE79B,#33452B)}.m-h2{fill:light-dark(#A8D47A,#3D5A33)}.m-h3{fill:light-dark(#86BD5C,#4B6E3E)}
+.m-park{fill:light-dark(#7CC27A,#2F5A35);fill-opacity:.55;stroke:light-dark(#2E7D45,#7CC27A);stroke-width:1.4px;stroke-dasharray:5 4}
+.m-rail{fill:none;stroke:var(--ink);stroke-width:2.2px;stroke-dasharray:7 5}.m-road{fill:none;stroke:light-dark(#E0533A,#FF8A6B);stroke-width:2.4px;stroke-linecap:round;stroke-linejoin:round}
+.m-river{fill:none;stroke:light-dark(#4AA8D8,#3B8DB8);stroke-width:1.8px}
+.m-grid{stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:1px}
+.m-lbl{font-family:"Secular One",sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#FFF4DC,#15142A);stroke-width:4px;stroke-linejoin:round}
+.m-sl{font-family:Rubik,sans-serif;font-style:italic;fill:light-dark(#21656B,#8FD8D8);font-size:15px}
+.m-season{fill:none;stroke-width:9px;stroke-linecap:round;opacity:.75}
+.pin{cursor:pointer}.pin .hit{fill:transparent}
+.pin.sel circle.dot{stroke-width:4px}
+.mctl{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:8px}
+.mctl .btn{width:44px;justify-content:center;padding:0;font-size:20px}
+.mpre{position:absolute;bottom:10px;right:10px;left:10px;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.mpre .btn{flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend button{cursor:pointer}.legend button[aria-pressed=false]{opacity:.38}
+.dotc{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.plist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.pcard{text-align:start;font:inherit;color:inherit;background:var(--panel);border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.pcard b{font-family:"Secular One",sans-serif;font-weight:400;font-size:17px}
+.pcard.flash{outline:4px solid var(--coral);outline-offset:3px}
+.st-want{background:light-dark(#FFF0B8,#4A3E12)}.st-done{background:light-dark(#C9F2E7,#173F38)}
+</style>
+<style>
+#ml{height:min(72vh,680px);min-height:420px;border-radius:13px}
+.mlwrap{padding:0;overflow:hidden;position:relative}
+.mk{display:flex;align-items:center;gap:5px;cursor:pointer;transform:translateY(-2px)}
+.mk i{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #1B1A2E,0 3px 8px rgba(0,0,0,.35);flex:none}
+.mk.town i{width:20px;height:20px;background:#1B1A2E!important}
+.mk span{font:700 13px Rubik,sans-serif;color:#1B1A2E;background:rgba(255,255,255,.92);border-radius:8px;padding:1px 6px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.mk.sel i{transform:scale(1.35)}.mk.lo span{display:none}.mk.sel span,.mk:hover span{display:inline}
+#mlload{position:absolute;inset:0;display:grid;place-items:center;background:var(--soft);font-weight:500;z-index:2}
+.maplibregl-ctrl-attrib{font-size:11px}
+.mmk{position:relative;width:48px;height:48px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px #1B1A2E,0 4px 12px rgba(0,0,0,.35);overflow:hidden;padding:0;cursor:pointer;background:#1B1A2E}
+.mmk img,.mmk video{width:100%;height:100%;object-fit:cover;display:block}
+.mmk b{position:absolute;top:-2px;left:-2px;background:var(--coral);color:#fff;font:700 12px Rubik,sans-serif;border-radius:999px;padding:1px 6px}
+</style>
+<section id="v-map" class="wrap grid" hidden>
+  <div class="row"><h2 class="grow">המפה</h2><span class="muted" style="font-size:14px">גוררים, עושים זום עד רמת הרחוב, לוחצים על נקודה</span></div>
+  <div class="panel mlwrap"><div id="ml" dir="ltr"></div><div id="mlload">טוען את המפה…</div></div>
+  <div class="row" id="presets"></div>
+  <div id="legend" class="legend"></div>
+  <p class="muted" style="margin:-6px 0 0;font-size:14px"><i class="ti ti-info-circle"></i> לחיצה על סוג מציגה במפה רק אותו, ולחיצה נוספת (או "הכל") מחזירה את כל הנקודות. לחיצה על נקודה במפה פותחת למטה כרטיס עם הסבר, ניווט, המסלול שלכם, הערות ותמונות מהמקום.</p>
+  <div id="pdetail"></div>
+  <div id="gm" class="grid"></div>
+</section>
+
+<section id="v-places" class="wrap grid" hidden>
+  <div class="row"><h2 class="grow">אטרקציות</h2><input id="psearch" placeholder="חיפוש: אלה, לווייתנים, גלישה…" style="max-width:320px"></div>
+  <div class="row" id="rfilter"></div>
+  <div id="plist" class="plist"></div>
+</section>
+
+<style>
+.flight{display:grid;gap:12px;position:relative;overflow:hidden}
+.flight::before{content:"";position:absolute;inset:0 auto 0 0;width:12px;background:repeating-linear-gradient(var(--coral) 0 10px,transparent 10px 20px)}
+.froute{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.froute .code{font-family:"Secular One",sans-serif;font-size:clamp(34px,7vw,52px);line-height:1}
+.fline{display:flex;align-items:center;gap:6px;color:var(--coral);font-size:26px}
+.fline::before,.fline::after{content:"";width:clamp(20px,6vw,70px);border-top:3px dashed var(--ink)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.fgrid label{font-size:13px;color:var(--muted)}
+</style>
+<section id="v-flights" class="wrap grid" hidden>
+  <div class="row"><h2 class="grow">יומן טיסות</h2><button class="btn hot" data-act="fadd"><i class="ti ti-plus"></i> טיסה חדשה</button></div>
+  <div id="flights-body" class="grid"></div>
+</section>
+
+<style>
+.phases{display:flex;height:22px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.phases span{flex:1;border-inline-start:1px solid rgba(0,0,0,.25)}
+.day{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}
+.dnum{font-family:"Secular One",sans-serif;font-size:30px;line-height:1;text-align:center;border:3px solid var(--ink);border-radius:12px;padding:8px 4px;box-shadow:3px 3px 0 var(--ink);color:#1B1A2E}
+.dnum small{display:block;font-family:Rubik,sans-serif;font-size:13px;margin-top:4px}
+.day.today .panel{outline:4px solid var(--coral);outline-offset:3px}
+.r-south{background:#FF8A5B}.r-hills{background:#7CCB6B}.r-culture{background:#B18CF0}.r-west{background:#C9C4D6}.r-east{background:#5BC6E8}.r-north{background:#E8C55B}
+.ditem{display:flex;gap:8px;align-items:center;padding:6px 0}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;min-width:36px;min-height:36px}
+@media(max-width:560px){.day{grid-template-columns:64px minmax(0,1fr);gap:10px}.dnum{font-size:24px}}
+</style>
+<section id="v-plan" class="wrap grid" hidden>
+  <div class="row"><h2 class="grow">המסלול והיומן</h2><span class="chip"><i class="ti ti-camera"></i> בכל יום: תוכנית, תמונות ויומן</span></div>
+  <div id="plan-body" class="grid"></div>
+</section>
+
+<style>
+.prog{height:16px;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--soft)}
+.prog i{display:block;height:100%;background:var(--sea)}
+.who{font-size:12px;cursor:pointer}
+.w-a{background:#FFD45C;color:#1B1A2E}.w-b{background:#8EE0D8;color:#06201E}.w-ab{background:var(--panel)}
+</style>
+<section id="v-gear" class="wrap grid" hidden>
+  <h2>ציוד</h2>
+  <div id="gear-body"></div>
+</section>
+<section id="v-lists" class="wrap grid" hidden>
+  <h2>רשימות</h2>
+  <div id="lists-body" class="grid g2"></div>
+</section>
+
+<style>
+.jday{display:grid;gap:12px}
+.jpart{margin-top:12px;padding-top:12px;border-top:2.5px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.photos figure{margin:0;position:relative;border:3px solid var(--ink);border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--soft)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos .x{position:absolute;top:2px;left:2px;background:var(--panel);border-radius:8px;min-width:30px;min-height:30px}
+.waves button{background:none;border:0;cursor:pointer;font-size:26px;color:var(--muted);padding:2px;min-width:40px;min-height:40px}
+.waves button.on{color:var(--sea)}
+.quote{font-family:"Secular One",sans-serif;font-size:20px;line-height:1.3}
+.heart{border-inline-start:5px solid var(--coral);padding-inline-start:10px}
+</style>
+<section id="v-journal" class="wrap grid" hidden>
+  <div class="row"><h2 class="grow">יומן המסע</h2><span class="muted" style="font-size:14px">תמונה, משפט היום, הגל והרגע של הלב</span></div>
+  <div id="journal-body" class="grid"></div>
+</section>
+
+<style>
+.info-t{width:100%;border-collapse:collapse;font-size:15px}.info-t td,.info-t th{padding:7px 6px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent);text-align:start}
+.ok{color:var(--leaf);font-weight:700}.no{color:var(--coral);font-weight:700}
+</style>
+<style>
+.gd{background:var(--panel);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.gd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font-family:'Secular One',sans-serif;font-size:19px}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary .gi{width:42px;height:42px;border:2.5px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+.gd summary::after{content:'+';margin-inline-start:auto;font-size:26px;line-height:1}
+.gd[open] summary::after{content:'–'}
+.gd .gb{padding:0 16px 16px;border-top:2px dashed var(--ink)}
+.gd ol{margin:12px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+.gd li{line-height:1.55}
+.gday{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gday .gs{border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:6px}
+.gday .gs b{font-family:'Secular One',sans-serif;font-weight:400;font-size:20px}
+.gq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gq button{all:unset;cursor:pointer;background:var(--panel);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:12px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.35}
+.gq button i{font-size:26px}
+.gq button b{font-family:'Secular One',sans-serif;font-weight:400;font-size:17px}
+.gq button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.gd .tip{margin-top:12px;background:#FFF4C2;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-size:15px}
+</style>
+<section id="v-guide" class="wrap grid" hidden>
+  <h2>מדריך לאתר</h2>
+  <div id="guide-body" class="grid" style="gap:12px"></div>
+</section>
+<section id="v-info" class="wrap grid" hidden>
+  <h2>מידע שימושי</h2>
+  <div id="info-body" class="grid g2"></div>
+</section>
+</main>
+</div></div>
+
+<style>
+nav.tabs{position:fixed;bottom:0;right:0;left:0;z-index:20;background:var(--panel);border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{background:none;border:0;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);font-size:12px;font-weight:500;min-height:48px;justify-content:center;cursor:pointer}nav.tabs button i{font-size:23px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:500;padding:4px 0;border-radius:10px;min-height:48px;justify-content:center}
+nav.tabs a i{font-size:23px}
+nav.tabs a[aria-current=page]{color:#1B1A2E;background:var(--sun);border:2px solid var(--ink)}
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;z-index:30;font-size:14px;max-width:90vw}
+</style>
+<nav class="tabs" aria-label="ניווט">
+  <a href="#today" data-v="today"><i class="ti ti-sun"></i>היום</a>
+  <a href="#flights" data-v="flights"><i class="ti ti-plane"></i>טיסות</a>
+  <a href="#map" data-v="map"><i class="ti ti-map-2"></i>מפה</a>
+  <a href="#plan" data-v="plan"><i class="ti ti-notebook"></i>מסלול</a>
+  <button data-act="menu"><i class="ti ti-menu-2"></i>עוד</button>
+</nav>
+<div id="lb" hidden role="dialog" aria-label="צפייה בתמונות" style="position:fixed;inset:0;z-index:50;background:rgba(10,8,24,.94);display:flex;flex-direction:column">
+  <div class="row" style="padding:12px 14px;color:#fff"><span id="lb-cap" class="grow" style="font-weight:500"></span><button class="btn sm" id="lb-save" data-act="lbs"><i class="ti ti-download"></i> שמירה</button><a class="btn sm" id="lb-open" href="#" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> פתיחה</a><button class="btn sm" data-act="lbx" aria-label="סגירה"><i class="ti ti-x"></i></button></div>
+  <div id="lb-media" style="flex:1;display:grid;place-items:center;min-height:0;padding:8px"></div>
+  <div id="lb-loc" class="row" style="justify-content:center;color:#fff;padding:0 12px"></div>
+  <div class="row" style="justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom))"><button class="btn" id="lb-prev" data-act="lbp" aria-label="הבא"><i class="ti ti-chevron-right"></i></button><button class="btn" id="lb-next" data-act="lbn" aria-label="הקודם"><i class="ti ti-chevron-left"></i></button></div>
+</div>
+<style>#lb-media img,#lb-media video{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.photos figure video{width:100%;height:100%;object-fit:cover;display:block}
+.vbadge{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:34px;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}</style>
+<div id="gate" hidden style="position:fixed;inset:0;z-index:60;background:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.1px,transparent 1.5px) 0 0/14px 14px,var(--paper);display:grid;place-items:center;padding:24px">
+  <div id="gate-in" style="width:min(520px,100%);text-align:center"></div>
+</div>
+<style>#gate .big-btn{display:block;width:100%;font-family:"Secular One",sans-serif;font-size:clamp(26px,7vw,38px);padding:18px;margin-top:16px;min-height:80px;justify-content:center}
+#gate h1{font-size:clamp(40px,12vw,84px)}</style>
+<div id="toast" class="toast" hidden></div>
+<a id="fab" class="btn hot fab" href="#plan" data-act="jumptoday" hidden><i class="ti ti-target"></i> להיום</a>
+<style>
+/* interaction layer: live countdown, stage tracker, count-up stats, swipe strip, reveals, mobile sheet */
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.cd div{background:var(--soft);border:2.5px solid var(--ink);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.cd b{display:block;font-family:"Secular One",sans-serif;font-size:clamp(30px,8vw,54px);line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--muted)}
+.cd b.tick{animation:tick .35s ease}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.trk{display:flex;align-items:flex-start;gap:0;margin-top:14px}
+.trk .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:500;position:relative}
+.trk .st::before{content:"";position:absolute;top:19px;left:50%;width:100%;border-top:3px dashed color-mix(in srgb,var(--ink) 35%,transparent);z-index:0}
+.trk .st:first-child::before{display:none}
+.trk .st.ok::before,.trk .st.now::before{border-top-style:solid;border-color:var(--coral)}
+.trk .c{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:var(--panel);display:grid;place-items:center;z-index:1;font-size:19px}
+.trk .ok .c{background:var(--coral);color:#fff}.trk .now .c{background:var(--sun);color:#1B1A2E;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,.45)}50%{box-shadow:0 0 0 9px rgba(255,90,54,0)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{text-align:center;padding:14px 8px}
+.stat b{display:block;font-family:"Secular One",sans-serif;font-size:clamp(30px,6vw,44px);line-height:1;color:var(--coral)}
+.stat span{font-size:13px;color:var(--muted)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0;-webkit-overflow-scrolling:touch}
+.strip>*{flex:0 0 min(78%,250px);scroll-snap-align:start;min-width:0}
+.dcard{cursor:pointer;text-align:start;font:inherit;color:inherit;padding:14px}
+.dcard .dt{font-family:"Secular One",sans-serif;font-size:22px}
+.dcard ul{margin:6px 0 0;padding-inline-start:16px;font-size:14px}
+.dcard.today{background:var(--sun);color:#1B1A2E}
+.pressable{transition:transform .15s ease}.pressable:active{transform:scale(.97)}
+.hw{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(8px);animation:hw .7s ease forwards}
+@keyframes hw{to{opacity:1;transform:none;filter:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.fab{position:fixed;left:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:19;border-radius:999px}
+@media(min-width:900px){.fab{bottom:24px}}
+@media(max-width:600px){
+ .wrap{padding:12px 12px}
+ h2{font-size:26px}
+ .panel{padding:14px;border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cd{gap:6px}.cd div{padding:8px 2px}
+ .trk .st span{font-size:11px}.trk .c{width:34px;height:34px;font-size:16px}.trk .st::before{top:16px}
+ #ml{height:62vh;min-height:360px}
+ #pdetail.on{position:fixed;right:0;left:0;bottom:0;z-index:30;max-height:72vh;overflow-y:auto;animation:sheet .3s ease}
+ #pdetail.on .panel{border-radius:22px 22px 0 0;box-shadow:0 -6px 0 var(--ink);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ #pdetail.on .panel::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--muted);margin:-4px auto 10px;opacity:.5}
+ .day{grid-template-columns:56px minmax(0,1fr);gap:8px}.dnum{font-size:20px;padding:6px 2px}
+ .plist{grid-template-columns:minmax(0,1fr)}
+ #rfilter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+ #rfilter>*{flex:none}
+ .legend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.legend>*{flex:none}
+ #presets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#presets>*{flex:none}
+}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.hw,.rv{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
+</style>
+
+
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<script src="lib/supabase.js"></script>
+<script>
+(function(){
+const SB_URL='https://wldwahybvuecefavzfdz.supabase.co',SB_KEY='sb_publishable_jN8yyal31ehWe1ljEKD0MA_WPnBhKhU';
+let code='';try{code=localStorage.getItem('lk-code')||''}catch(e){}
+const sb=supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-trip-code':code}},auth:{persistSession:false}});
+window.SBX={sb,url:SB_URL,code};
+window.BLOB=id=>SB_URL+'/storage/v1/object/public/media/'+encodeURIComponent(id);
+const M={},L=[];let ready=false,loading=null;
+const snapCol=col=>({docs:Object.keys(M).filter(p=>p.startsWith(col+'/')&&!p.slice(col.length+1).includes('/')).map(p=>({id:p.slice(col.length+1),data:()=>M[p]})),metadata:{fromCache:false}});
+const snapDoc=p=>({exists:p in M,data:()=>M[p]});
+const fire=p=>L.forEach(l=>{if(l.doc?l.path===p:(p===null||(p.startsWith(l.path+'/')&&!p.slice(l.path.length+1).includes('/'))))l.cb(l.doc?snapDoc(l.path):snapCol(l.path))});
+async function load(){
+  let from=0;for(;;){const {data,error}=await sb.from('docs').select('path,data').range(from,from+999);if(error)throw error;data.forEach(r=>M[r.path]=r.data);if(data.length<1000)break;from+=1000}
+  ready=true;L.forEach(l=>l.cb(l.doc?snapDoc(l.path):snapCol(l.path)));
+  sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},pl=>{
+    if(pl.eventType==='DELETE'){const p=pl.old&&pl.old.path;if(p){delete M[p];fire(p)}}
+    else{const r=pl.new;M[r.path]=r.data;fire(r.path)}}).subscribe();
+}
+const start=errcb=>{if(!loading)loading=load().catch(e=>{loading=null;errcb&&errcb(e)})};
+function listen(o,cb,err){L.push({...o,cb});start(err);if(ready)cb(o.doc?snapDoc(o.path):snapCol(o.path));return()=>{const i=L.findIndex(x=>x.cb===cb);if(i>=0)L.splice(i,1)}}
+const db={
+  collection:path=>({onSnapshot:(cb,err)=>listen({path},cb,err)}),
+  doc:path=>({
+    onSnapshot:(cb,err)=>listen({path,doc:true},cb,err),
+    set:async data=>{const prev=M[path];M[path]=data;fire(path);const {error}=await sb.from('docs').upsert({path,data,updated_at:new Date().toISOString()});if(error){if(prev===undefined)delete M[path];else M[path]=prev;fire(path);const e=new Error(error.message);e.code=error.code==='42501'||/row-level/.test(error.message)?'nocode':'fail';throw e}},
+    delete:async()=>{const prev=M[path];delete M[path];fire(path);const {error}=await sb.from('docs').delete().eq('path',path);if(error){if(prev!==undefined)M[path]=prev;fire(path);const e=new Error(error.message);e.code='nocode';throw e}},
+  })
+};
+const assets={upload:async blob=>{const ext=(blob.type.split('/')[1]||'bin').split(';')[0].replace('jpeg','jpg').replace('quicktime','mov');const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.'+ext;const {error}=await sb.storage.from('media').upload(id,blob,{contentType:blob.type||undefined,upsert:false});if(error){throw new Error(/row-level|Unauthorized|403/.test(error.message)?'צריך את קוד הטיול כדי להעלות':'ההעלאה נכשלה: '+error.message)}return {id}}};
+const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+window.claude={use:async n=>n==='db'?db:n==='assets'?(code?assets:null):n==='downloads'?downloads:null};
+window.checkCode=async c=>{const t=supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-trip-code':c}},auth:{persistSession:false}});const {data,error}=await t.rpc('check_code');return !error&&data===true};
+})();
+</script>
+<script src="lib/maplibre-gl.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const CATS={town:['עיירות','#1B1A2E','ti-building-community'],surf:['גלישה','#FF5A36','ti-ripple'],sea:['ים ומים','#2F80ED','ti-swimming'],hike:['טבע וטיולים','#2E9E4F','ti-trekking'],view:['תצפיות','#E84393','ti-binoculars'],culture:['תרבות','#7B4BD1','ti-building-monument'],wild:['ספארי','#D9921C','ti-paw'],prac:['מעשי','#6B6B7B','ti-info-square'],food:['בתי קפה וברים','#C2410C','ti-coffee'],rest:['מסעדות מומלצות','#B91C1C','ti-tools-kitchen-2'],school:['גלישה: בתי ספר ומחנות','#0E7490','ti-ripple'],gf:['ללא גלוטן','#15803D','ti-wheat-off'],train:['תחנות רכבת','#374151','ti-train']};
+const REG={south:'החוף הדרומי',hills:'ההרים',culture:'המשולש התרבותי',west:'מערב',east:'החוף המזרחי',north:'הצפון'};
+const P=[
+['cmb','שדה התעופה (CMB)','Bandaranaike International Airport',7.1808,79.8841,'prac','west',1,'נחיתה. בשדה יש סים של Dialog באולם הנוסעים הנכנסים וכספומטים. משם לוקחים נהג או מונית לדרום, בערך 2.5–3 שעות לוליגמה.'],
+['colombo','קולומבו','Colombo',6.9271,79.8612,'town','west',1,'עיר גדולה לכל דבר. בורחים ממנה ישר לדרום.'],
+['weligama','ווליגמה','Weligama',5.9745,80.4296,'town','south',1,'הבסיס: מפרץ ארוך עם גל רך ועקבי, מלא בבתי ספר לגלישה, הוסטלים ובתי קפה. כל השאר במרחק טוק־טוק.'],
+['welbeach','חוף הגלישה של ווליגמה','Weligama Beach',5.9722,80.4365,'surf','south',2,'שובר חוף חולי, מושלם למתחילים ולמשתפרים. השכרת גלשנים לאורך כל החוף.',['בבוקר מוקדם הים הכי נקי']],
+['freedive','צלילה חופשית וצלילה','Weligama Bay Dive Center',5.9737,80.4170,'sea','south',2,'במרכז הצלילה של מפרץ ווליגמה (PADI) יש גם קורסים בצלילה חופשית. כדאי לבדוק עוד מועדונים לצלילה חופשית בעיר.',['טוב לימים בלי גלים']],
+['icebath','אמבטיות קרח וריקברי','ice bath Weligama',5.9752,80.4318,'sea','south',3,'לחפש את המקום המדויק בעיר. אחרי יום גלישה ארוך.'],
+['taprobane','האי טפרובן','Taprobane Island',5.9707,80.4247,'view','south',3,'אי קטנטן עם וילה בתוך מפרץ ווליגמה. נוף קלאסי בשקיעה.'],
+['stilt','דייגי העמודים','Stilt fishermen Koggala',5.9867,80.3283,'culture','south',2,'הדייגים שיושבים על עמודים בתוך המים, באזור קוגאלה ואהנגמה. הכי יפה בזריחה או בשקיעה.',['חלקם מבקשים תשלום על צילום']],
+['ahangama','אהנגמה','Ahangama',5.9733,80.3687,'town','south',2,'הלב הטרנדי של החוף: בתי קפה, יוגה, חללי עבודה והרבה נוודים דיגיטליים. כמה שוברי ריף.'],
+['kabalana','קבלנה','Kabalana Beach',5.9693,80.3520,'surf','south',2,'חוף שקט עם שובר הריף The Rock. גל חזק, לבינוניים ומעלה.',['נעלי ריף']],
+['midigama','מידיגמה','Midigama',5.9617,80.3889,'surf','south',2,'שוברי ריף ופוינט (Lazy Left, Lazy Right, Rams) עם אווירה מקומית. לבינוניים ומתקדמים.'],
+['mirissa','מיריסה','Mirissa',5.9466,80.4586,'town','south',1,'חוף יפה עם חיי לילה, ונקודת היציאה לשייט לווייתנים.'],
+['whales','שייט לווייתנים','Mirissa Harbour',5.9488,80.4545,'sea','south',2,'לווייתנים כחולים, לווייתני זרע ודולפינים. העונה בערך מנובמבר עד אפריל, והשיא בדצמבר–מרץ. יוצאים מוקדם בבוקר לכמה שעות בים.',['להזמין מראש בדצמבר–ינואר','כדור נגד בחילה']],
+['coconut','גבעת הקוקוסים','Coconut Tree Hill Mirissa',5.9442,80.4547,'view','south',2,'גבעה קטנה עם עצי קוקוס מעל הים. תצפית ושקיעה מפורסמת.'],
+['hiriketiya','הירקטיה','Hiriketiya Beach',5.9625,80.7065,'surf','south',1,'מפרץ קטן בצורת פרסה בתוך ג׳ונגל, עם שובר חוף רך ושובר ריף בצד. שווה כמה ימים.'],
+['dondra','מגדלור דונדרה','Dondra Head Lighthouse',5.9210,80.5897,'view','south',3,'הנקודה הדרומית ביותר בסרי לנקה.'],
+['galle','מצודת גאלה','Galle Fort',6.0268,80.2170,'culture','south',1,'עיר הנמל ההיסטורית עם המצודה ההולנדית: סמטאות, חומות, בתי קפה ושקיעה על החומה. מתאים לטיול יום.'],
+['unawatuna','אונוואטונה','Unawatuna Beach',6.0090,80.2500,'sea','south',3,'חוף רגוע ליד גאלה עם שנורקלינג ואתרי צלילה. בסביבה גם Jungle Beach.'],
+['pagoda','פגודת השלום','Japanese Peace Pagoda Unawatuna',6.0183,80.2392,'view','south',3,'פגודה לבנה על הגבעה מעל גאלה. תצפית שקטה.'],
+['hikkaduwa','היקדואה','Hikkaduwa',6.1395,80.1063,'surf','south',3,'עיירת גלישה ותיקה, עם צבי ים בחוף. בדרך לגאלה.'],
+['rekawa','צבי ים ברקאווה','Rekawa Turtle Watch',6.0470,80.8530,'wild','south',3,'צפייה בלילה בצבי ים שמטילים ביצים, ליד טנגאלה.'],
+['boc','כספומט BOC ווליגמה','Bank of Ceylon Weligama',5.9748,80.4285,'prac','south',3,'כספומט של Bank of Ceylon.'],
+['welstation','תחנת הרכבת ווליגמה','Weligama Railway Station',5.9752,80.4263,'train','south',3,'קו החוף לגאלה ולקולומבו. נסיעה יפה לאורך הים.'],
+['ella','אלה','Ella',6.8667,81.0466,'town','hills',1,'כפר הרים ירוק וקריר בערבים, וכאן רוב הדברים המעניינים בהרים. מגיעים מהדרום במונית. לינה: מרכז העיר או Kirimetiya Road.'],
+['ninearch','גשר תשע הקשתות','Nine Arches Bridge',6.8768,81.0608,'view','hills',2,'Nine Arches Bridge: גשר רכבת מקושת בתוך הג׳ונגל. הכי שווה כשעוברת רכבת.',['לבדוק מתי עוברת רכבת']],
+['lap','ליטל אדמס פיק','Little Adam’s Peak',6.8662,81.0626,'hike','hills',2,'טיפוס קל עם נוף מטורף. מושלם לזריחה.'],
+['ellarock','אלה רוק','Ella Rock',6.8519,81.0420,'hike','hills',2,'הליכה ארוכה וקשה יותר מליטל אדמס, עם תצפית על כל העמק.',['לצאת מוקדם']],
+['ravana','מפלי ראוואנה','Ravana Falls',6.8410,81.0548,'hike','hills',3,'מפל גדול על הכביש מתחת לאלה. אפשר לעצור בדרך.'],
+['lipton','ליפטון סיט','Lipton’s Seat',6.7873,80.9932,'view','hills',3,'תצפית מעל מטעי התה ליד הפוטלה, בערך שעה עד שעה וחצי מאלה. הכי יפה בזריחה.'],
+['nildiya','נילדיה פוקונה','Nil Diya Pokuna',6.8331,81.0659,'hike','hills',2,'בריכה תת־קרקעית כחולה בתוך מערה, בערך 15 ק״מ מאלה. יורדים בחבלים עם מדריך.',['פנס ראש חובה','רק למי ששוחה טוב']],
+['train','תחנת הרכבת אלה (רכבת לקנדי)','Ella Railway Station',6.8758,81.0475,'train','hills',2,'נסיעת הרכבת הכי יפה בסרי לנקה: מטעי תה, מנהרות וגשרים, בערך 6–7 שעות. להזמין כרטיסים מראש.'],
+['nuwara','נוארה אליה','Nuwara Eliya',6.9497,80.7891,'town','hills',2,'עיירת התה הקרירה בין אלה לקנדי. לא חובה, אבל הרכבת עוצרת שם.'],
+['horton','הורטון פליינס','Horton Plains National Park',6.8020,80.8070,'hike','hills',3,'רמה עם הצוק World’s End. מגיעים מוקדם בבוקר, לפני העננים.'],
+['kandy','קנדי','Kandy',7.2906,80.6337,'town','hills',1,'הבירה התרבותית. בעיר עצמה יש פחות בשבילכם, אבל היא בסיס טוב ליציאה לטבע.'],
+['tooth','מקדש השן','Temple of the Tooth Kandy',7.2936,80.6413,'culture','hills',3,'המקדש החשוב בסרי לנקה, ליד האגם. צריך לבוש שמכסה כתפיים וברכיים.'],
+['knuckles','רכס נאקלס','Knuckles Mountain Range',7.4000,80.8000,'hike','hills',2,'רכס הרים פראי מצפון־מזרח לקנדי, עם טרקים של יום או עם לינה בטבע.'],
+['sigiriya','סיגיריה','Sigiriya Lion Rock',7.9570,80.7603,'culture','culture',1,'סלע האריה: מבצר עתיק על צוק ענק. מטפסים מוקדם, לפני החום.'],
+['pidurangala','פידורנגלה','Pidurangala Rock',7.9665,80.7570,'hike','culture',2,'הסלע שממול לסיגיריה, עם הנוף הכי טוב על סלע האריה. קלאסי לזריחה.'],
+['dambulla','מקדשי המערות בדמבולה','Dambulla Cave Temple',7.8567,80.6492,'culture','culture',2,'מקדשי מערות עם מאות פסלי בודהה, בערך 20 דקות מסיגיריה.'],
+['minneriya','ספארי פילים מינריה','Minneriya National Park',8.0333,80.8667,'wild','culture',2,'פארק פילים ליד סיגיריה. בחורף כדאי לשאול את נהגי הג׳יפים באיזה פארק הפילים עכשיו (מינריה, קאודולה או הורולו).'],
+['polonnaruwa','פולונארווה','Polonnaruwa',7.9403,81.0188,'culture','culture',3,'עיר מלכות עתיקה עם חורבות ופסלים. טוב לסיבוב באופניים.'],
+['anuradhapura','אנורדהפורה','Anuradhapura',8.3114,80.4037,'culture','culture',3,'העיר העתיקה הגדולה של המשולש התרבותי.'],
+['yala','ספארי יאלה','Yala National Park',6.3728,81.5200,'wild','south',2,'הספארי המפורסם, עם סיכוי טוב לנמרים. יוצאים בג׳יפ בזריחה.'],
+['udawalawe','ספארי אודאוואלאווה','Udawalawe National Park',6.4740,80.8990,'wild','hills',2,'פארק עם עדרי פילים. נוח לעצור בו בדרך מהדרום לאלה.'],
+['arugam','ארוגם ביי','Arugam Bay',6.8406,81.8361,'surf','east',1,'בירת הגלישה של המזרח, אבל העונה שם מאי–ספטמבר. בטיול שלכם היא לא בעונה.'],
+['trinco','טרינקומלי','Trincomalee',8.5874,81.2152,'sea','east',2,'חופים לבנים ושנורקלינג. העונה מאי–ספטמבר.'],
+['jaffna','ג׳פנה','Jaffna',9.6615,80.0255,'culture','north',2,'הצפון הטמילי, עם תרבות ואוכל אחרים לגמרי. רחוק, אז לטיול הבא.']
+
+,['marsh','מרשמלו','Marshmallows surf Ahangama',5.9727,80.3640,'surf','south',2,'ריף עמוק ורך, הגלים "רכים" כמו שהשם אומר. מעולה לגלשנים גדולים ולמי שעובר מחוף לריף.',['מתאים למשתפרים']]
+,['sticks','סטיקס','Sticks surf Ahangama',5.9715,80.3590,'surf','south',2,'שמאליות תלולות על ריף רדוד, ליד דייגי העמודים. לבינוניים ומעלה.',['להגיע עם שחר, פחות עמוס']]
+,['gasstation','גז סטיישן','Gas Station surf Ahangama',5.9736,80.3725,'surf','south',3,'פיקים לבינוניים בצד הדרומי של אהנגמה, משתנים עם הגאות.']
+,['devils','דביל׳ס איילנד','Devil’s Island surf Goviyapana',5.9668,80.3830,'surf','south',3,'שובר ריף בגוביאפנה, בין אהנגמה למידיגמה.']
+,['lazyleft','לייזי לפט','Lazy Left Midigama',5.9608,80.3885,'surf','south',2,'שמאלית רגועה מול צומת מגדל השעון של מידיגמה. הכי טוב בשפל.']
+,['lazyright','לייזי רייט','Lazy Right Midigama',5.9604,80.3872,'surf','south',2,'ימנית רגועה ליד לייזי לפט, ידידותית למשתפרים.']
+,['rams','ראמס','Rams surf Midigama',5.9615,80.3925,'surf','south',2,'קירות ארוכים לשני הכיוונים וחביות מדי פעם. מחזיק גלים גדולים. ליד מלון ראמס.',['למנוסים כשגדול']]
+,['coconuts','קוקונאטס','Coconuts surf Midigama',5.9630,80.3985,'surf','south',2,'שובר לבינוניים, עם משחק קריקט של המקומיים בשקיעה על הדשא שמול החוף.']
+,['plantations','פלנטיישנס','Plantations surf Midigama',5.9640,80.4010,'surf','south',3,'צמוד לקוקונאטס, בקצה המזרחי של מידיגמה. יש שם בית ספר וחנות גלישה.']
+,['junglew','ג׳ונגל ביץ׳ ווליגמה','Jungle Beach Weligama',5.9658,80.4120,'surf','south',3,'בפאתי ווליגמה, שקט יותר מהמפרץ. הגל נשבר בערך 100 מטר מהחוף.']
+,['mirissasurf','הגלישה של מיריסה','Mirissa surf point',5.9447,80.4612,'surf','south',2,'ריף ימני בקצה המזרחי של חוף מיריסה, לבינוניים.']
+,['madiha','מדיהה','Madiha Beach Matara',5.9405,80.5105,'surf','south',3,'חוף גלישה שקט בין מיריסה למטרה.']
+,['dewata','דווטה','Dewata Beach Galle',6.0165,80.2290,'surf','south',3,'חוף למתחילים ליד גאלה, עם בתי ספר לגלישה.']
+,['talalla','טלאלה','Talalla Beach',5.9535,80.6500,'sea','south',3,'מפרץ ארוך ושקט ליד הירקטיה, טוב לשחייה ולמנוחה.']
+,['secretbeach','החוף הסודי של מיריסה','Secret Beach Mirissa',5.9415,80.4690,'sea','south',2,'מפרץ קטן מעבר לפינה של החוף הראשי. שקט יותר, עם שחייה ושנורקלינג בין צבי ים.']
+,['parrotrock','פארוט רוק','Parrot Rock Mirissa',5.9446,80.4572,'view','south',3,'סלע קטן בתוך המים בחוף מיריסה, נקודת תצפית בשקיעה.']
+,['polhena','פולהנה','Polhena Beach Matara',5.9380,80.5180,'sea','south',2,'חוף שמוגן בריף, עם מים רדודים ורגועים. שנורקלינג עם צבי ים.',['להביא או לשכור ציוד שנורקל']]
+,['junglebu','ג׳ונגל ביץ׳ אונוואטונה','Jungle Beach Unawatuna',6.0215,80.2380,'sea','south',2,'חוף זהוב מוקף ג׳ונגל מתחת לפגודת השלום. קצת נסתר.']
+,['wijaya','ויג׳איה ביץ׳ (הנדנדה)','Wijaya Beach Dalawella',6.0030,80.2680,'sea','south',3,'החוף עם נדנדת העץ המפורסמת מעל המים, ליד דלוולה.']
+,['koggalalake','אגם קוגאלה','Koggala Lake boat tour',5.9960,80.3300,'wild','south',3,'שייט בין איים קטנים באגם, ציפורים ומקדש על אי.']
+,['kosgoda','מרכז צבי הים בקוסגודה','Kosgoda Sea Turtle Conservation Project',6.3460,80.0270,'wild','south',3,'מרכז לשימור צבי ים, עם בקיעות ושחרור לים. בדרך מקולומבו לגאלה.']
+,['bluebeach','בלו ביץ׳ איילנד','Blue Beach Island Nilwella',5.9620,80.7225,'sea','south',2,'אי קטן שמחובר לחוף ברצועת חול. הולכים אליו ברגל ומשנרקלים.']
+,['hummanaya','חור הנשיפה הומנאיה','Hummanaya Blow Hole',5.9838,80.7400,'view','south',2,'חור נשיפה שהמים פורצים ממנו לגובה של עשרות מטרים. 10–15 דקות מדיקוולה.']
+,['silentbeach','סיילנט ביץ׳','Silent Beach Tangalle',5.9985,80.7745,'sea','south',3,'מפרץ חול מוקף דקלים וסלעים ליד טנגאלה.']
+,['tangalle','טנגאלה','Tangalle',6.0240,80.7950,'town','south',2,'עיירת חוף רגועה מזרחית להירקטיה. פחות גלישה ויותר חופים שקטים.']
+,['wewurukannala','מקדש הבודהה הגדול','Wewurukannala Vihara Dickwella',5.9858,80.6915,'culture','south',3,'מקדש עם פסל בודהה ענק ליד דיקוולה.']
+,['mulkirigala','מקדש הסלע מולקיריגלה','Mulkirigala Rock Temple',6.1190,80.7360,'culture','south',3,'מקדש מערות על צוק, טיפוס במדרגות ונוף.']
+,['paravi','פראווי דווה','Paravi Duwa Temple Matara',5.9437,80.5463,'culture','south',3,'מקדש על אי קטן במטרה שמגיעים אליו בגשר.']
+,['gallelight','המגדלור של גאלה','Galle Lighthouse',6.0245,80.2195,'view','south',3,'המגדלור בתוך המצודה, עם חוף שחייה קטן לידו.']
+,['mask','מוזיאון המסכות','Ariyapala Mask Museum Ambalangoda',6.2380,80.0560,'culture','south',3,'מסכות עץ מסורתיות של הדרום, בדרך לגאלה.']
+,['bundala','ספארי בונדלה','Bundala National Park',6.1990,81.2380,'wild','south',3,'שמורת ציפורים ולגונות ליד יאלה, פחות עמוסה.']
+,['etc','בית המעבר לפילים','Elephant Transit Home Udawalawe',6.4180,80.8880,'wild','hills',3,'מקום שמגדל פילים יתומים ומשחרר אותם לטבע. רואים את ההאכלה.']
+,['negombo','נגומבו','Negombo',7.2160,79.8360,'town','west',2,'עיירת חוף 20 דקות מהשדה. אופציה טובה ללילה האחרון לפני הטיסה של 04:00.',['לילה אחרון ליד השדה']]
+,['galleface','גאלה פייס','Galle Face Green Colombo',6.9230,79.8450,'view','west',3,'טיילת ענקית מול הים בקולומבו, אוכל רחוב בשקיעה.']
+,['gangaramaya','מקדש גנגרמאיה','Gangaramaya Temple Colombo',6.9165,79.8565,'culture','west',3,'המקדש הכי מפורסם בקולומבו.']
+,['pettah','שוק פטה','Pettah Market Colombo',6.9365,79.8540,'culture','west',3,'השוק הצפוף והצבעוני של קולומבו.']
+,['diyaluma','מפלי דיאלומה','Diyaluma Falls',6.7310,81.0320,'hike','hills',2,'המפל השני בגובהו בסרי לנקה, עם בריכות טבעיות בראש המפל. בערך 40 ק״מ מאלה.',['לבוא בבוקר','בגד ים']]
+,['spice','אלה ספייס גרדן','Ella Spice Garden cooking class',6.8640,81.0510,'food','hills',3,'סדנת בישול סרי לנקי באלה.']
+,['zipline','פליינג ראוואנה','Flying Ravana Zip Line Ella',6.8660,81.0590,'hike','hills',3,'אומגה ארוכה מעל עמק התה ליד ליטל אדמס פיק.']
+,['dowa','מקדש הסלע דובה','Dowa Rock Temple',6.9220,81.0060,'culture','hills',3,'פסל בודהה חצוב בסלע, בין אלה לבנדרוולה.']
+,['buduruwagala','חריטות בודורוואגלה','Buduruwagala',6.6870,81.0860,'culture','hills',3,'פסלי בודהה עתיקים חצובים בצוק, ליד וולוואיה.']
+,['dambatenne','מפעל התה דמבטנה','Dambatenne Tea Factory',6.7930,81.0010,'culture','hills',3,'מפעל התה של ליפטון ליד ליפטון סיט. סיור במפעל.']
+,['haputale','הפוטלה','Haputale',6.7680,80.9590,'town','hills',3,'עיירה על רכס עם נוף פראי, שקטה מאלה.']
+,['bambarakanda','מפל במברקנדה','Bambarakanda Falls',6.7710,80.8280,'hike','hills',3,'המפל הגבוה בסרי לנקה.']
+,['gregory','אגם גרגורי','Gregory Lake Nuwara Eliya',6.9570,80.7810,'view','hills',3,'אגם במרכז נוארה אליה, עם סירות וטיילת.']
+,['hakgala','הגן הבוטני הקגלה','Hakgala Botanical Garden',6.9270,80.8210,'hike','hills',3,'גן בוטני הררי וקריר ליד נוארה אליה.']
+,['adamspeak','אדמס פיק (סרי פאדה)','Adam’s Peak Sri Pada',6.8096,80.4994,'hike','hills',2,'הר קדוש שמטפסים אליו בלילה כדי לראות זריחה מהפסגה. בדצמבר–מאי זו עונת העלייה לרגל.',['לצאת בערך ב־02:00','בגדים חמים']]
+,['sinharaja','יער הגשם סינהרג׳ה','Sinharaja Forest Reserve',6.4050,80.4280,'hike','hills',3,'יער הגשם הטרופי האחרון בסרי לנקה. טרקים עם מדריך.']
+,['peradeniya','הגן הבוטני פרדניה','Royal Botanic Gardens Peradeniya',7.2690,80.5960,'hike','hills',2,'הגן הבוטני הגדול בסרי לנקה, ממש ליד קנדי. ענק ויפה.',['להגיע מוקדם']]
+,['kandylake','אגם קנדי','Kandy Lake',7.2925,80.6430,'view','hills',3,'הליכה סביב האגם במרכז קנדי, ליד מקדש השן.']
+,['bahiravokanda','הבודהה הלבן של קנדי','Bahiravokanda Vihara Buddha Statue',7.2975,80.6290,'view','hills',3,'פסל בודהה לבן על גבעה, עם תצפית על כל קנדי.']
+,['teamuseum','מוזיאון התה','Ceylon Tea Museum Kandy',7.2650,80.6290,'culture','hills',3,'מוזיאון התה בהנטנה, ליד קנדי.']
+,['ambuluwawa','מגדל אמבולוואווה','Ambuluwawa Tower',7.1680,80.5470,'view','hills',2,'מגדל לבן ספירלי על הר עם נוף של 360 מעלות. לא לבעלי פחד גבהים.']
+,['udawattakele','יער אודוואטקלה','Udawattakele Forest Reserve',7.3000,80.6420,'hike','hills',3,'יער שמור על הגבעה שמעל קנדי. קופים וציפורים.']
+,['ritigala','ריטיגלה','Ritigala Forest Monastery',8.1100,80.6600,'hike','culture',3,'חורבות מנזר עתיק בתוך יער על הר, אווירה מיסטית.']
+,['kaudulla','ספארי קאודולה','Kaudulla National Park',8.1300,80.9000,'wild','culture',3,'עוד פארק פילים ליד סיגיריה. בחורף לפעמים הפילים כאן.']
+,['nomad','נומאד קפה','NOMAD Cafe Weligama',5.9727,80.4232,'food','south',2,'בית הקפה הכי מפורסם בווליגמה. ברנץ׳ מעולה, כולל שקשוקה.']
+,['kurumba','קורומבה ביי','Kurumba Bay Weligama',5.9728,80.4335,'food','south',2,'מתחם על החוף עם בתי קפה, ברים וחנויות. מקום טוב לדרינק אחרי גלישה.']
+,['ceylonsliders','סיילון סליידרס','Ceylon Sliders',5.9650,80.4075,'food','south',3,'מקום טרנדי עם וייב, בין אהנגמה לווליגמה.']
+,['moochies','מוצ׳יז','Moochie’s Weligama',5.9750,80.4280,'food','south',3,'גינה עם אוכל בריא ואווירה טובה בווליגמה.']
+,['cactus','קקטוס','Cactus Ahangama',5.9735,80.3700,'food','south',3,'בית קפה וברנץ׳ פופולרי באהנגמה.']
+,['blackhoney','בלאק הוני','Black Honey Cafe Ahangama',5.9738,80.3685,'food','south',3,'בית קפה אהוב באהנגמה.']
+,['uncles','הוטל דה אנקלס','Hotel de Uncles Ahangama',5.9732,80.3665,'food','south',3,'בר עם אווירה באהנגמה.']
+,['canteen','קנטין (סול אנד סרף)','Canteen by Soul & Surf Ahangama',5.9740,80.3630,'food','south',3,'קפה ובר של סול אנד סרף באהנגמה.']
+,['thilenis','תילני׳ס','Thileni’s Ahangama',5.9705,80.3600,'food','south',3,'מקום מומלץ לדרינקים בשקיעה באהנגמה.']
+,['smoke','סמוק אנד ביטרס','Smoke & Bitters Hiriketiya',5.9640,80.7055,'food','south',3,'מסעדה שנחשבת מהטובות בדרום, בהירקטיה.']
+,['zephyr','זפיר','Zephyr Ceylon Mirissa',5.9400,80.4950,'food','south',3,'מסעדה ובר על החוף בין מיריסה למטרה.']
+,['fort','תחנת קולומבו פורט','Colombo Fort Railway Station',6.9340,79.8501,'train','west',3,'התחנה המרכזית של קולומבו. משם יוצאים קו החוף לדרום וקו ההרים.']
+,['gallest','תחנת גאלה','Galle Railway Station',6.0330,80.2140,'train','south',3,'תחנת הרכבת של גאלה, ליד המצודה.']
+,['ahangamast','תחנת אהנגמה','Ahangama Railway Station',5.9740,80.3685,'train','south',3,'תחנה על קו החוף.']
+,['midigamast','תחנת מידיגמה','Midigama Railway Station',5.9620,80.3900,'train','south',3,'תחנה קטנה ממש ליד שוברי הגלישה.']
+,['matarast','תחנת מטרה','Matara Railway Station',5.9490,80.5420,'train','south',3,'סוף קו החוף. רכבות לקולומבו.']
+,['kandyst','תחנת קנדי','Kandy Railway Station',7.2910,80.6330,'train','hills',3,'התחנה של קנדי. ממנה ומפרדניה עוברת הרכבת לאלה.']
+,['nanuoya','תחנת ננו אויה','Nanu Oya Railway Station',6.9430,80.7400,'train','hills',3,'התחנה של נוארה אליה על קו ההרים.']
+,['haputalest','תחנת הפוטלה','Haputale Railway Station',6.7680,80.9580,'train','hills',3,'תחנה על הרכס בקו ההרים.']
+,['demodara','תחנת דמודרה (הלולאה)','Demodara Railway Station',6.9093,81.0567,'train','hills',3,'התחנה שבה הרכבת מסתובבת בלולאה מתחת לעצמה. אפשר ללכת על הפסים לגשר תשע הקשתות.']
+,['hospital','בית החולים מטרה','Matara General Hospital',5.9480,80.5370,'prac','south',3,'בית החולים הגדול באזור, למקרה הצורך.']
+,['keells','סופר קילס ווליגמה','Keells Super Weligama',5.9745,80.4300,'prac','south',3,'סופרמרקט מסודר בווליגמה.']
+
+,['dewmini','דווימיני רוטי שופ','No. 1 Dewmini Roti Shop Mirissa',5.9475,80.4545,'rest','south',2,'חנות הרוטי המקומית האגדית של מיריסה: רוטי, קוטו ואורז וקארי בזול.']
+,['dhanas','הקארי פוט של דהנה','Dhana’s Curry Pot Mirissa',5.9470,80.4585,'rest','south',3,'מזנון אורז וקארי סרי לנקי ביתי, יושבים על שולחנות פיקניק.']
+,['shadylane','שיידי ליין','Shady Lane Mirissa',5.9478,80.4565,'rest','south',2,'מקום טרנדי ליד הרחוב הראשי של מיריסה. מנות ענקיות ופיצה עם בסיס ללא גלוטן.',[],1]
+,['pettipetti','פטי פטי','Petti Petti Mirissa',5.9465,80.4650,'rest','south',3,'מסעדה מומלצת באזור מיריסה.']
+,['kaiyo','קאיו סושי בר','KAIYO Sushi Bar Weligama',5.9729,80.4337,'rest','south',3,'סושי וקוקטיילים יפניים־סרי לנקיים בקורומבה ביי.']
+,['locale','לוקאל','Locale Weligama',5.9731,80.4339,'rest','south',3,'פוקה וקערות אורז טריות בקורומבה ביי.']
+,['maru','מארו','MARU Weligama',5.9720,80.4315,'rest','south',3,'מסעדה בווליגמה עם אופציות ללא גלוטן.',[],1]
+,['churchst','צ׳רץ׳ סטריט סושיאל','Church Street Social Galle Fort',6.0283,80.2170,'rest','south',3,'מסעדה ובר בתוך מצודת גאלה.']
+,['pedlars','פדלרס אין','Pedlar’s Inn Cafe Galle Fort',6.0278,80.2172,'rest','south',3,'בית קפה ומסעדה מפורסמים בלב המצודה.']
+,['minutetuk','א מינט ביי טוק טוק','A Minute by Tuk Tuk Galle',6.0290,80.2190,'rest','south',3,'מסעדה עם נוף, בהשראת הטוק־טוק, ליד מצודת גאלה.']
+,['marshmellowcafe','מרשמלו קפה','MARSHMELLOW Cafe Ahangama',5.9737,80.3712,'food','south',3,'בית קפה עמוס ופופולרי באהנגמה, עם תפריט ללא גלוטן ייעודי.',[],1]
+,['rollingpin','רולינגפין','Rollingpin Ahangama',5.9745,80.3650,'food','south',3,'מאפייה ובית קפה באהנגמה, עם אופציות ללא גלוטן.',[],1]
+,['kirikopi','קירי קופי','Kiri Kopi Ella',6.8672,81.0455,'food','hills',3,'בית קפה נעים באלה, מכירים טוב את נושא הגלוטן.',[],1]
+,['rainbow','ריינבו קפה','Rainbow Cafe Ella',6.8700,81.0460,'rest','hills',3,'מסומן כידידותי לצליאקים. מנות טבעוניות וללא גלוטן.',[],1]
+,['cafechill','קפה צ׳יל','Cafe Chill Ella',6.8665,81.0470,'rest','hills',2,'המקום הכי מוכר באלה לאוכל ומוזיקה בערב. יש אופציות ללא גלוטן.',[],1]
+,['onelove','וואן לאב קפה','One Love Cafe Ella',6.8680,81.0480,'rest','hills',3,'פיצה ללא גלוטן מעולה, קוקטיילים ושולחן ביליארד.',[],1]
+,['buono','בואונו','Buono Kandy',7.2940,80.6370,'rest','hills',3,'פיצה ופסטה בקנדי, עם אופציות טבעוניות וללא גלוטן.',[],1]
+,['pastafactory','דה פסטה פקטורי','The Pasta Factory Galle',6.0285,80.2168,'rest','south',3,'פסטה במצודת גאלה, מסומנת כידידותית לצליאקים.',[],1]
+,['dumplings','דאמפלינגס קפה','Dumplings Cafe Galle',6.0290,80.2170,'food','south',3,'בית קפה ברחוב צ׳רץ׳ בגאלה, עם אופציות ללא גלוטן.',[],1]
+
+,['turtlepoint','טרטל פוינט','Turtle Point Mirissa',5.9452,80.4515,'sea','south',2,'החוף ליד גבעת הקוקוסים שבו משנרקלים עם צבי ים. שוכרים שם ציוד או יוצאים עם מדריך.',['בבוקר המים הכי שקטים']]
+,['thesurfer','דה סרפר','The Surfer Weligama',5.9705,80.417,'school','south',3,'מבית הספר הוותיקים בווליגמה, יותר מ־20 שנה. מעולה למתחילים.',[]]
+,['solidsurf','סוליד סרף אנד יוגה','Solid Surf and Yoga House Weligama',5.969,80.415,'school','south',3,'מחנה בגבעות מאחורי קייפ ווליגמה. הרבה גלישה ביום, עם ניתוח וידאו.',[]]
+,['luckys','לאקיס סרף קאמפ','Lucky’s Surf Camp Weligama',5.9735,80.4285,'school','south',3,'בית ספר ותיק שמנהל אותו חבר נבחרת הגלישה של סרי לנקה.',[]]
+,['elsewhere','אלסוור סרף','Elsewhere Surf Camp Weligama',5.9733,80.4295,'school','south',3,'מחנה גלישה בווליגמה, ליד לאקיס.',[]]
+,['surfersparadise','סרפרס פרדייס','Surfers Paradise Weligama',5.9712,80.4195,'school','south',3,'אופציה זולה לשיעורים ולינה בווליגמה.',[]]
+,['lapoint','לה־פוינט','Lapoint Surf Camp Sri Lanka',5.9728,80.3665,'school','south',3,'מחנה גלישה מוכר עם קהילה ואווירה חברתית.',[]]
+,['soulsurf','סול אנד סרף','Soul & Surf Ahangama',5.9741,80.3632,'school','south',3,'מחנה בוטיק שבחר באהנגמה. שיעורים מקצועיים לכל הרמות.',[]]
+,['globalsurf','גלובל סרף לודג׳','Global Surf Lodge Kabalana',5.979,80.35,'school','south',3,'מחנה בקבלנה, טוב לקבוצה עם רמות שונות.',[]]
+,['dreamsea','דרים־סי','Dreamsea Surf Camp Ahangama',5.976,80.37,'school','south',3,'מחנה גלישה עם וייב צעיר באהנגמה.',[]]
+,['gotadagua','גוטה דגואה','Gota Dagua Ahangama',5.9752,80.36,'school','south',3,'מחנה גלישה עם תמורה טובה למחיר.',[]]
+,['tickettoride','טיקט טו רייד','Ticket To Ride Surf House Ahangama',5.9745,80.368,'school','south',3,'בית גלישה באהנגמה עם חבילות מלאות.',[]]
+,['nuga','דה נוגה האוס','The Nuga House Ahangama',5.9772,80.3722,'school','south',3,'מחנה גלישה עם דגש על יוגה.',[]]
+,['surfschoolsl','סרף סקול סרי לנקה','Surf School Sri Lanka Ahangama',5.9731,80.3622,'school','south',3,'בית ספר למנוסים בלבד, לא למתחילים. צריך להזמין מראש.',[]]
+,['saltypelican','סולטי פליקן','The Salty Pelican Hiriketiya',5.9655,80.706,'school','south',3,'מחנה גלישה מומלץ בהירקטיה.',[]]
+,['surfyogamirissa','סרף אנד יוגה מיריסה','Surf & Yoga Mirissa',5.947,80.46,'school','south',3,'חבילות גלישה ויוגה במיריסה.',[]]
+,['thekip','דה קיפ','The Kip Ahangama',5.9765,80.369,'food','south',3,'ברנץ׳ בגינה, ידוע בהאש תפוחי אדמה ובקפה טוב.',[]]
+,['whiterabbit','פולו דה וייט ראביט','Follow the White Rabbit Ahangama',5.9733,80.3655,'food','south',3,'קפה בבעלות מקומית מול הגלים. קערות סמות׳י ולאטה קרמל קר.',[]]
+,['sisters','סיסטרס קבלנה','Sisters Kabalana',5.9785,80.352,'food','south',3,'קפה ומאפייה טורקיים צמחוניים.',[]]
+,['ufo','UFO קופי','UFO Coffee Ahangama',5.9736,80.366,'food','south',3,'בר קפה ורוד על החוף. רק מזומן.',[]]
+,['meori','מאורי','Meori Kabalana',5.9788,80.353,'food','south',3,'קפה צמחוני קטן. טוסט אבוקדו וקערות.',[]]
+,['palm','פאלם','Palm Ahangama',5.9748,80.3705,'rest','south',3,'מלון עם בריכה ליום שלם וקרדיט לאוכל.',[]]
+,['zippi','זיפי','Zippi Ahangama',5.9762,80.3685,'food','south',3,'קפה חדש עם סנדוויצ׳י פוקאצ׳ה.',[]]
+,['sandwichspot','סנדוויץ׳ ספוט','Sandwich Spot Ahangama',5.974,80.367,'food','south',3,'סנדוויצ׳ים עם טאץ׳ סרי לנקי.',[]]
+,['kai','קאי אהנגמה','Kai Ahangama',5.9742,80.3678,'rest','south',3,'המבורגרים וטאקו ג׳קפרוט על הרחוב הראשי.',[]]
+,['teddies','טדיס','Teddies Ahangama',5.9737,80.3728,'rest','south',3,'גג מול שובר גז סטיישן. קערת גולשים וסטייק טונה.',[]]
+,['citra','סיטרה','Citra Ahangama',5.975,80.364,'rest','south',3,'מסעדת שף ותיקה. להזמין מקום מראש בעונה.',[]]
+,['kalage','קלאגה','Kalage Heritage Restaurant Ahangama',5.9805,80.368,'rest','south',3,'אורז וקארי משודרג בתוך הג׳ונגל.',[]]
+,['brine','בריין','Brine Ahangama',5.9746,80.365,'rest','south',3,'מסעדה חדשה של בישול איטי, כבישה ותסיסה.',[]]
+,['littlebang','ליטל בנג קיטצ׳ן','Little Bang Kitchen Ahangama',5.9731,80.3645,'rest','south',3,'יפני על החוף: ראמן וטונה חריפה על אורז קריספי.',[]]
+,['society','סוסייטי אהנגמה','Society Ahangama',5.9744,80.3692,'rest','south',3,'מסעדה בהשראה הודית, טנדורי.',[]]
+,['crust','קראסט','Crust Ahangama',5.9734,80.37,'rest','south',3,'פיצה וטאקו על החוף, עם מוזיקה חיה.',[]]
+,['abrazo','אברזו','Abrazo Ahangama',5.9739,80.3612,'rest','south',3,'מקסיקני: טאקו דגים ומרגריטות.',[]]
+,['mrsunil','הרוטי של מר סוניל','Mr Sunil’s Roti and Juice Shop Ahangama',5.973,80.364,'rest','south',3,'דוכן רוטי משפחתי ליד הים, עם קוקוס מלכותי.',[]]
+,['townhouse','טאון האוס','Townhouse Ahangama',5.9747,80.3675,'rest','south',3,'קארי ורוטי קוקוס, מקומי ופשוט.',[]]
+,['veda','ודה קפה','Veda Cafe Kabalana',5.9787,80.351,'rest','south',3,'בופה אורז וקארי צמחוני ליד חוף קבלנה.',[]]
+,['manoris','המטבח של מנורי','Manori’s Kitchen Ahangama',5.976,80.366,'rest','south',3,'אורז וקארי ביתי עם המון קארים.',[]]
+,['labelle','לה בל','La Belle Ahangama',5.973,80.3595,'food','south',3,'מסעדה ובר על החוף. די־ג׳יי בימי שישי.',[]]
+,['hakuna','האקונה מטטה','Hakuna Matata Ahangama',5.9737,80.369,'food','south',3,'בר על החוף ליד תחנת האוטובוס, מתעורר בלילה.',[]]
+,['lighthouseahg','לייטהאוס רופטופ','Lighthouse rooftop Ahangama',5.9741,80.3673,'food','south',3,'גג פופולרי לשקיעה.',[]]
+,['kurundu','קורונדו','Kurundu Ahangama',5.9743,80.366,'food','south',3,'גג עם קוקטיילים מחומרים מקומיים.',[]]
+,['dunis','דוני׳ס הופרס','Duni’s Hoppers Hiriketiya',5.964,80.7075,'food','south',3,'קפה עם הופרס מודרניים וקערות סמות׳י.',[]]
+,['salthouse','סולט האוס','Salt House Hiriketiya',5.966,80.708,'food','south',3,'ארוחות בוקר מערביות במרפסת עם שאלת יוגה.',[]]
+,['locos','לוקוס קפה','Locos Cafe Hiriketiya',5.9645,80.707,'food','south',3,'קרואסון שקדים מצוין.',[]]
+,['bacuzzi','בקוצי','Bacuzzi Hiriketiya',5.963,80.706,'rest','south',3,'איטלקי על החוף: פיצה ובוראטה. עמוס בעונה.',[]]
+,['whitepeacock','וייט פיקוק','White Peacock Hiriketiya',5.9648,80.7085,'rest','south',3,'קפה טבעוני וצמחוני.',[]]
+,['garlic','גרליק קפה','Garlic Cafe Hiriketiya',5.9652,80.709,'rest','south',3,'מקומי וזול, קארי צמחוני ובופה צהריים.',[]]
+,['malupoke','מאלו פוקה','Malu Poke Hiriketiya',5.9628,80.7055,'rest','south',3,'פוקה על החוף, מנות גדולות אחרי גלישה.',[]]
+,['laplaya','לה פלאיה','La Playa Hiriketiya',5.9632,80.7068,'rest','south',3,'ביץ׳ קלאב עם פיצה מתנור עצים ופירות ים.',[]]
+,['dots','דוטס ביי האוס','Dots Bay House Hiriketiya',5.9637,80.705,'food','south',3,'מסעדת הוסטל עם מוזיקה חיה וחנות גלישה.',[]]
+,['mond','מונד','MOND Hiriketiya',5.962,80.7045,'food','south',3,'קפה על צוק, הפלאט וייט הכי טוב בהירקטיה.',[]]
+,['verse','ורס קולקטיב','Verse Collective Hiriketiya',5.9655,80.71,'food','south',3,'קפה צמחוני בחלל עבודה משותף.',[]]
+,['rotihut','רוטי האט','Roti Hut Hiriketiya',5.9634,80.7072,'rest','south',3,'דוכן רוטי וסמוסות זולים ליד לה פלאיה.',[]]
+,['lemongrass','למון גראס קפה','Lemon Grass Cafe Hiriketiya',5.965,80.7095,'rest','south',3,'צלחת קארי יומית במחיר נמוך מאוד.',[]]
+,['raa','ראא','Raa Hiriketiya',5.9625,80.704,'food','south',3,'בר קוקטיילים וארוחת ערב מול האוקיינוס.',[]]
+,['laluna','לה לונה','La Luna Hiriketiya',5.9636,80.7075,'food','south',3,'ברנץ׳ חזק מאחורי לה פלאיה.',[]]
+,['thecliff','דה קליף','The Cliff Weligama',5.964,80.41,'rest','south',3,'על צוק מול הים. המבורגר כבש ודיונון בגריל.',[]]
+,['silentpup','סיילנט פאפ','Silent Pup Restaurant Weligama',5.9698,80.4165,'rest','south',3,'מול הים, לשקיעה. קלמארי ושרימפס.',[]]
+,['atlas','דה אטלס','The Atlas Cape Weligama',5.9655,80.413,'rest','south',3,'מסעדת המלון היוקרתי קייפ ווליגמה, נוף מטורף ויקר.',[]]
+,['meewitha','מיוויטה','Meewitha Weligama',5.9755,80.43,'rest','south',3,'מקומי וזול, אורז מטוגן עם שרימפס. מתאים לבעלי רגישות לגלוטן.',[],1]
+,['layback','לייבק רופטופ','Layback Rooftop Weligama',5.9728,80.425,'food','south',3,'גג רגוע, ארוחת בוקר כל היום.',[]]
+,['hangten','האנג־טן רופטופ','Hangten Rooftop Weligama',5.9725,80.424,'food','south',3,'גג של הוסטל, המבורגר סמאש כפול.',[]]
+,['meyola','מאיולה','Meyola Restaurant Weligama',5.973,80.4262,'rest','south',3,'צריף עץ עם אוכל מקומי ומערבי בזול.',[]]
+,['aftersurf','אפטר סרף רופטופ','After Surf Rooftop Cafe Weligama',5.9722,80.4232,'food','south',3,'שקיעה, ארוחת בוקר וכריך טונה.',[]]
+,['dulnetha','דולנטה','Dulnetha Restaurant Weligama',5.974,80.429,'rest','south',3,'קארי סרי לנקי מסורתי בזול, כולל צמחוני.',[]]
+,['w15','W15','W15 Weligama',5.968,80.414,'food','south',3,'ביץ׳ קלאב בווליגמה.',[]]
+,['cargills','קרגילס פוד סיטי','Cargills Food City Weligama',5.9748,80.431,'prac','south',3,'סופרמרקט גדול בווליגמה.',[]]
+,['tunacrab','דה טונה אנד דה קראב','The Tuna & The Crab Galle',6.027,80.2165,'rest','south',3,'ממסעדות פירות הים המוכרות במדינה. טכניקה יפנית עם פירות ים מקומיים.',[]]
+,['elita','אליטה','Elita Restaurant Galle Fort',6.0255,80.2185,'rest','south',3,'מחסן ישן מול המגדלור. סטייק טונה מפורסם.',[]]
+,['poonies','פוני׳ס קיטצ׳ן','Poonie’s Kitchen Galle',6.0282,80.2175,'rest','south',3,'קפה בריא ונעים במצודה.',[]]
+,['sugarbistro','שוגר ביסטרו','Sugar Bistro Galle Fort',6.0278,80.2168,'rest','south',3,'מקום בטוח ואמין לאוכל טוב במצודה.',[]]
+,['isleofgelato','אייל אוף ג׳לאטו','Isle of Gelato Galle',6.028,80.2172,'food','south',3,'גלידה, ואחד המקומות היחידים במצודה עם מזגן.',[]]
+,['barefoot','בייר־פוט','Barefoot Galle Fort',6.0285,80.218,'food','south',3,'קפה וחנות עיצוב ברחוב פדלר.',[]]
+,['crepeology','קרפ־אולוג׳י','Crepe-ology Galle Fort',6.0279,80.2163,'food','south',3,'קרפים במצודת גאלה.',[]]
+,['ropewalk','רופווק','Ropewalk Galle Fort Hotel',6.0268,80.217,'food','south',3,'בר מוכר במלון גאלה פורט.',[]]
+,['fortaleza','פורטלזה','Fortaleza Galle',6.0287,80.2165,'rest','south',3,'מסעדה ובר במצודה.',[]]
+,['hideout','דה היידאאוט','The Hideout Unawatuna',6.01,80.25,'rest','south',3,'מסעדה מוכרת באונוואטונה.',[]]
+,['koha','קוהה סרף לאונג׳','Koha Surf Lounge Unawatuna',6.009,80.249,'food','south',3,'בר וקפה של גולשים באונוואטונה.',[]]
+,['saltyswamis','סולטי סוואמיס','Salty Swamis Hikkaduwa',6.126,80.104,'food','south',3,'הברנץ׳ הכי טוב בהיקדואה. בוריטו בוקר.',[]]
+,['thambili','תמבילי','Thambili Restaurant Cafe Juice Bar Hikkaduwa',6.13,80.103,'food','south',3,'קפה ובר מיצים בהיקדואה.',[]]
+,['funky','פאנקי דה בר','Funky De Bar Hikkaduwa',6.135,80.101,'food','south',3,'הבר הכי מוכר בהיקדואה.',[]]
+,['spaghetti','ספגטי אנד קו','Spaghetti and Co Hikkaduwa',6.128,80.1035,'rest','south',3,'איטלקי בהיקדואה.',[]]
+,['mateyhut','מייטי האט','Matey Hut Ella',6.8718,81.048,'rest','hills',3,'צריף קטן ליד המנהרה. אוכל סרי לנקי מעולה וזול.',[]]
+,['dreamcafe','דרים קפה','Dream Cafe Ella',6.8675,81.0462,'rest','hills',3,'מסעדה וקפה פופולריים על הרחוב הראשי.',[]]
+,['littlefolly','ליטל פולי','Little Folly Restaurant Ella',6.87,81.05,'rest','hills',3,'מסעדה מומלצת באלה.',[]]
+,['barn','דה בארן','The Barn by Starbeans Ella',6.869,81.0465,'food','hills',3,'בר ומסעדה על דרך התחנה.',[]]
+,['akristoro','איי־קיי ריסטורו','AK Ristoro Ella',6.872,81.051,'rest','hills',3,'איטלקי עם פסטה ללא גלוטן מסומנת.',[],1]
+,['theva','תבה קוויזין','Theva Cuisine Kandy',7.27,80.62,'rest','hills',3,'מהמסעדות הטובות בקנדי, על הגבעות עם נוף על כל העיר.',[]]
+,['kandymuslim','קנדיאן מוסלים הוטל','Kandyan Muslim Hotel Kandy',7.2935,80.636,'rest','hills',3,'אוכל מוסלמי סרי לנקי אותנטי וזול במרכז קנדי.',[]]
+,['balaji','בלאג׳י דוסאי','Balaji Dosai Kandy',7.2948,80.634,'rest','hills',3,'דוסה דרום הודית צמחונית וזולה. רוב התפריט ללא גלוטן.',[],1]
+,['empire','דה אמפייר קפה','The Empire Cafe Kandy',7.2932,80.641,'food','hills',3,'קפה ליד מקדש השן.',[]]
+,['whitehouse','וייט האוס','White House Restaurant Kandy',7.294,80.6365,'rest','hills',3,'מסעדה, קפה ומאפייה במרכז קנדי.',[]]
+,['slightlychilled','סלייטלי צ׳ילד','Slightly Chilled Lounge Kandy',7.2915,80.6425,'food','hills',3,'בר ומסעדה עם נוף על האגם.',[]]
+,['ministrycrab','מיניסטרי אוף קראב','Ministry of Crab Colombo',6.933,79.844,'rest','west',3,'ברשימת 50 המסעדות הטובות באסיה. סרטני לגונה, ובמיוחד סרטן שום וצ׳ילי. להזמין מראש.',[]]
+,['nihonbashi','ניהונבאשי','Nihonbashi Colombo',6.92,79.847,'rest','west',3,'מסעדה יפנית מוערכת.',[]]
+,['veranda','הוורנדה של גאלה פייס','The Veranda Galle Face Hotel',6.9195,79.8455,'food','west',3,'מרפסת מול הים, הדרינק הכי טוב לשקיעה בקולומבו.',[]]
+,['ranbath','רנבאת אורגניק','Ranbath Organic Colombo',6.8985,79.859,'rest','west',3,'100% ללא גלוטן, טבעוני ואורגני. המקום הכי בטוח לצליאקים.',[],1]
+,['kumbuk','קפה קומבוק','Cafe Kumbuk Colombo',6.905,79.863,'food','west',3,'קפה ליד פארק ויהרמהדווי, עם אופציות ללא גלוטן.',[],1]
+,['monsoon','מונסון','Monsoon Colombo',6.914,79.856,'rest','west',3,'מסעדה ברחוב פארק, עם צוות שמכיר את נושא הגלוטן.',[],1]
+,['culture','קאלצ׳ר','Culture Colombo',6.88,79.86,'rest','west',3,'אוכל סרי לנקי בקולומבו. עמוס, כדאי לבוא מוקדם.',[]]
+,['kirikopicmb','קירי קופי קולומבו','Kiri Kopi Colombo',6.903,79.856,'food','west',3,'קפה ומאפייה בקולומבו.',[]]
+,['dutchhosp','בית החולים ההולנדי הישן','Old Dutch Hospital Colombo',6.9328,79.8437,'culture','west',3,'מתחם קולוניאלי משוחזר עם מסעדות וברים.',[]]
+,['lotustower','מגדל הלוטוס','Lotus Tower Colombo',6.927,79.858,'view','west',3,'המגדל הגבוה בדרום אסיה, עם תצפית על כל העיר.',[]]
+,['seema','סימה מלקה','Seema Malaka Colombo',6.9168,79.856,'culture','west',3,'מקדש על המים באגם ביירה.',[]]
+,['lavinia','מאונט לוויניה','Mount Lavinia Beach',6.838,79.863,'sea','west',3,'החוף העירוני של קולומבו, עם מלון קולוניאלי.',[]]
+,['handunugoda','מטע התה הנדונוגודה','Handunugoda Tea Estate',5.985,80.378,'culture','south',3,'מטע התה של הדרום, 10 דקות מאהנגמה. סיור חינם עם טעימות, כולל התה הלבן הנדיר.',[]]
+,['wickramasinghe','מוזיאון מרטין ויקרמסינגה','Martin Wickramasinghe Museum Koggala',5.99,80.323,'culture','south',3,'מוזיאון של כפר ותרבות עממית בקוגאלה.',[]]
+,['ramparts','חומות מצודת גאלה','Galle Fort Ramparts Flag Rock',6.0237,80.2176,'view','south',3,'הליכה על החומות בשקיעה. בפלאג רוק המקומיים קופצים לים.',[]]
+,['maritime','המוזיאון הימי גאלה','National Maritime Museum Galle',6.0262,80.2185,'culture','south',3,'מוזיאון ימי בתוך המצודה.',[]]
+,['dutchchurch','הכנסייה ההולנדית גאלה','Dutch Reformed Church Galle',6.029,80.2167,'culture','south',3,'כנסייה מהמאה ה־18 במצודה.',[]]
+,['yatagala','מקדש יטגלה','Yatagala Raja Maha Viharaya',6.054,80.272,'culture','south',3,'מקדש סלע שקט ליד אונוואטונה, עם נוף.',[]]
+,['kanneliya','יער קנליה','Kanneliya Forest Reserve',6.25,80.34,'hike','south',3,'יער גשם עם מפלים ובריכות טבעיות.',[]]
+,['maduganga','שייט בנהר מדו','Madu River Boat Safari Balapitiya',6.27,80.04,'wild','south',3,'שייט בין מנגרובים ואיים, כולל אי הקינמון.',[]]
+,['bentota','בנטוטה','Bentota Beach',6.42,79.998,'sea','south',3,'חוף ארוך וספורט מים, בדרך מקולומבו לדרום.',[]]
+,['brief','ברייף גארדן','Brief Garden Bevis Bawa',6.42,80.035,'culture','south',3,'גן אמנות ירוק ומיוחד ליד בנטוטה.',[]]
+,['lunuganga','לונוגנגה','Lunuganga Geoffrey Bawa',6.404,80.02,'culture','south',3,'האחוזה והגן של האדריכל ג׳פרי באווה.',[]]
+,['weherahena','מקדש ווהרהנה','Weherahena Temple Matara',5.96,80.58,'culture','south',3,'מקדש עם מנהרות מתחת לאדמה ופסל בודהה ענק.',[]]
+,['starfort','מצודת הכוכב','Star Fort Matara',5.9445,80.548,'culture','south',3,'מצודה הולנדית קטנה בצורת כוכב.',[]]
+,['kalametiya','שמורת קלמטיה','Kalametiya Bird Sanctuary',6.08,80.94,'wild','south',3,'לגונה ושמורת ציפורים, שייט בסירה.',[]]
+,['ussangoda','אוסאנגודה','Ussangoda National Park',6.1,80.985,'view','south',3,'רמה של אדמה אדומה מעל הים. מקום מיסטי.',[]]
+,['kataragama','קטרגמה','Kataragama Temple',6.418,81.333,'culture','south',3,'מקדש קדוש לכמה דתות. טקס הפוג׳ה בערב.',[]]
+,['whalechaminda','לוויתנים עם צ׳מינדה','Whale Watching Mirissa with Chaminda',5.9465,80.457,'wild','south',3,'מפעיל עם רישיון ושייט מנמל הדייגים. יוצאים בבוקר, 3–4 שעות.',[]]
+,['karapitiya','בית החולים קרפיטיה','Karapitiya Teaching Hospital Galle',6.066,80.226,'prac','south',3,'בית החולים הגדול באזור גאלה.',[]]
+,['ravanacave','מערת ראוואנה','Ravana Cave Ella',6.858,81.052,'hike','hills',3,'מערה מהמיתולוגיה של הראמאיאנה, עלייה במדרגות.',[]]
+,['halpewatte','מפעל התה הלפוואטה','Halpewatte Tea Factory Ella',6.89,81.04,'culture','hills',3,'סיור במפעל תה ליד אלה, עם נוף.',[]]
+,['pedro','מטע התה פדרו','Pedro Tea Estate Nuwara Eliya',6.97,80.79,'culture','hills',3,'מטע תה ותיק ליד נוארה אליה.',[]]
+,['ramboda','מפלי רמבודה','Ramboda Falls',7.05,80.695,'hike','hills',3,'מפל גבוה על הדרך בין קנדי לנוארה אליה.',[]]
+,['kandydance','מופע ריקודי קנדי','Kandyan Cultural Dance Show Kandy Lake Club',7.292,80.642,'culture','hills',3,'מופע ריקודים מסורתיים כל ערב, כולל הליכה על גחלים.',[]]
+,['sembuwatta','אגם סמבוואטה','Sembuwatta Lake',7.45,80.68,'view','hills',3,'אגם טורקיז עם בריכה בין מטעי התה.',[]]
+,['hiriwadunna','כפר היריוואדונה','Hiriwadunna Village Trek',7.92,80.78,'culture','culture',3,'טרק בכפר: שייט, עגלת שוורים וארוחה ביתית.',[]]
+,['pigeon','פיג׳ן איילנד','Pigeon Island National Park',8.722,81.204,'sea','east',3,'שנורקלינג עם כרישי שונית ליד טרינקומלי.',[]]
+,['kitulgala','רפטינג בקיטולגלה','Kitulgala White Water Rafting',6.99,80.417,'hike','hills','רפטינג בנהר קלאני, בדרך מקולומבו להרים. גם קניונינג ומפלים.',[]]
+,['balloon','כדור פורח בדמבולה','Hot Air Balloon Dambulla Sigiriya',7.86,80.65,'view','culture','טיסה בזריחה מעל הג׳ונגל וסלע סיגיריה.',[]]
+,['kalpitiya','קייטסרפינג בקלפיטיה','Kalpitiya Kitesurfing',8.23,79.76,'surf','west','מדצמבר עד מרץ זו עונת הקייט. גם שייט דולפינים בבוקר.',[]]
+,['unadive','מרכז הצלילה אונוואטונה','Unawatuna Diving Centre',6.01,80.247,'sea','south','צלילות ושנורקלינג בשוניות של אונוואטונה, וגם ספינות טרופות.',[]]
+,['hikkadive','פוסידון דייבינג היקדואה','Poseidon Diving Station Hikkaduwa',6.135,80.099,'sea','south','מרכז צלילה ותיק. צלילות לספינות טרופות ולשונית.',[]]
+,['hikkaturtle','חוף הצבים היקדואה','Hikkaduwa Turtle Beach',6.137,80.0985,'sea','south','צבי ים מגיעים ממש עד שפת המים.',[]]
+,['rumassala','הר רומסאלה','Rumassala Unawatuna',6.022,80.236,'hike','south','גבעת ג׳ונגל מעל אונוואטונה עם שבילים, תצפית ופגודת השלום.',[]]
+,['habaraduwa','מרכז הצבים הבראדואה','Habaraduwa Turtle Hatchery',5.995,80.31,'wild','south','מרכז בקיעת צבי ים קטן ליד קוגאלה.',[]]
+,['welfish','שוק הדגים ווליגמה','Weligama Fish Market',5.973,80.432,'culture','south','שוק דגים חי בבוקר מוקדם, הדייגים חוזרים מהים.',[]]
+,['kabalanarock','דה רוק קבלנה','The Rock Kabalana surf',5.9795,80.348,'surf','south','שובר A-frame חזק על ריף. יש לידו גם חוף למתחילים.',[]]
+,['jasper','ג׳ספר האוס יוגה','Jasper House Hiriketiya',5.9645,80.7065,'hike','south','שיעורי יוגה עם נוף ג׳ונגל בהירקטיה.',[]]
+,['victoriapark','פארק ויקטוריה','Victoria Park Nuwara Eliya',6.97,80.768,'view','hills','פארק בריטי ישן ופורח במרכז נוארה אליה.',[]]
+,['loversleap','מפל לאברס ליפ','Lover’s Leap Waterfall Nuwara Eliya',6.976,80.79,'hike','hills','מפל קצר הליכה מנוארה אליה דרך מטע פדרו.',[]]
+,['hanthana','רכס הנטנה','Hanthana Mountain Range',7.255,80.62,'hike','hills','טרק יום ליד קנדי, בין מטעי תה ופסגות.',[]]
+,['belihuloya','בליהולויה','Belihuloya',6.72,80.77,'hike','hills','עיירת נהר עם בריכות, טיולים ומפלים, בדרך בין הדרום להרים.',[]]
+,['riverston','ריברסטון','Riverston Matale',7.52,80.73,'view','hills','רמה רוחנית עם נוף פראי ורוח חזקה, ליד הנאקלס.',[]]
+,['cmbmuseum','המוזיאון הלאומי קולומבו','Colombo National Museum',6.91,79.861,'culture','west','המוזיאון הגדול בסרי לנקה, בבניין קולוניאלי.',[]]
+,['vihara','פארק ויהרמהדווי','Viharamahadevi Park Colombo',6.913,79.862,'view','west','הפארק הירוק של קולומבו.',[]]
+,['independence','כיכר העצמאות','Independence Square Colombo',6.904,79.868,'culture','west','אנדרטה ומתחם קניות קולוניאלי משוחזר.',[]]
+,['negombofish','שוק הדגים נגומבו','Negombo Fish Market',7.211,79.839,'culture','west','שוק דגים ענק עם דגים שמתייבשים על החוף.',[]]
+,['negombolagoon','שייט בלגונת נגומבו','Negombo Lagoon boat trip',7.19,79.845,'wild','west','שייט במנגרובים ובתעלה ההולנדית. טוב לבוקר שלפני הטיסה.',[]]
+,['pettahbus','תחנת האוטובוס המרכזית','Central Bus Stand Pettah Colombo',6.934,79.853,'prac','west','תחנת האוטובוסים המרכזית של קולומבו, כולל לדרום.',[]]
+,['gallebus','תחנת האוטובוס גאלה','Galle Bus Stand',6.033,80.215,'prac','south','תחנת האוטובוסים של גאלה, ליד הרכבת.',[]]
+,['asiri','בית החולים אסירי גאלה','Asiri Hospital Galle',6.045,80.214,'prac','south','בית חולים פרטי טוב באזור גאלה.',[]]
+,['kandybus','תחנת האוטובוס קנדי','Goods Shed Bus Stand Kandy',7.29,80.632,'prac','hills','תחנת האוטובוסים של קנדי, צמודה לרכבת.',[]]
+,['pinnawala','מכון הפילים פינאוואלה','Pinnawala Elephant Orphanage',7.3,80.388,'wild','hills','מרכז פילים בין קולומבו לקנדי. השנויים במחלוקת: יש שממליצים במקומו על ETC באודוואלאווה.',[]]
+].map(a=>({id:a[0],n:a[1],en:a[2],la:a[3],lo:a[4],c:a[5],r:a[6],pr:a[7],d:a[8],t:a[9]||[],gf:!!a[10]}));
+['nomad','moochies'].forEach(id=>{const p=P.find(x=>x.id===id);if(p)p.gf=true});
+const PI=Object.fromEntries(P.map(p=>[p.id,p]));
+const BASES=['weligama','ahangama','mirissa','hiriketiya','galle','ella','nuwara','kandy','sigiriya','colombo','cmb','arugam'];
+
+const DEF_DAYS={
+'2026-12-22':['weligama',[['נחיתה בקולומבו ב־14:50 (EY 390)','cmb'],['פגישה עם חורחה'],['נהג לווליגמה (בערך 2.5–3 שעות)']]],
+'2027-01-13':['',[['נסיעה לשדה בלילה, להיות שם בערך ב־01:00','cmb']]],
+'2027-01-14':['',[['טיסה ביחד ב־04:00 (EY 395, ואז EY 593)','cmb'],['נחיתה בנתב״ג ב־10:20']]]};
+const DEF_ITEMS={todo:[['טיסות הוזמנו באתיחאד (9ACCD8)','a'],['ביטוח נסיעות שמכסה גלישה וצלילה','ab'],['לבדוק אשרת כניסה (ETA) באתר הרשמי','ab'],['לינה ללילות הראשונים בווליגמה','ab'],['לתאם נהג מהשדה','a'],['להזמין כרטיסי רכבת אלה–קנדי מראש','b'],['להוריד מפות אופליין של סרי לנקה','ab'],['להתקין PickMe','ab'],['צילום דרכון בענן','ab'],['כרטיס אשראי בלי עמלות המרה','ab']],
+pack:[['גלשן: להביא או לשכור? להחליט','ab'],['ליש ושעווה','ab'],['לייקרה או חולצת UV','ab'],['נעלי ריף','ab'],['קרם הגנה ידידותי לשונית','ab'],['מסכה, שנורקל וציוד צלילה חופשית','a'],['פנס ראש (חובה לנילדיה פוקונה)','ab'],['מעיל קל לערבים באלה','ab'],['מעיל גשם','ab'],['נעלי הליכה','ab'],['מתאם חשמל Type D/G','ab'],['סוללה ניידת','ab'],['תיק יבש','ab'],['מגבת מיקרופייבר','ab'],['דוחה יתושים','ab'],['ערכת עזרה ראשונה ותרופות','ab'],['בגדים שמכסים כתפיים וברכיים (למקדשים)','ab']],
+scout:[['לסגור לינה לשניכם בווליגמה מה־22.12','b'],['לסגור נהג מהשדה ל־22.12 בשעה 14:50','b'],['לבדוק בית ספר לגלישה והשכרת גלשנים','b'],['לבדוק את מועדון הצלילה החופשית','b'],['למצוא כביסה ולשמור את המספר','b'],['לבדוק איפה הכי טוב לגלוש השבוע','b']],
+must:[['שייט לווייתנים','ab'],['רכבת אלה–קנדי','ab'],['זריחה בליטל אדמס פיק','ab'],['קורס צלילה חופשית','a'],['לטפס על סלע האריה','ab'],['גל ראשון בהירקטיה','ab']]};
+const LISTS={scout:['משימות שטח של חורחה','ti-binoculars'],todo:['לפני הטיסה','ti-plane-departure'],must:['חייבים לעשות','ti-flame']};
+const DEF_CON=[['כביסה בווליגמה','',''],['נהג / מונית','',''],['בית ספר לגלישה','',''],['צלילה חופשית','','']];
+
+let S={rate:108,start:'2026-12-22',end:'2027-01-14',a:'לויזו',b:'חורחה',hero:''};
+let DAYS={},PL={},ITEMS={},CON={},JR={},FL={},SC={},SEA={};
+const got={days:false,items:false,con:false,jr:false,fl:false};
+let db=null,assets=null,dbState='wait';
+let me=LS.get('lk-me','a');
+let view='today',selId=null,soloCat=null,catOn=Object.fromEntries(Object.keys(CATS).map(k=>[k,true])),editJ=null,pending=false;
+
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const dlabel=s=>{const d=pd(s);return {wd:'יום '+WD[d.getDay()],dm:d.getDate()+'.'+(d.getMonth()+1)}};
+const range=()=>{const out=[];let s=S.start;for(let i=0;i<60&&s<=S.end;i++){out.push(s);s=addD(s,1)}return out};
+const today=()=>ymd(new Date());
+const nm=w=>w==='a'?S.a:w==='b'?S.b:'שנינו';
+const km=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(b.la-a.la),dn=t(b.lo-a.lo);return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(t(a.la))*Math.cos(t(b.la))*Math.sin(dn/2)**2))};
+const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.en+', Sri Lanka');
+const gdir=p=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.en+', Sri Lanka');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2800)};
+const dayOf=s=>DAYS[s]||(dbState!=='on'&&DEF_DAYS[s]?{base:DEF_DAYS[s][0],items:DEF_DAYS[s][1].map(x=>({t:x[0],p:x[1]||'',d:false}))}:null);
+const curBase=()=>{const t=today();const d=(t>=S.start&&t<=S.end)?dayOf(t):null;return PI[(d&&d.base)||'weligama']};
+
+/* ---------- writes: one at a time per doc ---------- */
+const q={};
+function put(path,data){
+  if(!db){toast('אין חיבור לאינטרנט כרגע');return}
+  if(!SBX.code){askCode();return}
+  q[path]=(q[path]||Promise.resolve()).then(()=>data===null?db.doc(path).delete():db.doc(path).set(data)).catch(e=>{
+    if(e&&e.code==='nocode'){toast('הקוד לא נכון או חסר');askCode()}else toast('השמירה נכשלה, נסו שוב');});
+}
+
+/* ---------- cover ---------- */
+function guy(x,flip,shorts,hair,glasses){
+  const f=flip?-1:1,sk=flip?'#B97A50':'#C98B5E',ink='#1B1A2E';
+  const X=v=>x+f*v;
+  return `<g stroke="${ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="${X(18)-(flip?10:0)-12}" y="330" width="16" height="78" rx="6" fill="${sk}"/>
+  <rect x="${X(-8)-(flip?10:0)-6}" y="330" width="16" height="78" rx="6" fill="${sk}"/>
+  <path d="M${X(-38)} 300 L${X(40)} 300 L${X(36)} 345 L${X(-34)} 345Z" fill="${shorts}"/>
+  <path d="M${X(-62)} 190 L${X(62)} 190 L${X(34)} 302 L${X(-34)} 302Z" fill="${sk}"/>
+  <path d="M${X(-30)} 225 Q${X(0)} 238 ${X(0)} 216 Q${X(0)} 238 ${X(30)} 225 M${X(-16)} 262 L${X(16)} 262 M${X(-14)} 280 L${X(14)} 280" fill="none" stroke-width="3"/>
+  <path d="M${X(-60)} 198 L${X(-98)} 214 L${X(-104)} 160" fill="none" stroke="${ink}" stroke-width="34"/>
+  <path d="M${X(-60)} 198 L${X(-98)} 214 L${X(-104)} 160" fill="none" stroke="${sk}" stroke-width="26"/>
+  <circle cx="${X(-92)}" cy="196" r="20" fill="${sk}"/>
+  <circle cx="${X(-104)}" cy="150" r="13" fill="${sk}"/>
+  <path d="M${X(60)} 198 L${X(86)} 250 L${X(80)} 296" fill="none" stroke="${ink}" stroke-width="32"/>
+  <path d="M${X(60)} 198 L${X(86)} 250 L${X(80)} 296" fill="none" stroke="${sk}" stroke-width="24"/>
+  <rect x="${X(-11)-(flip?0:0)-0}" y="160" width="22" height="32" fill="${sk}" stroke="none"/>
+  <circle cx="${x}" cy="140" r="34" fill="${sk}"/>
+  ${hair}
+  <path d="M${X(-24)} 152 Q${x} 196 ${X(24)} 152 Q${x} 170 ${X(-24)} 152Z" fill="#2A1C14" stroke-width="2"/>
+  <path d="M${X(-12)} 158 Q${x} 168 ${X(12)} 158" fill="#fff" stroke-width="2.5"/>
+  ${glasses?`<path d="M${X(-26)} 130 L${X(26)} 130" stroke-width="3"/><rect x="${X(-26)-(flip?20:0)}" y="126" width="20" height="13" rx="5" fill="${ink}"/><rect x="${X(6)-(flip?20:0)}" y="126" width="20" height="13" rx="5" fill="${ink}"/>`:`<circle cx="${X(-12)}" cy="134" r="3.5" fill="${ink}"/><circle cx="${X(12)}" cy="134" r="3.5" fill="${ink}"/>`}
+  </g>`;
+}
+function coverSVG(){
+  const curlA=`<g fill="#2A1C14" stroke="#1B1A2E" stroke-width="2">${[[-28,118],[-14,106],[2,102],[18,106],[30,118],[-22,104],[10,98]].map(([dx,dy])=>`<circle cx="${430+dx}" cy="${dy}" r="13"/>`).join('')}</g>`;
+  const curlB=`<g fill="#2A1C14" stroke="#1B1A2E" stroke-width="2">${[[-30,120],[-18,104],[0,98],[18,104],[30,120],[-6,96],[12,94]].map(([dx,dy])=>`<circle cx="${770+dx}" cy="${dy}" r="14"/>`).join('')}</g>`;
+  return `<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5E7E"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
+  <pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#FF8A3D" opacity=".55"/></pattern></defs>
+  <rect width="1200" height="520" fill="url(#sky)"/><rect width="1200" height="330" fill="url(#ht)" opacity=".5"/>
+  <g stroke="#FFE7A3" stroke-width="10" opacity=".6">${Array.from({length:14},(_,i)=>{const a=Math.PI+i*Math.PI/13;return `<line x1="${600+Math.cos(a)*150}" y1="${330+Math.sin(a)*150}" x2="${600+Math.cos(a)*420}" y2="${330+Math.sin(a)*420}"/>`}).join('')}</g>
+  <circle cx="600" cy="330" r="120" fill="#FFE27A" stroke="#1B1A2E" stroke-width="5"/>
+  <path d="M0 300 Q60 270 120 290 Q170 250 230 286 L260 330 L0 330Z" fill="#1E5F5B" stroke="#1B1A2E" stroke-width="4"/>
+  <g stroke="#1B1A2E" stroke-width="4" fill="#2E7D5B"><path d="M160 300 Q170 230 150 190" fill="none" stroke-width="7"/><path d="M150 190 q-40 -10 -60 20 q30 -6 60 -20 q-10 -40 -50 -46 q40 16 50 46 q30 -36 70 -30 q-40 0 -70 30 q46 -6 64 26 q-30 -24 -64 -26Z"/></g>
+  <rect y="330" width="1200" height="190" fill="#1FB5AD"/>
+  <g fill="none" stroke="#E6FFFB" stroke-width="5" stroke-linecap="round">${Array.from({length:6},(_,r)=>`<path d="M${-40+r*37} ${352+r*22} ${Array.from({length:12},(_,i)=>`q25 -14 50 0 t50 0`).join(' ')}"/>`).join('')}</g>
+  <path d="M0 450 Q300 420 600 446 Q900 470 1200 436 L1200 520 L0 520Z" fill="#FFD98A" stroke="#1B1A2E" stroke-width="5"/>
+  <g stroke="#1B1A2E" stroke-width="4"><rect x="1010" y="380" width="120" height="64" rx="14" fill="#E8392C"/><path d="M1020 380 Q1060 340 1120 380" fill="#FFC93C"/><rect x="1032" y="392" width="34" height="24" rx="4" fill="#9FE3F0"/><circle cx="1032" cy="448" r="14" fill="#1B1A2E"/><circle cx="1108" cy="448" r="14" fill="#1B1A2E"/></g>
+  <g stroke="#1B1A2E" stroke-width="5"><rect x="530" y="90" width="44" height="330" rx="22" fill="#FFFFFF"/><path d="M552 96 L552 414" stroke="#FF5A36" stroke-width="8"/><rect x="640" y="70" width="44" height="350" rx="22" fill="#FFF3B0"/><path d="M662 76 L662 414" stroke="#1FB5AD" stroke-width="8"/></g>
+  <g transform="translate(0,40)">${guy(430,false,'#FF5A36',curlA,true)}${guy(770,true,'#7B4BD1',curlB,false)}</g>
+  <g font-family="Secular One, sans-serif" font-size="27" fill="#1B1A2E">
+  <path d="M230 40 h270 a18 18 0 0 1 18 18 v54 a18 18 0 0 1 -18 18 h-150 l-30 30 l4 -30 h-94 a18 18 0 0 1 -18 -18 v-54 a18 18 0 0 1 18 -18Z" fill="#fff" stroke="#1B1A2E" stroke-width="4"/>
+  <text x="365" y="94" text-anchor="middle">אוֹם… רגע, זה גל?!</text>
+  <path d="M760 30 h300 a18 18 0 0 1 18 18 v54 a18 18 0 0 1 -18 18 h-110 l4 30 l-32 -30 h-162 a18 18 0 0 1 -18 -18 v-54 a18 18 0 0 1 18 -18Z" fill="#fff" stroke="#1B1A2E" stroke-width="4"/>
+  <text x="910" y="84" text-anchor="middle">תנשום, אחי. ואז תחתור!</text></g>
+  </svg>`;
+}
+function renderCover(){
+  const n=diff(today(),S.start),inTrip=today()>=S.start&&today()<=S.end;
+  const st=n>0?`עוד ${n}<br>ימים!`:inTrip?`יום ${diff(S.start,today())+1}<br>מתוך ${diff(S.start,S.end)+1}`:'היה<br>אגדי';
+  const img=`<img src="${S.hero?BLOB(S.hero):'hero.jpg'}" alt="${esc(S.a)} ו${esc(S.b)} מחזיקים גלשנים על צוק מעל הג׳ונגל, הים וסלע האריה" onerror="this.outerHTML=window.__cov">`;window.__cov=coverSVG();
+  $('#cover').innerHTML=img;$('.hero-title').textContent=S.a+' ו'+S.b+' כובשים את סרי לנקה';
+  $('#cover-tools').innerHTML='';
+}
+
+/* ---------- today ---------- */
+function itemsHTML(date,items,compact){
+  if(!items||!items.length)return `<p class="muted" style="margin:6px 0">עוד אין תוכניות ליום הזה.</p>`;
+  return items.map((it,i)=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="dtog" data-date="${date}" data-i="${i}" ${it.d?'checked':''} aria-label="בוצע"><span class="grow ${it.d?'done':''}">${it.p&&PI[it.p]?`<button class="plink" data-act="fly" data-id="${it.p}">${esc(it.t)}</button>`:esc(it.t)}</span>${it.p&&PI[it.p]&&!compact?`<a class="btn sm" href="${gdir(PI[it.p])}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i></a>`:''}</div>`).join('');
+}
+function renderToday(){
+  renderCover();renderTodayX();
+  const t=today(),inTrip=t>=S.start&&t<=S.end,n=diff(t,S.start);
+  let main='',side='';
+  if(inTrip){
+    const d=dayOf(t),b=d&&PI[d.base],tm=addD(t,1),dt=dayOf(tm);
+    main=`<div class="panel"><div class="row"><span class="chip r-${b?b.r:'south'}" style="color:#1B1A2E">${b?REG[b.r]:''}</span><span class="muted">${dlabel(t).wd} ${dlabel(t).dm}</span></div>
+      <h2 style="margin:10px 0 4px">היום ב${b?esc(b.n):'…'}</h2>${b?`<p class="muted" style="margin:0 0 8px">${esc(b.d)}</p>`:''}
+      ${itemsHTML(t,d&&d.items)}
+      <div class="row" style="margin-top:12px">${b?`<a class="btn sea" href="${gdir(b)}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i> ניווט ל${esc(b.n)}</a>`:''}<a class="btn" href="#plan"><i class="ti ti-pencil"></i> עריכת היום</a><a class="btn hot" href="#plan" data-act="jtoday"><i class="ti ti-notebook"></i> לכתוב ביומן</a></div></div>`;
+    side=`<div class="grid">${seaHTML()}<div class="panel"><h3>מחר</h3><p style="margin:6px 0 0">${dt&&PI[dt.base]?`<b>${esc(PI[dt.base].n)}</b> · `:''}${dt&&dt.items?dt.items.map(i=>esc(i.t)).join(' · '):'עוד פתוח'}</p></div>${nearHTML(b)}</div>`;
+  }else if(n>0&&me==='b'){
+    main='';side='';
+  }else if(n>0){
+    const td=Object.values(ITEMS).filter(i=>i.l==='todo'),open=td.filter(i=>!i.d);
+    const pk=Object.values(ITEMS).filter(i=>i.l==='gear'),pct=pk.length?Math.round(pk.filter(i=>i.d).length/pk.length*100):0;
+    main=`<div class="bubble"><div class="big">עוד ${n} ימים</div><p style="margin:6px 0 0;font-size:18px">לנחיתה בקולומבו (${dlabel(S.start).dm}). הגלים כבר מחכים, הלב עוד מתחמם.</p></div>
+      <div class="panel"><div class="row"><h3 class="grow">מה נשאר לפני הטיסה</h3><a class="btn sm" href="#lists">לכל הרשימות</a></div>
+      ${open.length?open.slice(0,6).map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" aria-label="בוצע"><span class="grow">${esc(i.t)}</span><span class="chip who w-${i.w}">${esc(nm(i.w))}</span></div>`).join(''):`<p class="muted">${got.items?'הכל סגור. יאללה.':'הרשימות נטענות…'}</p>`}
+      <p style="margin:12px 0 4px" class="muted">ציוד ארוז: ${pct}%</p><div class="prog"><i style="width:${pct}%"></i></div></div>`;
+    side=`<div class="grid">${seaHTML()}${Object.keys(SC).length?scoutFeedHTML(3,false):''}${nextFlightHTML()}<div class="panel"><h3>המסלול בקצרה</h3>${phasesHTML()}<p class="muted" style="margin:10px 0 0">דרום ← הרים ← דרום. ${diff(S.start,S.end)+1} ימים.</p><a class="btn" style="margin-top:10px" href="#plan">למסלול המלא</a></div>
+      <div class="panel"><h3>העונה</h3><p style="margin:6px 0 0"><span class="ok">החוף הדרומי בעונה</span> (נובמבר–מרץ). ארוגם וטרינקומלי לא בעונה עכשיו.</p></div></div>`;
+  }else{
+    main=`<div class="bubble"><div class="big">היה אגדי.</div><p style="margin:6px 0 0;font-size:18px">הטיול נגמר, והיומן נשאר. כל הימים, התמונות והגלים מחכים שם.</p><a class="btn hot" style="margin-top:10px" href="#plan"><i class="ti ti-notebook"></i> למסלול וליומן</a></div>`;
+    side=`<div class="panel"><h3>במספרים</h3><p>${Object.values(PL).filter(x=>x.s==='done').length} מקומות שהייתם בהם · ${Object.keys(JR).length} ימים ביומן</p></div>`;
+  }
+  $('#today-body').innerHTML=main+side;
+}
+function nearHTML(b){
+  if(!b)return '';
+  const near=P.filter(p=>p.id!==b.id&&p.c!=='town'&&p.c!=='prac').map(p=>[p,km(b,p)]).filter(x=>x[1]<30).sort((x,y)=>x[1]-y[1]).slice(0,6);
+  if(!near.length)return '';
+  return `<div class="panel"><h3>קרוב אליכם</h3>${near.map(([p,k])=>`<div class="todo-li"><span class="dotc" style="background:${CATS[p.c][1]};margin-top:6px"></span><button class="plink grow" style="text-align:start" data-act="fly" data-id="${p.id}">${esc(p.n)}</button><span class="muted" style="white-space:nowrap">~${Math.max(1,Math.round(k*1.3))} ק״מ</span></div>`).join('')}</div>`;
+}
+function phasesHTML(){return `<div class="phases" aria-hidden="true">${range().map(s=>{const d=dayOf(s),b=d&&PI[d.base];return `<span class="r-${b?b.r:'west'}" title="${s}"></span>`}).join('')}</div>`}
+
+
+/* ---------- interactive today blocks ---------- */
+const depAt=()=>{const f=Object.values(FL).filter(x=>x.dep).sort((a,b)=>a.dep.localeCompare(b.dep))[0];if(f){const[d,t]=f.dep.split('T');const[y,m,dd]=d.split('-').map(Number);const[h,mi]=(t||'00:00').split(':').map(Number);return new Date(y,m-1,dd,h,mi)}return pd(S.start)};
+function stages(){
+  const t=today(),days=range().slice(1,-1),g=[];
+  days.forEach(s=>{const d=dayOf(s),b=d&&d.base&&d.base!=='cmb'?d.base:'';if(!b)return;const l=g[g.length-1];if(l&&l.b===b&&diff(l.to,s)===1)l.to=s;else g.push({b,from:s,to:s})});
+  const st=x=>t>x.to?'ok':t>=x.from?'now':'';
+  let mid=g.map(x=>({i:'ti-map-pin',l:PI[x.b]?PI[x.b].n:'?',st:st(x)}));
+  const last=g.length?g[g.length-1].to:null,open=days.some(s=>(!last||s>last)&&!(dayOf(s)||{}).base);
+  if(!g.length)mid=[1,2,3].map(()=>({i:'q',l:'נגלה בדרך',st:''}));else if(open)mid.push({i:'q',l:'נגלה בדרך',st:''});
+  if(mid.length>5)mid=mid.slice(-5);
+  return [{i:'ti-plane-departure',l:'המראה',st:t>S.start?'ok':t===S.start?'now':''},...mid,{i:'ti-home',l:'הביתה',st:t>S.end?'ok':t===S.end?'now':''}];
+}
+function renderTodayX(){
+  const t=today(),inTrip=t>=S.start&&t<=S.end,before=t<S.start;
+  const st=stages(),cur=Math.max(0,st.findIndex(x=>x.st==='now'));
+  const visited=Object.values(PL).filter(x=>x.s==='done').length;
+  const kmTot=Math.round(range().reduce((acc,s,i,a)=>{const d1=dayOf(s),d0=i?dayOf(a[i-1]):null;return acc+(d1&&d0&&PI[d1.base]&&PI[d0.base]?km(PI[d0.base],PI[d1.base])*1.3:0)},0));
+  const next=range().filter(s=>s>=(before?S.start:t)).slice(0,7);
+  const jorge=me==='b'&&t<=S.start;
+  $('#today-x').innerHTML=`${me==='b'?`<a class="panel pressable" href="#guide" style="background:#FFD45C;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit"><i class="ti ti-help-circle" style="font-size:40px"></i><div class="grow"><h3 style="margin:0">חורחה, איך משתמשים באתר?</h3><p style="margin:4px 0 0;font-size:15px">כל מה שצריך לדעת בשתי דקות. לוחצים כאן.</p></div><i class="ti ti-arrow-left" style="font-size:26px"></i></a>`:`<div class="panel" style="background:#8EE0D8;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:180px"><h3 style="margin:0">צילמתם משהו?</h3><p style="margin:4px 0 0;font-size:15px">מעלים מהגלריה, וזה נכנס ליומן ולמפה לבד.</p></div><label class="btn hot pressable" style="font-size:18px;padding:12px 18px"><i class="ti ti-camera-plus"></i> צילמתי משהו<input type="file" accept="image/*,video/*" multiple data-act="quickph" hidden></label><a class="btn sm" href="#guide"><i class="ti ti-help-circle"></i> איך משתמשים באתר?</a></div>`}${jorge?jorgeHTML():''}${before&&!jorge?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-departure"></i> ממריאים בעוד</h3><span class="chip">EY 600 · נתב״ג</span></div><div class="cd" id="cd"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div></div>`:''}
+  <div class="panel"><div class="row"><h3 class="grow">איפה אנחנו במסע</h3><span class="muted" style="font-size:14px">${before?'את האמצע נכתוב בדרך':inTrip?'שלב '+(cur+1)+' מתוך '+st.length:'המסע הושלם'}</span></div>
+  <div class="trk">${st.map(x=>`<div class="st ${t>S.end?'ok':x.st}"><div class="c">${(t>S.end||x.st==='ok')?'<i class="ti ti-check"></i>':x.i==='q'?'<b style="font-family:Secular One,sans-serif;font-size:20px">?</b>':`<i class="ti ${x.i}"></i>`}</div><span>${esc(x.l)}</span></div>`).join('')}</div></div>
+  <div class="stats">${[[diff(S.start,S.end)+1,'ימים בסרי לנקה'],[P.length,'מקומות על המפה'],[Object.keys(FL).length||4,'טיסות'],[inTrip||!before?visited:kmTot,inTrip||!before?'מקומות שהיינו בהם':'ק״מ בדרכים (בערך)']].map(([n,l])=>`<div class="panel stat"><b data-to="${n}">0</b><span>${l}</span></div>`).join('')}</div>
+  <div><div class="row" style="margin-bottom:8px"><h3 class="grow">${before?'השבוע הראשון':'הימים הקרובים'}</h3><span class="muted" style="font-size:13px">החליקו לצדדים ←</span></div>
+  <div class="strip">${next.map((s,i)=>{const d=dayOf(s),b=d&&PI[d.base],l=dlabel(s);return `<a href="#plan" class="panel dcard pressable ${s===t?'today':''}" data-day="${s}" style="text-decoration:none"><div class="muted" style="font-size:13px">${l.wd} · יום ${diff(S.start,s)+1}</div><div class="dt">${l.dm} ${b?'· '+esc(b.n):''}</div><ul>${(d&&d.items||[]).slice(0,3).map(it=>`<li>${esc(it.t)}</li>`).join('')}</ul></a>`}).join('')}</div></div>`;
+  countUp();tickCd(true);tickPick(true);
+}
+function countUp(){document.querySelectorAll('#today-x [data-to]').forEach(el=>{const to=+el.dataset.to;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=to;return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('he-IL');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+let cdPrev={};
+function tickCd(force){const box=$('#cd');if(!box)return;let ms=Math.max(0,depAt()-new Date());const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};
+  box.querySelectorAll('b').forEach(b=>{const n=v[b.dataset.u];if(force||cdPrev[b.dataset.u]!==n){b.textContent=String(n).padStart(2,'0');b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}});cdPrev=v}
+setInterval(()=>{if(view==='today')tickCd(false)},1000);
+function headline(){const h=$('.hero-title');if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const w=h.textContent.trim().split(/\s+/);h.innerHTML=w.map((x,i)=>`<span class="hw" style="animation-delay:${i*110}ms">${esc(x)}</span>`).join(' ')}
+const rio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.06}):null;
+function reveal(){if(!rio||matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('main>section:not([hidden]) :is(.panel,.bubble,.pcard,.day):not(.mlwrap):not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i%6,5)*55+'ms';rio.observe(el)})}
+
+
+/* ---------- Jorge mode: already in Sri Lanka ---------- */
+const SEAL=[['שטוח','ti-minus','#9AA7B8'],['קטן ונעים','ti-wave-sine','#8EE0D8'],['טוב!','ti-ripple','#1FB5AD'],['ענק','ti-alert-triangle','#FF5A36']];
+const ago=ts=>{if(!ts)return '';const m=Math.round((Date.now()-ts)/6e4);return m<1?'עכשיו':m<60?`לפני ${m} דק׳`:m<1440?`לפני ${Math.round(m/60)} שע׳`:`לפני ${Math.round(m/1440)} ימים`};
+const nivArr=()=>{const f=Object.values(FL).filter(x=>x.to==='CMB'&&x.arr).sort((a,b)=>a.arr.localeCompare(b.arr))[0];if(!f)return null;const[d,t]=f.arr.split('T');const[y,m,dd]=d.split('-').map(Number);const[h,mi]=(t||'00:00').split(':').map(Number);return {at:new Date(y,m-1,dd,h,mi),f}};
+function seaHTML(){const lv=SEA.lvl||0;return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-ripple"></i> הים עכשיו</h3>${SEA.ts?`<span class="muted" style="font-size:13px">${esc(nm(SEA.by||'b'))} · ${ago(SEA.ts)}</span>`:''}</div>
+  ${me==='b'?`<p class="muted" style="margin:6px 0 10px;font-size:14px">חורחה, דווח ללויזו איך הים. הוא יראה את זה בעמוד הבית שלו.</p><div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${SEAL.map((x,i)=>`<button class="btn pressable" data-act="sea" data-v="${i+1}" style="flex-direction:column;justify-content:center;min-height:72px;${lv===i+1?`background:${x[2]};color:#1B1A2E`:''}"><i class="ti ${x[1]}" style="font-size:24px"></i>${x[0]}</button>`).join('')}</div><input data-act="seanote" placeholder="מילה על הים: איפה, מתי, כמה אנשים במים…" value="${esc(SEA.note||'')}" style="margin-top:10px">`
+  :lv?`<div class="row" style="margin-top:8px"><span class="chip" style="background:${SEAL[lv-1][2]};color:#1B1A2E;font-size:16px;padding:6px 14px"><i class="ti ${SEAL[lv-1][1]}"></i> ${SEAL[lv-1][0]}</span>${SEA.note?`<span>״${esc(SEA.note)}״</span>`:''}</div>`:`<p class="muted" style="margin:6px 0 0">חורחה עוד לא דיווח היום.</p>`}</div>`}
+function scoutTasksHTML(){const its=Object.values(ITEMS).filter(i=>i.l==='scout').sort((a,b)=>(a.o||0)-(b.o||0)),dn=its.filter(i=>i.d).length;
+  return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-binoculars"></i> משימות שטח לפני שלויזו נוחת</h3><span class="muted">${dn}/${its.length}</span></div><div class="prog" style="margin:10px 0"><i style="width:${its.length?Math.round(dn/its.length*100):0}%"></i></div>
+  ${its.length?its.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="בוצע"><span class="grow ${i.d?'done':''}">${esc(i.t)}</span></div>`).join(''):`<p class="muted" style="margin:0">${got.items?'אין עדיין משימות שטח.':'נטען…'}</p>`}
+  <form class="row" data-act="iadd" data-l="scout" style="margin-top:8px"><input name="t" placeholder="משימה חדשה…" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>`}
+function scoutFeedHTML(n,form){const list=Object.values(SC).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,n);
+  return `<div class="panel"><h3><i class="ti ti-radar-2"></i> דיווחים מהשטח</h3>
+  ${form?`<form class="grid" data-act="scadd" style="gap:8px;margin:10px 0"><input name="t" placeholder="מה מצאת? (בית קפה, ספוט, מקום לינה…)" required><input name="note" placeholder="למה זה שווה, מחיר, טיפ"><button class="btn hot" style="justify-self:start"><i class="ti ti-send"></i> שליחה ללויזו</button></form>`:''}
+  ${list.length?list.map(r=>`<div class="todo-li"><i class="ti ti-map-pin" style="color:var(--coral);font-size:20px"></i><span class="grow"><b>${esc(r.t)}</b>${r.note?`<br><span class="muted" style="font-size:14px">${esc(r.note)}</span>`:''}</span><span class="muted" style="font-size:12px;white-space:nowrap">${ago(r.ts)}</span>${form?`<button class="x" data-act="scdel" data-id="${esc(r.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button>`:''}</div>`).join(''):`<p class="muted" style="margin:6px 0 0">${form?'הדיווח הראשון שלך יופיע אצל לויזו בעמוד הבית.':'עוד אין דיווחים מחורחה.'}</p>`}</div>`}
+function jorgeHTML(){
+  const a=nivArr(),days=S.bArr&&S.bArr<=today()?diff(S.bArr,today())+1:null,cmb=PI.cmb;
+  return `<div class="bubble"><div class="row"><h3 class="grow">חורחה, אתה כבר בשטח.</h3>${days?`<span class="chip" style="background:var(--sun);color:#1B1A2E">יום ${days} שלך בסרי לנקה</span>`:''}</div><p style="margin:6px 0 0">התפקיד שלך עד שלויזו נוחת: לבדוק את הים, לסגור את מה שצריך ולדווח מהשטח.</p>
+</div>
+  ${a?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-arrival"></i> לויזו נוחת בעוד</h3><span class="chip" dir="ltr">${esc(a.f.no)} · CMB ${esc(a.f.arr.split('T')[1]||'')}</span></div>
+  <div class="cd" id="pick"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div>
+  <div class="row" style="margin-top:12px"><a class="btn sea" href="https://www.google.com/search?q=${encodeURIComponent(String(a.f.no).replace(/\s/g,'')+' flight status')}" target="_blank" rel="noopener"><i class="ti ti-broadcast"></i> סטטוס הטיסה שלו</a></div></div>`:''}
+  <div class="grid g2">${seaHTML()}${scoutTasksHTML()}</div>${scoutFeedHTML(8,true)}`;
+}
+let pkPrev={};
+function tickPick(force){const box=$('#pick');const a=nivArr();if(!box||!a)return;const ms=Math.max(0,a.at-new Date());const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};box.querySelectorAll('b').forEach(b=>{const n=v[b.dataset.u];if(force||pkPrev[b.dataset.u]!==n){b.textContent=String(n).padStart(2,'0');b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}});pkPrev=v}
+setInterval(()=>{if(view==='today')tickPick(false)},1000);
+
+
+/* ---------- lightbox: view, swipe, save ---------- */
+const mItem=x=>typeof x==='string'?{id:x,v:false}:{...x,v:!!x.v};
+const mLoc=m=>m.la!=null&&m.lo!=null?{la:m.la,lo:m.lo}:m.p&&PI[m.p]?PI[m.p]:null;
+function allMedia(){const out=[];Object.keys(JR).sort().forEach(s=>((JR[s]||{}).photos||[]).forEach((x,k)=>out.push({s,k,m:mItem(x)})));return out}
+let LB=null,dls=null;
+function lbOpenList(list,i){if(!list.length)return;LB={list,i};lbDraw();$('#lb').hidden=false;document.body.style.overflow='hidden'}
+function lbOpen(s,k){const ph=(JR[s]||{}).photos||[];lbOpenList(ph.map((_,j)=>[s,j]),+k)}
+function lbClose(){$('#lb').hidden=true;document.body.style.overflow='';const v=$('#lb video');if(v)v.pause();LB=null}
+function lbCur(){if(!LB)return null;const n=LB.list.length;LB.i=(LB.i+n)%n;const [s,k]=LB.list[LB.i];const x=((JR[s]||{}).photos||[])[k];return x==null?null:{s,k,m:mItem(x)}}
+function lbDraw(){LB.list=LB.list.filter(([s,k])=>((JR[s]||{}).photos||[])[k]!=null);if(!LB.list.length){lbClose();return}const c=lbCur(),u=BLOB(c.m.id),l=dlabel(c.s);
+  $('#lb-media').innerHTML=c.m.v?`<video src="${u}" controls autoplay playsinline></video>`:`<img src="${u}" alt="תמונה מ${l.dm}">`;
+  const loc=mLoc(c.m);
+  $('#lb-cap').textContent=`${l.wd} ${l.dm} · ${LB.i+1} מתוך ${LB.list.length}`;
+  $('#lb-loc').innerHTML=`<i class="ti ti-map-pin"></i> <select data-act="lbplace" aria-label="איפה צולם" style="width:auto;min-height:36px;padding:4px 8px;background:rgba(255,255,255,.95);color:#1B1A2E"><option value="">${c.m.la!=null?'המיקום מהתמונה (GPS)':'איפה צולם?'}</option>${P.map(p=>`<option value="${p.id}" ${c.m.la==null&&c.m.p===p.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select>${loc&&ML?`<button class="btn sm" data-act="lbmap"><i class="ti ti-map-2"></i> במפה</button>`:''}`;
+  $('#lb-open').href=u;$('#lb-save').hidden=!dls;$('#lb-prev').hidden=$('#lb-next').hidden=LB.list.length<2}
+async function lbSave(){const c=lbCur();if(!dls||!c)return;try{const r=await fetch(BLOB(c.m.id));const b=await r.blob();const ext=(b.type.split('/')[1]||(c.m.v?'mp4':'jpg')).replace('jpeg','jpg').split(';')[0];await dls.save({filename:`srilanka-${c.s}-${c.k+1}.${ext}`,data:b})}catch(e){toast('השמירה בוטלה או נכשלה')}}
+/* GPS from photo EXIF (JPEG) */
+async function gpsOf(file){try{if(!/jpe?g/i.test(file.type)&&!/\.jpe?g$/i.test(file.name))return null;const b=new DataView(await file.slice(0,262144).arrayBuffer());if(b.getUint16(0)!==0xFFD8)return null;let o=2;while(o<b.byteLength-10){const m=b.getUint16(o),len=b.getUint16(o+2);if(m===0xFFE1&&b.getUint32(o+4)===0x45786966)return tiffGps(b,o+10);if((m&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}return null}
+function tiffGps(b,t){const le=b.getUint16(t)===0x4949,u16=p=>b.getUint16(p,le),u32=p=>b.getUint32(p,le);const i0=t+u32(t+4);let n=u16(i0),gp=0;for(let i=0;i<n;i++){const e=i0+2+i*12;if(u16(e)===0x8825)gp=t+u32(e+8)}if(!gp)return null;n=u16(gp);const g={};for(let i=0;i<n;i++){const e=gp+2+i*12,tag=u16(e);if(tag===1||tag===3)g[tag]=String.fromCharCode(b.getUint8(e+8));if(tag===2||tag===4){const off=t+u32(e+8),r=k=>u32(off+k*8)/(u32(off+k*8+4)||1);g[tag]=r(0)+r(1)/60+r(2)/3600}}if(!g[2]||!g[4])return null;return {la:+(g[1]==='S'?-g[2]:g[2]).toFixed(6),lo:+(g[3]==='W'?-g[4]:g[4]).toFixed(6)}}
+async function uploadMedia(files,date,place){
+  if(!assets){askCode();return}
+  if(!files.length)return;toast('מעלה '+files.length+' קבצים…');let ok=0;
+  for(const f of files){try{const vid=/^video\//.test(f.type);
+    if(vid&&f.size>32*1048576){toast('הסרטון "'+f.name+'" גדול מדי (עד 32MB). אפשר לקצר אותו בטלפון ולנסות שוב');continue}
+    const gps=vid?null:await gpsOf(f);
+    const blob=vid?f:await shrink(f);const r=await assets.upload(blob);
+    const it={id:r.id};if(vid)it.v=1;
+    if(gps){it.la=gps.la;it.lo=gps.lo;const nb=P.map(p=>[p,km(p,gps)]).sort((a,b)=>a[1]-b[1])[0];if(nb&&nb[1]<3)it.p=nb[0].id}
+    else{const pl=place||((dayOf(date)||{}).base)||'';if(pl&&pl!=='cmb')it.p=pl}
+    saveJ(date,j=>j.photos.push(it));ok++}
+    catch(err){toast(err&&err.message?err.message:'ההעלאה נכשלה')}}
+  if(ok)toast('עלה ונשמר, ומקושר למפה');R[view]();
+}
+
+/* ---------- map ---------- */
+const K=1000,CX=.991,MX=lo=>(lo-79.4)*K*CX,MY=la=>(9.95-la)*K;
+const path=(a,close=true)=>a.map((p,i)=>(i?'L':'M')+MX(p[1]).toFixed(1)+' '+MY(p[0]).toFixed(1)).join('')+(close?'Z':'');
+const COAST=[[9.835,80.215],[9.8,80.3],[9.72,80.4],[9.6,80.5],[9.45,80.6],[9.33,80.75],[9.27,80.82],[9.1,80.93],[8.93,81.02],[8.75,81.12],[8.62,81.21],[8.57,81.24],[8.52,81.32],[8.45,81.36],[8.3,81.4],[8.15,81.47],[7.95,81.56],[7.8,81.64],[7.72,81.7],[7.55,81.78],[7.4,81.84],[7.2,81.87],[7.0,81.88],[6.84,81.84],[6.7,81.79],[6.55,81.73],[6.42,81.62],[6.33,81.52],[6.25,81.38],[6.18,81.25],[6.12,81.13],[6.07,81.0],[6.04,80.88],[6.02,80.8],[5.99,80.75],[5.962,80.7],[5.945,80.64],[5.92,80.59],[5.945,80.535],[5.947,80.49],[5.945,80.458],[5.962,80.445],[5.975,80.428],[5.962,80.41],[5.96,80.39],[5.968,80.375],[5.973,80.35],[5.99,80.31],[6.005,80.27],[6.015,80.24],[6.03,80.215],[6.08,80.15],[6.14,80.1],[6.25,80.05],[6.4,79.99],[6.58,79.96],[6.75,79.9],[6.93,79.845],[7.05,79.85],[7.2,79.83],[7.4,79.8],[7.6,79.8],[7.8,79.8],[8.0,79.79],[8.3,79.72],[8.35,79.8],[8.5,79.85],[8.7,79.9],[8.85,79.92],[8.98,79.93],[9.0,79.8],[9.08,79.7],[9.1,79.85],[9.05,80.0],[9.2,80.05],[9.35,80.08],[9.5,80.2],[9.52,80.35],[9.56,80.41],[9.62,80.25],[9.65,80.05],[9.7,79.92],[9.78,79.95],[9.81,80.05],[9.83,80.15]];
+const H1=[[7.55,80.55],[7.45,80.85],[7.15,81.05],[6.9,81.2],[6.65,81.1],[6.5,80.85],[6.45,80.5],[6.65,80.35],[6.95,80.3],[7.25,80.35]];
+const H2=[[7.3,80.65],[7.1,80.9],[6.85,81.08],[6.7,80.95],[6.68,80.7],[6.78,80.48],[7.05,80.5]];
+const H3=[[7.0,80.78],[6.9,80.88],[6.8,80.82],[6.85,80.7],[6.95,80.72]];
+const KN=[[7.47,80.74],[7.42,80.86],[7.33,80.82],[7.38,80.72]];
+const PARKS=[[[6.3,81.3],[6.48,81.35],[6.55,81.55],[6.4,81.65],[6.28,81.5]],[[6.4,80.8],[6.55,80.85],[6.55,81.0],[6.42,81.02]],[[8.0,80.83],[8.07,80.88],[8.02,80.93],[7.96,80.88]],[[8.35,79.9],[8.65,80.0],[8.6,80.2],[8.35,80.15]],[[6.38,80.35],[6.45,80.4],[6.42,80.6],[6.35,80.55]]];
+const RAIL=[[[6.934,79.85],[7.03,79.92],[7.33,80.3],[7.32,80.39],[7.25,80.52],[7.26,80.59],[7.16,80.57],[7.05,80.53],[6.89,80.6],[6.94,80.66],[6.94,80.74],[6.85,80.83],[6.82,80.84],[6.77,80.96],[6.83,80.99],[6.875,81.05],[6.98,81.06]],[[7.26,80.59],[7.29,80.63]],[[6.934,79.85],[6.75,79.91],[6.58,79.97],[6.4,80.0],[6.14,80.11],[6.04,80.22],[6.0,80.3],[5.978,80.37],[5.976,80.43],[5.948,80.54]],[[7.33,80.3],[7.49,80.36],[8.33,80.41],[8.75,80.5],[9.39,80.4],[9.66,80.02]]];
+const ROADS=[[[7.18,79.88],[6.95,79.9],[6.84,79.96],[6.6,80.1],[6.35,80.15],[6.1,80.24],[6.02,80.4],[5.99,80.53],[6.05,80.75],[6.15,80.98]],[[6.15,80.98],[6.45,81.1],[6.73,81.1],[6.875,81.05]],[[6.93,79.86],[7.09,80.0],[7.25,80.35],[7.29,80.63]],[[7.29,80.63],[7.86,80.65],[7.957,80.76]],[[7.86,80.65],[7.49,80.36],[7.18,79.88]],[[6.73,81.1],[6.87,81.35],[6.85,81.83]]];
+const RIVER=[[6.95,80.7],[7.25,80.6],[7.45,80.95],[7.9,81.05],[8.45,81.2]];
+const SEASON_ON=[[6.03,80.215],[6.015,80.24],[5.99,80.31],[5.973,80.35],[5.962,80.41],[5.945,80.458],[5.945,80.535],[5.92,80.59],[5.962,80.7],[6.02,80.8]];
+const SEASON_OFF=[[7.2,81.87],[7.0,81.88],[6.84,81.84],[6.7,81.79]];
+const PRESETS=[['all','כל האי',[5.85,79.62,9.88,81.95]],['south','החוף הדרומי',[5.9,80.15,6.07,80.78]],['ella','אלה והסביבה',[6.77,80.95,6.9,81.1]],['hills','ההרים',[6.7,80.5,7.45,81.15]],['tri','המשולש התרבותי',[7.78,80.35,8.38,81.1]],['east','המזרח',[6.6,81.55,7.1,81.95]]];
+const FULLW=MX(81.95)-MX(79.62);
+let vb={x:0,y:0,w:FULLW,h:4000},mapBuilt=false;
+const svg=$('#map');
+function buildMap(){
+  let g='';
+  for(let lo=80;lo<=81.9;lo+=.5)g+=`<line class="m-grid" x1="${MX(lo)}" y1="-500" x2="${MX(lo)}" y2="5000"/>`;
+  for(let la=6;la<=9.9;la+=.5)g+=`<line class="m-grid" x1="-500" y1="${MY(la)}" x2="3500" y2="${MY(la)}"/>`;
+  const fx=(la,lo,inner,z=0,cls='')=>`<g class="fx ${cls}" data-x="${MX(lo).toFixed(1)}" data-y="${MY(la).toFixed(1)}" data-z="${z}">${inner}</g>`;
+  const sl=(la,lo,t,z=0)=>fx(la,lo,`<text class="m-sl" text-anchor="middle">${t}</text>`,z);
+  const rl=(la,lo,t,z=0,mz=99)=>`<g class="fx" data-x="${MX(lo).toFixed(1)}" data-y="${MY(la).toFixed(1)}" data-z="${z}" data-mz="${mz}"><text class="m-lbl" text-anchor="middle" font-size="15" opacity=".75">${t}</text></g>`;
+  const pins=P.map(p=>`<g class="fx pin" data-id="${p.id}" data-x="${MX(p.lo).toFixed(1)}" data-y="${MY(p.la).toFixed(1)}" data-pr="${p.pr}"><circle class="hit" r="16"/><circle class="dot" r="${p.c==='town'?9:7}" fill="${p.c==='town'?'#FFF4DC':CATS[p.c][1]}" stroke="#1B1A2E" stroke-width="${p.c==='town'?3.5:2.5}"/>${p.c==='town'?'<circle r="3.5" fill="#1B1A2E"/>':''}<g class="lbl"><text class="m-lbl" x="12" y="5" font-size="${p.c==='town'?16:14}">${esc(p.n)}</text></g></g>`).join('');
+  svg.innerHTML=`<rect class="m-sea" x="-2000" y="-2000" width="8000" height="9000"/>${g}
+  <path class="m-land" vector-effect="non-scaling-stroke" d="${path(COAST)}"/>
+  ${[[H1,'m-h1',10],[KN,'m-h2',18],[H2,'m-h2',22],[H3,'m-h3',34]].map(([a,c,h])=>[...Array(4)].map((_,i)=>`<path class="${i<2?'m-ext2':'m-ext'}" transform="translate(0,${(h*(4-i)/4).toFixed(1)})" d="${path(a)}"/>`).join('')+`<path class="${c}" d="${path(a)}"/>`).join('')}
+  ${PARKS.map(a=>`<path class="m-park" vector-effect="non-scaling-stroke" d="${path(a)}"/>`).join('')}
+  <path class="m-river" vector-effect="non-scaling-stroke" d="${path(RIVER,false)}"/>
+  ${ROADS.map(a=>`<path class="m-road" vector-effect="non-scaling-stroke" d="${path(a,false)}"/>`).join('')}
+  ${RAIL.map(a=>`<path class="m-rail" vector-effect="non-scaling-stroke" d="${path(a,false)}"/>`).join('')}
+  <path class="m-season" vector-effect="non-scaling-stroke" stroke="#FF5A36" d="${path(SEASON_ON,false)}"/>
+  <path class="m-season" vector-effect="non-scaling-stroke" stroke="#8A8AA0" stroke-dasharray="2 14" d="${path(SEASON_OFF,false)}"/>
+  <g id="rings"></g>
+  ${sl(6.6,79.7,'האוקיינוס ההודי')}${sl(5.78,80.9,'האוקיינוס ההודי',2)}${sl(8.9,81.6,'מפרץ בנגל')}${sl(9.6,79.6,'מצר פאלק')}
+  ${rl(7.05,80.85,'ארץ ההרים והתה',0,4)}${rl(8.15,80.55,'המשולש התרבותי',0,3)}${rl(6.18,80.47,'חוף הגלישה (בעונה)',0,2.2)}${rl(7.35,81.55,'החוף המזרחי (לא בעונה)',0,3)}
+  <g id="pins">${pins}</g>`;
+  $('#presets').innerHTML=PRESETS.map(p=>`<button class="btn sm" data-act="pre" data-k="${p[0]}">${p[1]}</button>`).join('');
+  mapBuilt=true;
+}
+function legendHTML(){return `<button class="chip" data-act="cat" data-k="" style="cursor:pointer;min-height:36px;${!soloCat?'background:var(--sun);color:#1B1A2E':''}">הכל</button>`+Object.entries(CATS).map(([k,v])=>`<button class="chip" data-act="cat" data-k="${k}" aria-pressed="${soloCat===k}" style="cursor:pointer;min-height:36px;${soloCat===k?'background:var(--sun);color:#1B1A2E':''}"><span class="dotc" style="background:${k==='town'?'#FFF4DC':v[1]}"></span>${v[0]}</button>`).join('')}
+function apply(){
+  if(!svg)return;const r=svg.getBoundingClientRect();if(!r.width)return;
+  vb.h=vb.w*r.height/r.width;
+  svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const s=vb.w/r.width,z=FULLW/vb.w;
+  svg.querySelectorAll('.fx').forEach(el=>{
+    el.setAttribute('transform',`translate(${el.dataset.x},${el.dataset.y}) scale(${s})`);
+    if(el.classList.contains('pin')){
+      const p=PI[el.dataset.id],pr=+el.dataset.pr,sel=p.id===selId;
+      el.style.display=(catOn[p.c]&&(sel||pr<3||z>=1.8))?'':'none';
+      el.querySelector('.lbl').style.display=(sel||pr===1||(pr===2&&z>=2.6)||z>=7)?'':'none';
+      el.classList.toggle('sel',sel);
+    }else{el.style.display=(z>=+el.dataset.z&&z<(+el.dataset.mz||99))?'':'none'}
+  });
+  const b=curBase(),rg=$('#rings');
+  if(b&&rg){rg.innerHTML=[10,25,50].map(k=>`<circle cx="${MX(b.lo)}" cy="${MY(b.la)}" r="${k/111*K}" fill="none" stroke="var(--coral)" stroke-width="1.6" stroke-dasharray="6 6" vector-effect="non-scaling-stroke" opacity=".7"/>`).join('')+[10,25,50].map(k=>`<g transform="translate(${MX(b.lo)},${MY(b.la)-k/111*K}) scale(${s})"><text class="m-lbl" text-anchor="middle" font-size="12" y="-3" direction="rtl">${k} ק״מ</text></g>`).join('')}
+}
+function fitBox(b,anim){
+  const r=svg.getBoundingClientRect(),ar=r.width/(r.height||1);
+  let x1=MX(b[1]),x2=MX(b[3]),y1=MY(b[2]),y2=MY(b[0]),w=(x2-x1)*1.12,h=(y2-y1)*1.12;
+  if(w/h<ar)w=h*ar;
+  const t={x:(x1+x2)/2-w/2,y:(y1+y2)/2-(w/ar)/2,w};
+  go(t,anim);
+}
+function go(t,anim){
+  if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){vb.x=t.x;vb.y=t.y;vb.w=t.w;apply();return}
+  const f={...vb},t0=performance.now();
+  const step=n=>{const k=Math.min(1,(n-t0)/550),e=1-Math.pow(1-k,3);vb.x=f.x+(t.x-f.x)*e;vb.y=f.y+(t.y-f.y)*e;vb.w=f.w+(t.w-f.w)*e;apply();if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function zoomAt(f,cx,cy){
+  const r=svg.getBoundingClientRect();
+  const mx=vb.x+(cx-r.left)/r.width*vb.w,my=vb.y+(cy-r.top)/r.height*vb.h;
+  const nw=Math.max(40,Math.min(FULLW*1.4,vb.w*f));
+  vb.x=mx-(mx-vb.x)*nw/vb.w;vb.y=my-(my-vb.y)*nw/vb.w;vb.w=nw;apply();
+}
+
+
+function selectPlace(id){
+  selId=id;if(view!=='places')location.hash='places';
+  setTimeout(()=>{const c=document.getElementById('pc-'+id);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1800)}},view==='places'?0:250);
+}
+
+function placeMedia(p){return allMedia().filter(x=>{if(x.m.p===p.id&&x.m.la==null)return true;const l=x.m.la!=null?x.m:null;return l&&km(p,l)<0.6})}
+function placeMediaHTML(p){const md=placeMedia(p);
+  return `<div style="margin-top:16px"><div class="row"><h3 class="grow" style="font-size:17px;margin:0"><i class="ti ti-camera"></i> תמונות וסרטונים מכאן (${md.length})</h3>${assets?`<label class="btn sm"><i class="ti ti-camera-plus"></i> הוספה<input type="file" accept="image/*,video/*" multiple data-act="pphoto" data-id="${p.id}" hidden></label>`:''}</div>
+  ${md.length?`<div class="photos" style="margin-top:8px">${md.map(x=>{const u=BLOB(x.m.id);return `<figure data-act="mgal" data-ids="${md.map(y=>y.s+':'+y.k).join(',')}" style="cursor:zoom-in">${x.m.v?`<video src="${u}#t=0.1" muted playsinline preload="metadata"></video><span class="vbadge"><i class="ti ti-player-play"></i></span>`:`<img src="${u}" alt="" loading="lazy">`}</figure>`}).join('')}</div>`:`<p class="muted" style="margin:6px 0 0;font-size:14px">עוד אין. תמונות עם מיקום, או כאלה שתשייכו למקום הזה, יופיעו כאן ועל המפה.</p>`}</div>`}
+let MMK=[];
+function refreshMedia(){if(!ML)return;MMK.forEach(m=>m.remove());MMK=[];const groups={};
+  allMedia().forEach(x=>{const l=mLoc(x.m);if(!l)return;const key=x.m.la!=null?(+l.la).toFixed(3)+','+(+l.lo).toFixed(3):'p:'+x.m.p;(groups[key]=groups[key]||{l,items:[]}).items.push(x)});
+  Object.values(groups).forEach(g=>{const f=g.items[0],u=BLOB(f.m.id);const el=document.createElement('button');el.className='mmk';el.setAttribute('aria-label',g.items.length+' תמונות וסרטונים');
+    el.innerHTML=(f.m.v?`<span class="vbadge" style="font-size:18px"><i class="ti ti-player-play"></i></span><video src="${u}#t=0.1" muted playsinline preload="metadata"></video>`:`<img src="${u}" alt="">`)+(g.items.length>1?`<b>${g.items.length}</b>`:'');
+    el.addEventListener('click',ev=>{ev.stopPropagation();lbOpenList(g.items.map(x=>[x.s,x.k]),0)});
+    MMK.push(new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-14]}).setLngLat([+g.l.lo,+g.l.la]).addTo(ML))});
+}
+function inPlan(p){return range().map(s=>{const d=dayOf(s);if(!d)return null;const base=d.base===p.id,its=(d.items||[]).filter(i=>i.p===p.id);return base||its.length?{s,base,its}:null}).filter(Boolean)}
+function renderDetail(){
+  const el=$('#pdetail');if(!el)return;el.classList.toggle('on',!!selId);
+  if(!selId){el.innerHTML=view==='map'?`<div class="panel" style="text-align:center;padding:22px"><i class="ti ti-hand-finger" style="font-size:30px"></i><p style="margin:6px 0 0">בחרו נקודה במפה כדי לראות כאן מה יש שם.</p></div>`:'';return}
+  const p=PI[selId],st=PL[p.id]||{},b=curBase(),k=b&&b.id!==p.id?Math.round(km(b,p)*1.3):null,pl=inPlan(p);
+  const opts=range().map(s=>`<option value="${s}">${dlabel(s).wd} ${dlabel(s).dm}${dayOf(s)&&PI[dayOf(s).base]?' · '+esc(PI[dayOf(s).base].n):''}</option>`).join('');
+  const H=(i,t)=>`<h3 style="font-size:17px;margin:16px 0 8px"><i class="ti ${i}"></i> ${t}</h3>`;
+  el.innerHTML=`<div class="panel"><div class="row"><span class="chip"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span>${CATS[p.c][0]}</span><span class="chip">${REG[p.r]}</span>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}${k?`<span class="chip"><i class="ti ti-ruler-2"></i> ~${k} ק״מ מ${esc(b.n)}</span>`:''}<button class="x" data-act="unsel" aria-label="סגירה" style="margin-inline-start:auto"><i class="ti ti-x"></i></button></div>
+  <h2 style="margin:10px 0 6px">${esc(p.n)}</h2><p style="margin:0 0 8px;font-size:17px">${esc(p.d)}</p>
+  ${p.t.length?`<div class="row" style="margin-bottom:6px">${p.t.map(x=>`<span class="chip" style="background:var(--sun);color:#1B1A2E"><i class="ti ti-bulb"></i>${esc(x)}</span>`).join('')}</div>`:''}
+  <a class="btn sea" href="${gdir(p)}" target="_blank" rel="noopener" style="margin-top:6px"><i class="ti ti-brand-google-maps"></i> ניווט לשם בגוגל מפות</a>
+  ${H('ti-route','במסלול שלכם')}
+  ${pl.length?pl.map(x=>`<div class="todo-li"><button class="plink" data-act="goday" data-day="${x.s}">${dlabel(x.s).wd} ${dlabel(x.s).dm}</button><span class="grow muted" style="font-size:14px">${x.base?'ישנים כאן':''}${x.base&&x.its.length?' · ':''}${x.its.map(i=>esc(i.t)).join(' · ')}</span></div>`).join(''):`<p class="muted" style="margin:0 0 6px;font-size:14px">המקום עוד לא במסלול.</p>`}
+  <div class="row" style="margin-top:8px"><select id="addday" class="grow" aria-label="בחירת יום">${opts}</select><button class="btn" data-act="addday" data-id="${p.id}"><i class="ti ti-calendar-plus"></i> הוספה ליום</button></div>
+  ${H('ti-note','ההערות שלכם על המקום')}
+  <textarea data-act="pnote" data-id="${p.id}" placeholder="מחירים, טלפון, טיפים, איך היה">${esc(st.note||'')}</textarea>
+  ${placeMediaHTML(p)}</div>`;
+}
+function renderPlist(){
+  const qv=($('#psearch').value||'').trim();
+  const b=curBase();
+  const list=P.filter(p=>vis(p)&&(regOn==='all'||p.r===regOn)&&(!qv||(p.n+p.d+p.en+CATS[p.c][0]+REG[p.r]).includes(qv))).sort((x,y)=>(b?km(b,x)-km(b,y):0));
+  $('#plist').innerHTML=list.map(p=>{const st=PL[p.id]||{};return `<div class="pcard ${st.s?'st-'+st.s:''}" id="pc-${p.id}"><div class="row" style="gap:6px"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span><b class="grow">${esc(p.n)}</b>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}</div><div class="muted" style="font-size:13px;margin:2px 0 6px">${(()=>{const n=placeMedia(p).length;return n?`<span class="chip" style="margin-inline-end:6px"><i class="ti ti-camera"></i> ${n}</span>`:''})()}${CATS[p.c][0]} · ${REG[p.r]}${b?` · ~${Math.max(1,Math.round(km(b,p)*1.3))} ק״מ מ${esc(b.n)}`:''}</div><p style="margin:0 0 8px;font-size:15px">${esc(p.d)}</p><div class="row" style="gap:6px"><button class="btn sm" data-act="fly" data-id="${p.id}"><i class="ti ti-map-2"></i> במפה</button><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i> ניווט בגוגל מפות</a></div></div>`}).join('')||'<p class="muted">לא נמצא כלום.</p>';
+}
+let ML=null,MK={};
+const BOX={all:[[79.55,5.85],[81.95,9.88]],south:[[80.15,5.9],[80.78,6.07]],ella:[[80.97,6.8],[81.09,6.9]],hills:[[80.5,6.7],[81.15,7.45]],tri:[[80.35,7.78],[81.1,8.38]],east:[[81.55,6.6],[81.95,7.1]]};
+async function initMap(){
+  if(ML||!window.maplibregl){if(!window.maplibregl)$('#mlload').textContent='המפה לא נטענה. נסו לרענן.';return}
+  const base=new URL('.',location.href).href;
+  const b64=b=>{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+  let IDX=null;const CH={};
+  const gunzip=async u=>{if(u[0]!==0x1f||u[1]!==0x8b)return u.buffer;const st=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(st).arrayBuffer()};
+  maplibregl.addProtocol('lk',async p=>{IDX=IDX||await (await fetch(base+'tiles/index.json')).json();const k=p.url.slice(5);const n=IDX[k];if(n===undefined)return {data:new ArrayBuffer(0)};
+    CH[n]=CH[n]||fetch(base+'tiles/t'+n+'.json').then(r=>r.json());const c=await CH[n];return {data:await gunzip(b64(c[k]))}});
+  const src=null;
+  const layers=await (await fetch(base+'lib/layers.json')).json();
+  let GL=null;maplibregl.addProtocol('glyph',async p=>{GL=GL||await (await fetch(base+'lib/glyphs.json')).json();const k=decodeURIComponent(p.url.slice(8));const b=GL[k];if(!b)return {data:new ArrayBuffer(0)};const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return {data:u.buffer}});
+  ML=new maplibregl.Map({container:'ml',style:{version:8,glyphs:'glyph://{fontstack}/{range}',sprite:base+'sprites/light',sources:{protomaps:{type:'vector',tiles:['lk://{z}/{x}/{y}'],minzoom:0,maxzoom:14,attribution:'© OpenStreetMap'}},layers},bounds:BOX.all,maxBounds:[[78.6,5.2],[82.9,10.4]],minZoom:6,maxZoom:18,attributionControl:{compact:true},cooperativeGestures:false});
+  ML.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
+  ML.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+  ML.on('load',()=>{$('#mlload').hidden=true;zoomLbl();refreshMedia()});
+  ML.on('error',e=>console.warn(e&&e.error));
+  ML.on('zoomend',zoomLbl);
+  P.forEach(p=>{const el=document.createElement('div');el.className='mk'+(p.c==='town'?' town':'');el.innerHTML=`<i style="background:${CATS[p.c][1]}"></i><span>${esc(p.n)}</span>`;el.addEventListener('click',ev=>{ev.stopPropagation();pickPlace(p.id)});MK[p.id]=new maplibregl.Marker({element:el,anchor:'left',offset:[-10,0]}).setLngLat([p.lo,p.la]).addTo(ML)});
+  filterMarkers();
+}
+function zoomLbl(){if(!ML)return;const z=ML.getZoom();P.forEach(p=>{const m=MK[p.id];if(!m)return;m.getElement().classList.toggle('lo',!(p.pr===1||(p.pr===2&&z>=9.5)||z>=11.5))})}
+const vis=p=>!soloCat||(soloCat==='gf'?p.gf:p.c===soloCat);
+function filterMarkers(){P.forEach(p=>{const m=MK[p.id];if(m){m.getElement().style.display=vis(p)?'':'none';m.getElement().classList.toggle('sel',p.id===selId)}})}
+function pickPlace(id){selId=id;const p=PI[id];if(ML)ML.flyTo({center:[p.lo,p.la],zoom:Math.max(ML.getZoom(),14),speed:1.4});filterMarkers();renderDetail();$('#pdetail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function renderGM(){
+  const ord=['south','hills','culture','west','east','north'];
+  const my=S.mymap&&/^https:\/\//.test(S.mymap)?S.mymap:'';
+  $('#gm').innerHTML=`<div class="panel" hidden><div class="row"><h3 class="grow"><i class="ti ti-brand-google-maps"></i> המפה המשותפת שלנו</h3></div>
+  <p style="margin:8px 0 12px">${my?'כל הנקודות של הטיול על מפה אחת בגוגל מפות. נפתחת באפליקציה בטלפון.':'עוד לא חיברנו מפת גוגל עם כל הנקודות. ברגע שתהיה, מדביקים כאן את הקישור שלה.'}</p>
+  <div class="row">${my?`<a class="btn hot" href="${esc(my)}" target="_blank" rel="noopener"><i class="ti ti-map-2"></i> פתיחת המפה עם כל הנקודות</a>`:''}<a class="btn" href="https://www.google.com/maps/place/Sri+Lanka" target="_blank" rel="noopener"><i class="ti ti-world"></i> סרי לנקה בגוגל מפות</a></div>
+  <label style="display:block;margin-top:12px;font-size:14px" class="muted">קישור למפה שלנו בגוגל מפות<input data-act="sset" data-f="mymap" dir="ltr" value="${esc(S.mymap||'')}" placeholder="https://www.google.com/maps/d/..."></label></div>`+
+  ord.map(r=>{const ps=P.filter(p=>p.r===r);if(!ps.length)return '';return `<div class="panel"><h3>${REG[r]}</h3>${ps.map(p=>`<div class="todo-li" style="align-items:center"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span><span class="grow"><b>${esc(p.n)}</b> <span class="muted" style="font-size:13px">· ${CATS[p.c][0]}</span></span><a class="btn sm" href="${gmap(p)}" target="_blank" rel="noopener"><i class="ti ti-brand-google-maps"></i> מפה</a><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener" aria-label="ניווט אל ${esc(p.n)}"><i class="ti ti-navigation"></i></a></div>`).join('')}</div>`}).join('');
+}
+
+function renderMap(){
+  $('#presets').innerHTML=PRESETS.map(p=>`<button class="btn sm" data-act="pre" data-k="${p[0]}">${p[1]}</button>`).join('');
+  $('#legend').innerHTML=legendHTML();renderDetail();
+  if(!ML)initMap();else{setTimeout(()=>ML.resize(),50);refreshMedia()}
+}
+/* ---------- plan ---------- */
+function renderPlan(){
+  const t=today(),days=range();
+  let h=`<div class="panel"><div class="row"><h3 class="grow">${dlabel(S.start).dm} → ${dlabel(S.end).dm} · ${days.length} ימים</h3></div><div style="margin-top:10px">${phasesHTML()}</div><div class="row" style="margin-top:10px;font-size:13px">${['south','hills','culture','west'].map(r=>`<span class="chip"><span class="dotc r-${r}"></span>${REG[r]}</span>`).join('')}</div></div>`;
+  if(dbState==='on'&&got.days&&!Object.keys(DAYS).length)h+=`<div class="bubble"><p style="margin:0 0 10px">המסלול ריק ומחכה לכם. אפשר להתחיל מהימים הקבועים: הנחיתה והטיסה הביתה.</p><button class="btn hot" data-act="seed" data-k="days"><i class="ti ti-plane"></i> הוספת הימים הקבועים</button></div>`;
+  h+=days.map((s,i)=>{const d=dayOf(s)||{base:'',items:[]},b=PI[d.base],l=dlabel(s);
+    return `<div class="day ${s===t?'today':''}" id="d-${s}"><div class="dnum r-${b?b.r:'west'}">${l.dm}<small>${l.wd}</small><small>יום ${i+1}</small></div>
+    <div class="panel"><div class="row"><select data-act="dbase" data-date="${s}" aria-label="איפה ישנים" style="width:auto;flex:1;max-width:260px"><option value="">איפה ישנים?</option>${BASES.map(id=>`<option value="${id}" ${d.base===id?'selected':''}>${esc(PI[id].n)}</option>`).join('')}</select>${b?`<button class="btn sm" data-act="fly" data-id="${b.id}"><i class="ti ti-map-2"></i></button>`:''}</div>
+    <div style="margin-top:6px">${(d.items||[]).map((it,j)=>`<div class="ditem"><input type="checkbox" class="ck" data-act="dtog" data-date="${s}" data-i="${j}" ${it.d?'checked':''} aria-label="בוצע"><span class="grow ${it.d?'done':''}">${it.p&&PI[it.p]?`<button class="plink" data-act="fly" data-id="${it.p}">${esc(it.t)}</button>`:esc(it.t)}</span><button class="x" data-act="ddel" data-date="${s}" data-i="${j}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}</div>
+    <form class="row" data-act="dadd" data-date="${s}" style="margin-top:6px"><input name="t" placeholder="מה עושים ביום הזה?" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form>${jBlock(s)}</div></div>`}).join('');
+  $('#plan-body').innerHTML=h;
+}
+function saveDay(s,mut){
+  const cur=dayOf(s)||{base:'',items:[]};const d={base:cur.base||'',items:(cur.items||[]).map(x=>({...x})),note:cur.note||''};
+  mut(d);DAYS[s]=d;put('days/'+s,d);
+}
+
+/* ---------- lists ---------- */
+let GSEC=[];
+function gearHTML(all){
+  const its=all.filter(i=>i.l==='gear').sort((a,b)=>(a.o||0)-(b.o||0));
+  const secs=[];its.forEach(i=>{const g=i.g||'כללי';if(!secs.includes(g))secs.push(g)});GSEC.forEach(g=>{if(!secs.includes(g))secs.push(g)});
+  const dn=its.filter(i=>i.d).length,pct=its.length?Math.round(dn/its.length*100):0;
+  return `<div class="panel" style="grid-column:1/-1"><div class="row"><h3 class="grow"><i class="ti ti-backpack"></i> רשימת ציוד</h3><span class="muted">${dn}/${its.length} ארוז</span></div><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+  <p class="muted" style="margin:0 0 6px;font-size:14px">לוחצים על שם הפריט כדי לשנות אותו. וי = ארוז.</p>
+  <div class="grid g2" style="gap:12px">${secs.map(g=>{const li=its.filter(i=>(i.g||'כללי')===g);const d=li.filter(i=>i.d).length;
+    return `<div class="gsec" style="border:2px solid var(--ink);border-radius:14px;padding:10px 12px"><div class="row"><input class="grow" data-act="gren" data-g="${esc(g)}" value="${esc(g)}" aria-label="שם הקטגוריה" style="font-family:'Secular One',sans-serif;font-size:18px;border:0;background:transparent;padding:2px 0"><span class="muted">${d}/${li.length}</span><button class="x" data-act="gsecdel" data-g="${esc(g)}" aria-label="מחיקת קטגוריה"><i class="ti ti-trash"></i></button></div>
+    ${li.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="ארוז"><input class="grow ${i.d?'done':''}" data-act="iset" data-id="${esc(i.id)}" value="${esc(i.t)}" aria-label="שם הפריט" style="border:0;background:transparent;padding:4px 0;min-width:0"><button class="x" data-act="idel" data-id="${esc(i.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
+    <form class="row" data-act="iadd" data-l="gear" data-g="${esc(g)}" style="margin-top:6px"><input name="t" placeholder="להוסיף ל${esc(g)}…" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>`}).join('')}</div>
+  <form class="row" data-act="gsecadd" style="margin-top:12px"><input name="t" placeholder="קטגוריה חדשה (למשל: תיק גלישה)" class="grow"><button class="btn sm sea"><i class="ti ti-folder-plus"></i> קטגוריה</button></form></div>`;
+}
+
+const GUIDE=[
+{k:'start',ic:'ti-hand-click',bg:'#FFD45C',t:'מתחילים: מי אתה?',go:'today',s:[
+'בכניסה הראשונה האתר שואל "מי אתה?". לוחצים על השם שלכם, ואז "כן!".',
+'אחר כך מכניסים פעם אחת את קוד הטיול (לויזו יגיד לכם מה הוא). הטלפון זוכר אותו, ומאותו רגע אפשר לערוך ולהעלות הכל.',
+'האתר זוכר אתכם בטלפון, ולא ישאל שוב. כדי להחליף, יש בחירת שם בפינה למעלה.',
+'בטלפון: התפריט המלא נפתח מהכפתור למעלה, ובתחתית יש קיצורים: היום, טיסות, מפה, מסלול, עוד.',
+'הכל נשמר לבד ומתעדכן אצל שניכם. אין כפתור "שמירה".'],tip:'טיפ: בטלפון לוחצים "שיתוף" ואז "הוספה למסך הבית", וככה האתר נפתח כמו אפליקציה.'},
+{k:'photo',ic:'ti-camera-plus',bg:'#8EE0D8',t:'צילמתי משהו, איך מעלים?',go:'today',s:[
+'לויזו: בדף "היום" יש כפתור "צילמתי משהו". חורחה: נכנסים ל"מסלול ויומן", ביום של היום לוחצים "תמונות, סרטונים ויומן" ואז על ריבוע המצלמה.',
+'הקבצים נכנסים ליומן של היום, ומופיעים גם על המפה במקום שבו צולמו. המיקום נלקח מהתמונה עצמה.',
+'רוצים לשייך ליום אחר? במסלול ויומן, ביום הרצוי, לוחצים "תמונות, סרטונים ויומן" ואז על ריבוע המצלמה.',
+'רוצים לשייך למקום מסוים? במפה, לוחצים על הנקודה, ובכרטיס של המקום לוחצים "הוספה" ליד המצלמה.',
+'לחיצה על תמונה פותחת אותה בגדול. שם אפשר לדפדף, לשמור לטלפון, לפתוח, ולשנות לאיזה מקום היא שייכת.'],tip:'סרטונים: עד 32MB לסרטון. סרטון ארוך? קצרו אותו בטלפון לפני ההעלאה.'},
+{k:'journal',ic:'ti-notebook',bg:'#FFB3A7',t:'לכתוב ביומן',go:'plan',s:[
+'נכנסים ל"מסלול ויומן". כל יום בטיול הוא כרטיס.',
+'בכרטיס של היום לוחצים "תמונות, סרטונים ויומן".',
+'כותבים "משפט היום" ו"רגע של לב פתוח", ובוחרים כמה גלים היה הים (1 עד 5).',
+'לוחצים "סיום". בסוף הטיול זה הופך לסיפור של כל המסע.'],tip:'הכפתור הצף "להיום" במסלול קופץ ישר ליום של היום.'},
+{k:'map',ic:'ti-map-2',bg:'#B7E59B',t:'המפה',go:'map',s:[
+'מתחת למפה יש כפתורים של אזורים (החוף הדרומי, אלה, ההרים…) שמקפיצים את המפה לשם.',
+'כפתורי הקטגוריות: לחיצה על "גלישה", למשל, מראה רק גלישה. לחיצה נוספת או "הכל" מחזירה הכל. יש גם "ללא גלוטן".',
+'לוחצים על נקודה במפה, ונפתח כרטיס עם הסבר, טיפים ומרחק.',
+'בכרטיס: "ניווט לשם בגוגל מפות" פותח ניווט בטלפון. "הוספה ליום" מכניס את המקום למסלול. אפשר גם לכתוב הערות ולהעלות תמונות למקום.',
+'תמונות שהעליתם מופיעות על המפה כעיגולי תמונה. לחיצה עליהם פותחת אותן.'],tip:'מקרבים ומרחיקים עם שתי אצבעות. השמות של המקומות הקטנים מופיעים כשמתקרבים.'},
+{k:'places',ic:'ti-sparkles',bg:'#D9C7FF',t:'אטרקציות, מסעדות וגלישה',go:'places',s:[
+'באטרקציות יש מאות מקומות: גלישה, בתי ספר לגלישה, חופים, טבע, תצפיות, תרבות, ספארי, מסעדות, ללא גלוטן ותחנות רכבת.',
+'מסננים לפי אזור ולפי סוג, או מחפשים בשורת החיפוש.',
+'לכל מקום יש "במפה", שמראה אותו על המפה, ו"ניווט בגוגל מפות".'],tip:null},
+{k:'plan',ic:'ti-route',bg:'#FFD45C',t:'לתכנן את המסלול',go:'plan',s:[
+'ב"מסלול ויומן" כל יום הוא כרטיס. בוחרים בו "איפה ישנים" (הבסיס של היום).',
+'מוסיפים לכל יום דברים לעשות עם השורה "להוסיף…", ומסמנים וי כשעשיתם.',
+'כשבוחרים בסיס, הוא מתעדכן גם ב"איפה אנחנו במסע" בדף הבית.'],tip:'אפשר גם להוסיף מקום ליום ישר מהמפה, עם "הוספה ליום".'},
+{k:'flights',ic:'ti-plane',bg:'#8EE0D8',t:'טיסות',go:'flights',s:[
+'ביומן הטיסות יש את כל הטיסות, עם שעות, מושבים ומספר הזמנה.',
+'"סטטוס חי" ו־FlightRadar פותחים את מצב הטיסה בזמן אמת.',
+'כפתור העיפרון מאפשר לשנות שעה, שער או סטטוס, או להוסיף טיסה.'],tip:null},
+{k:'gear',ic:'ti-backpack',bg:'#B7E59B',t:'ציוד ורשימות',go:'gear',s:[
+'ב"ציוד": כל הציוד לפי קטגוריות. וי = ארוז. לוחצים על השם כדי לשנות אותו, ועל הפח כדי למחוק.',
+'שורת "להוסיף…" בכל קטגוריה מוסיפה פריט. למטה אפשר לפתוח קטגוריה חדשה.',
+'ב"רשימות": משימות לפני הטיסה, חייבים לעשות, ומשימות השטח של חורחה.'],tip:null},
+{k:'jorge',ic:'ti-binoculars',bg:'#FFB3A7',t:'חורחה: הכלים שלך',go:'today',s:[
+'כשנכנסים בתור חורחה, דף הבית מראה כמה זמן נשאר עד שלויזו נוחת, עם סטטוס הטיסה שלו.',
+'"מצב הים היום": לחיצה אחת (שטוח, קטן ונעים, טוב!, ענק) ולויזו רואה את זה אצלו בדף הבית. אפשר להוסיף הערה.',
+'"דיווח מהשטח": מצאת מקום טוב, מסעדה או שובר? כותבים ושולחים, וזה מופיע אצל לויזו.',
+'"משימות שטח": מה לויזו ביקש לבדוק לפני שהוא מגיע. מסמנים וי כשסגרת.',
+'צילמת? ב"מסלול ויומן", ביום הרלוונטי, לוחצים "תמונות, סרטונים ויומן" ועל ריבוע המצלמה.'],tip:null},
+{k:'info',ic:'ti-info-circle',bg:'#D9C7FF',t:'מידע שימושי',go:'info',s:[
+'מחשבון כסף: כותבים רופי ומקבלים שקלים, או הפוך. השער ניתן לעדכון.',
+'מוניות ואוכל: PickMe ו־Uber.',
+'טלפונים חשובים: אנשי קשר משלכם עם כפתור וואטסאפ, וגם מספרי חירום.',
+'וגם: עונות גלישה, סים, כסף, תחבורה ומשפטים בסינהלה.'],tip:null}
+];
+const GQ=[
+['ti-tools-kitchen-2','רעבים','מסעדות מומלצות','map','rest'],
+['ti-wheat-off','ללא גלוטן','מקומות שמתאימים','map','gf'],
+['ti-coffee','קפה ושקיעה','בתי קפה וברים','map','food'],
+['ti-ripple','איפה לגלוש','כל שוברי הגלים','map','surf'],
+['ti-school','שיעור גלישה','בתי ספר ומחנות','map','school'],
+['ti-beach','חוף או שנורקל','ים ומים','map','sea'],
+['ti-mountain','מה עושים היום','טבע וטיולים','map','hike'],
+['ti-paw','חיות וספארי','ספארי ולוויתנים','map','wild'],
+['ti-train','רכבת','כל התחנות','map','train'],
+['ti-navigation','איך מגיעים','בוחרים מקום ← ניווט בגוגל מפות','map',''],
+['ti-car','צריך מונית','PickMe ו־Uber','info',''],
+['ti-cash','כמה זה בשקלים','מחשבון כסף','info',''],
+['ti-camera-plus','צילמתי משהו','מעלים מהגלריה','today',''],
+['ti-notebook','לכתוב על היום','היומן של היום','plan',''],
+['ti-plane','מתי טסים','יומן טיסות','flights',''],
+['ti-backpack','מה לארוז','רשימת ציוד','gear',''],
+['ti-phone','מספר חשוב','אנשי קשר וחירום','info',''],
+['ti-help-circle','משהו לא ברור','המדריך המלא למטה','',''],
+];
+function renderGuide(){
+  const order=me==='b'?['jorge','photo','start','journal','map','places','gear','plan','flights','info']:['start','photo','journal','map','places','plan','flights','gear','jorge','info'];
+  const by=Object.fromEntries(GUIDE.map(g=>[g.k,g]));
+  const jg=me==='b';
+  $('#guide-body').innerHTML=`<div class="bubble"><p style="margin:0">${jg?'חורחה, ':''}האתר הזה הוא החבר שלכם לכל הטיול: לאן ללכת, איפה לאכול, איך מגיעים, והיומן שנשאר לכם לתמיד. אין פה מה לשבור, הכל נשמר לבד.</p></div>
+  <h3 style="margin:6px 0 0">כל יום בטיול, 3 דברים</h3>
+  <div class="gday">
+    <div class="gs" style="background:#FFD45C"><b>☀️ בבוקר</b><span>פותחים <b style="font-size:16px">מסלול</b> ורואים מה היום. אין תוכנית? <b style="font-size:16px">מפה</b> ובוחרים מה בא לכם.</span><a class="btn sm" href="#plan">למסלול</a></div>
+    <div class="gs" style="background:#8EE0D8"><b>📸 במהלך היום</b><span>${jg?'צילמת? ב<b style="font-size:16px">מסלול ויומן</b>, ביום של היום, לוחצים "תמונות, סרטונים ויומן" ועל ריבוע המצלמה.':'צילמתם? בדף הבית לוחצים <b style="font-size:16px">"צילמתי משהו"</b>.'} התמונה נכנסת ליומן ולמפה לבד.</span><a class="btn sm" href="#${jg?'plan':'today'}">${jg?'ליומן':'לדף הבית'}</a></div>
+    <div class="gs" style="background:#FFB3A7"><b>🌙 בערב</b><span>ביומן של היום: משפט אחד, רגע של לב פתוח, כמה גלים היה. דקה אחת.</span><a class="btn sm" href="#plan">ליומן</a></div>
+  </div>
+  <h3 style="margin:10px 0 0">מה צריך עכשיו? לוחצים וזה לוקח אתכם לשם</h3>
+  <div class="gq">${GQ.map(q=>jg&&q[1]==='צילמתי משהו'?['ti-camera-plus','צילמתי משהו','מעלים ביומן של היום','plan','']:q).map(q=>`<button data-act="gogo" data-v="${q[3]}" data-c="${q[4]}"><i class="ti ${q[0]}"></i><b>${q[1]}</b><span class="muted">${q[2]}</span></button>`).join('')}</div>
+  <h3 id="guide-full" style="margin:10px 0 0">המדריך המלא, לפי נושא</h3>`+order.map(k=>{const g=by[k];return `<details class="gd" ${jg&&k==='jorge'?'open':''}><summary><span class="gi" style="background:${g.bg}"><i class="ti ${g.ic}"></i></span>${g.t}</summary><div class="gb"><ol>${g.s.map(x=>`<li>${x}</li>`).join('')}</ol>${g.tip?`<div class="tip"><i class="ti ti-bulb"></i> ${g.tip}</div>`:''}<a class="btn sm sea" href="#${g.go}" style="margin-top:12px"><i class="ti ti-arrow-left"></i> קחו אותי לשם</a></div></details>`}).join('');
+}
+function renderGear(){$('#gear-body').innerHTML=gearHTML(Object.values(ITEMS))}
+function renderLists(){
+  const all=Object.values(ITEMS);
+  let h='';
+  h+=Object.entries(LISTS).map(([l,[t,ic]])=>{
+    const its=all.filter(i=>i.l===l).sort((a,b)=>(a.o||0)-(b.o||0)),dn=its.filter(i=>i.d).length,pct=its.length?Math.round(dn/its.length*100):0;
+    return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ${ic}"></i> ${t}</h3><span class="muted">${dn}/${its.length}</span></div><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+    ${its.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="בוצע"><span class="grow ${i.d?'done':''}">${esc(i.t)}</span><button class="chip who w-${i.w}" data-act="iwho" data-id="${esc(i.id)}" title="למי זה שייך">${esc(nm(i.w))}</button><button class="x" data-act="idel" data-id="${esc(i.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
+    <form class="row" data-act="iadd" data-l="${l}" style="margin-top:8px"><input name="t" placeholder="להוסיף…" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>`}).join('');
+  $('#lists-body').innerHTML=h;
+}
+
+/* ---------- journal (merged into plan) ---------- */
+function jBlock(s){
+  const j=JR[s]||{},ed=editJ===s,ph=j.photos||[];
+  const photos=ph.map((x,k)=>{const m=mItem(x),u=BLOB(m.id);return `<figure data-act="lb" data-date="${s}" data-k="${k}" style="cursor:zoom-in">${m.v?`<video src="${u}#t=0.1" muted playsinline preload="metadata"></video><span class="vbadge"><i class="ti ti-player-play"></i></span>`:`<img src="${u}" alt="תמונה מ${dlabel(s).dm}" loading="lazy">`}${ed?`<button class="x" data-act="jdelph" data-date="${s}" data-k="${k}" aria-label="הסרה"><i class="ti ti-x"></i></button>`:''}</figure>`}).join('');
+  const waves=()=>`<div class="waves" role="group" aria-label="כמה טוב היה הים">${[1,2,3,4,5].map(v=>`<button class="${v<=(j.wave||0)?'on':''}" ${ed?`data-act="jwave" data-date="${s}" data-v="${v}"`:'disabled'} aria-label="${v} גלים"><i class="ti ti-ripple"></i></button>`).join('')}</div>`;
+  const has=ph.length||j.text||j.heart||j.wave;
+  return `<div class="jpart"><div class="row"><b class="grow" style="font-family:'Secular One',sans-serif;font-weight:400"><i class="ti ti-notebook"></i> יומן</b>${j.by&&has?`<span class="chip who w-${j.by}">${esc(nm(j.by))}</span>`:''}<button class="btn sm ${ed?'sea':''}" data-act="jedit" data-date="${s}"><i class="ti ti-${ed?'check':'camera-plus'}"></i> ${ed?'סיום':has?'עריכה':'תמונות, סרטונים ויומן'}</button></div>
+  ${photos||ed?`<div class="photos" style="margin-top:8px">${photos}${ed&&assets?`<label class="btn" style="aspect-ratio:1;justify-content:center;flex-direction:column;min-height:0"><i class="ti ti-camera-plus" style="font-size:28px"></i>תמונות וסרטונים<input type="file" accept="image/*,video/*" multiple data-act="jphoto" data-date="${s}" hidden></label>`:''}</div>`:''}
+  ${ed&&!assets?`<p class="muted" style="margin:6px 0 0;font-size:14px">כדי להעלות תמונות צריך את קוד הטיול. <button class="btn sm" data-act="askcode">הכנסת קוד</button></p>`:''}
+  ${ed?`<textarea data-act="jtext" data-date="${s}" placeholder="משפט היום" style="margin-top:8px">${esc(j.text||'')}</textarea><textarea data-act="jheart" data-date="${s}" placeholder="רגע של לב פתוח" style="margin-top:8px">${esc(j.heart||'')}</textarea>${waves()}`
+  :`${j.text?`<p class="quote" style="margin:8px 0 0">״${esc(j.text)}״</p>`:''}${j.heart?`<p class="heart" style="margin:6px 0 0"><i class="ti ti-heart"></i> ${esc(j.heart)}</p>`:''}${j.wave?waves():''}`}</div>`;
+}
+
+function renderJournal(){
+  const t=today(),days=range(),started=t>=S.start;
+  let h='';
+  if(!started)h+=`<div class="bubble"><p style="margin:0">היומן נפתח ביום הנחיתה. כל ערב: תמונה או שתיים, משפט אחד, כמה גלים היה היום, ורגע אחד של לב פתוח. בסוף הטיול זה הופך לסיפור שלכם.</p></div>`;
+  h+=days.map((s,i)=>{
+    const j=JR[s]||{},l=dlabel(s),d=dayOf(s),b=d&&PI[d.base],future=s>t,ed=editJ===s;
+    if(future&&!j.text&&!(j.photos||[]).length)return `<div class="day" style="opacity:.55"><div class="dnum r-${b?b.r:'west'}">${l.dm}<small>יום ${i+1}</small></div><div class="panel" style="padding:10px 14px"><span class="muted">${b?esc(b.n)+' · ':''}עוד לא הגענו</span></div></div>`;
+    const photos=(j.photos||[]).map((id,k)=>`<figure><img src="${BLOB(id)}" alt="תמונה מיום ${i+1}" loading="lazy">${ed?`<button class="x" data-act="jdelph" data-date="${s}" data-k="${k}" aria-label="הסרת תמונה"><i class="ti ti-x"></i></button>`:''}</figure>`).join('');
+    const waves=n=>`<div class="waves" role="group" aria-label="כמה טוב היה הים">${[1,2,3,4,5].map(v=>`<button class="${v<=(j.wave||0)?'on':''}" ${ed?`data-act="jwave" data-date="${s}" data-v="${v}"`:'disabled'} aria-label="${v} גלים"><i class="ti ti-ripple"></i></button>`).join('')}</div>`;
+    return `<div class="day ${s===t?'today':''}" id="j-${s}"><div class="dnum r-${b?b.r:'west'}">${l.dm}<small>${l.wd}</small><small>יום ${i+1}</small></div>
+    <div class="panel jday"><div class="row"><b class="grow disp" style="font-size:20px">${b?esc(b.n):''}</b>${j.by?`<span class="chip who w-${j.by}">כתב: ${esc(nm(j.by))}</span>`:''}<button class="btn sm" data-act="jedit" data-date="${s}"><i class="ti ti-${ed?'check':'pencil'}"></i> ${ed?'סיום':'כתיבה'}</button></div>
+    ${photos||ed?`<div class="photos">${photos}${ed&&assets?`<label class="btn" style="aspect-ratio:1;justify-content:center;flex-direction:column"><i class="ti ti-camera-plus" style="font-size:28px"></i>תמונה<input type="file" accept="image/*" multiple data-act="jphoto" data-date="${s}" hidden></label>`:''}</div>`:''}
+    ${ed&&!assets?`<p class="muted" style="margin:0;font-size:14px">העלאת תמונות זמינה למי שיש לו הרשאת עריכה באתר.</p>`:''}
+    ${ed?`<textarea data-act="jtext" data-date="${s}" placeholder="משפט היום">${esc(j.text||'')}</textarea><textarea data-act="jheart" data-date="${s}" placeholder="רגע של לב פתוח">${esc(j.heart||'')}</textarea>${waves()}`:`${j.text?`<p class="quote" style="margin:0">״${esc(j.text)}״</p>`:'<p class="muted" style="margin:0">עוד לא כתבתם כלום על היום הזה.</p>'}${j.heart?`<p class="heart" style="margin:0"><i class="ti ti-heart"></i> ${esc(j.heart)}</p>`:''}${j.wave?waves():''}`}
+    </div></div>`}).join('');
+  $('#journal-body').innerHTML=h;
+}
+function saveJ(s,mut){const j={...(JR[s]||{}),photos:[...((JR[s]||{}).photos||[])]};mut(j);j.by=me;JR[s]=j;put('journal/'+s,j)}
+async function shrink(file,max=1600){
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}catch(e){return file}
+}
+
+/* ---------- flights ---------- */
+let editF=null;
+const FST={plan:['מתוכנן','var(--panel)'],ontime:['בזמן','#8EE0D8'],late:['מעוכב','#FFD45C'],cancel:['בוטל','#FF8A7A'],done:['נחת','#B7E59B']};
+const fdt=v=>{if(!v)return '—';const[d,t]=v.split('T');const l=dlabel(d);return `${l.wd} ${l.dm}${t?' · '+t.slice(0,5):''}`};
+function renderFlights(){
+  const fl=Object.values(FL).sort((a,b)=>String(a.dep||'').localeCompare(String(b.dep||'')));
+  let h=`<div class="bubble"><p style="margin:0">כאן נשמרות כל הטיסות (כל קטע בנפרד, למשל תל אביב ← אבו דאבי ← קולומבו). את הסטטוס החי פותחים בכפתור, ישר מול חברת התעופה ומעקב הטיסות.</p></div>`;
+  
+  if(false){}
+  else if(got.fl&&!fl.length)h+=`<div class="panel"><p style="margin:0 0 10px">עוד אין טיסות ביומן.</p><button class="btn hot" data-act="fadd"><i class="ti ti-plus"></i> להוסיף את הטיסה הראשונה</button></div>`;
+  h+=fl.map(f=>{const id=f.id,ed=editF===id,st=FST[f.st]||FST.plan,dn=f.dep?diff(today(),f.dep.split('T')[0]):null,no=String(f.no||'').replace(/\s/g,'');
+    if(ed)return `<div class="panel flight"><div class="row"><h3 class="grow">עריכת טיסה</h3><button class="btn sm sea" data-act="fedit" data-id="${esc(id)}"><i class="ti ti-check"></i> סיום</button></div>
+      <div class="fgrid">${[['no','מספר טיסה','EY 595'],['al','חברה','Etihad'],['from','מאיפה (קוד)','TLV'],['to','לאן (קוד)','CMB'],['ref','קוד הזמנה',''],['seat','מושבים','']].map(([k,l,ph])=>`<label>${l}<input data-act="fset" data-id="${esc(id)}" data-f="${k}" value="${esc(f[k]||'')}" placeholder="${ph}" ${k==='no'||k==='from'||k==='to'||k==='ref'?'dir="ltr"':''}></label>`).join('')}
+      <label>המראה<input type="datetime-local" data-act="fset" data-id="${esc(id)}" data-f="dep" value="${esc(f.dep||'')}"></label><label>נחיתה<input type="datetime-local" data-act="fset" data-id="${esc(id)}" data-f="arr" value="${esc(f.arr||'')}"></label>
+      <label>מי טס<select data-act="fset" data-id="${esc(id)}" data-f="who">${['ab','a','b'].map(w=>`<option value="${w}" ${f.who===w?'selected':''}>${esc(nm(w))}</option>`).join('')}</select></label></div>
+      <textarea data-act="fset" data-id="${esc(id)}" data-f="note" placeholder="הערות: טרמינל, כבודה, גלשן…">${esc(f.note||'')}</textarea>
+      <button class="btn sm" data-act="fdel" data-id="${esc(id)}" style="justify-self:start"><i class="ti ti-trash"></i> מחיקת הטיסה</button></div>`;
+    return `<div class="panel flight"><div class="row"><span class="chip"><i class="ti ti-plane"></i> ${esc(f.al||'טיסה')} <b dir="ltr">${esc(f.no||'')}</b></span><span class="chip who w-${f.who||'ab'}">${esc(nm(f.who||'ab'))}</span>${dn!==null&&dn>=0?`<span class="chip" style="background:var(--sun);color:#1B1A2E">${dn===0?'היום!':'בעוד '+dn+' ימים'}</span>`:''}<span class="grow"></span><button class="btn sm" data-act="fedit" data-id="${esc(id)}"><i class="ti ti-pencil"></i></button></div>
+      <div class="froute"><div><div class="code" dir="ltr">${esc(f.from||'???')}</div><div class="muted">${fdt(f.dep)}</div></div><div class="fline"><i class="ti ti-plane"></i></div><div><div class="code" dir="ltr">${esc(f.to||'???')}</div><div class="muted">${fdt(f.arr)}</div></div></div>
+      <div class="row"><label class="row" style="gap:6px">סטטוס<select data-act="fset" data-id="${esc(id)}" data-f="st" style="width:auto;background:${st[1]};color:#1B1A2E">${Object.entries(FST).map(([k,v])=>`<option value="${k}" ${(f.st||'plan')===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>${f.ref?`<span class="chip">הזמנה: <b dir="ltr">${esc(f.ref)}</b></span>`:''}${f.seat?`<span class="chip">מושבים: ${esc(f.seat)}</span>`:''}</div>
+      ${no?`<div class="row"><a class="btn sea" href="https://www.google.com/search?q=${encodeURIComponent(no+' flight status')}" target="_blank" rel="noopener"><i class="ti ti-broadcast"></i> סטטוס חי</a><a class="btn" href="https://www.flightradar24.com/data/flights/${encodeURIComponent(no.toLowerCase())}" target="_blank" rel="noopener"><i class="ti ti-radar"></i> מעקב על המפה</a><a class="btn" href="https://www.etihad.com/" target="_blank" rel="noopener"><i class="ti ti-ticket"></i> אתר החברה</a></div>`:''}
+      ${f.note?`<p class="muted" style="margin:0">${esc(f.note)}</p>`:''}</div>`}).join('');
+  $('#flights-body').innerHTML=h;
+}
+function nextFlightHTML(){
+  const f=Object.values(FL).filter(x=>x.dep&&x.dep.split('T')[0]>=today()).sort((a,b)=>a.dep.localeCompare(b.dep))[0];
+  if(!f)return `<div class="panel"><h3><i class="ti ti-plane"></i> הטיסה הבאה</h3><p class="muted" style="margin:6px 0 10px">עוד לא הוספתם טיסות.</p><a class="btn" href="#flights">ליומן הטיסות</a></div>`;
+  return `<div class="panel"><h3><i class="ti ti-plane"></i> הטיסה הבאה</h3><div class="froute" style="margin:10px 0"><div><div class="code" style="font-size:34px" dir="ltr">${esc(f.from||'')}</div><div class="muted">${fdt(f.dep)}</div></div><div class="fline"><i class="ti ti-plane"></i></div><div><div class="code" style="font-size:34px" dir="ltr">${esc(f.to||'')}</div><div class="muted">${fdt(f.arr)}</div></div></div><a class="btn" href="#flights">ליומן הטיסות</a></div>`;
+}
+
+/* ---------- places ---------- */
+let regOn='all';
+function renderPlaces(){
+  $('#rfilter').innerHTML=[['all','הכל'],...Object.entries(REG)].map(([k,v])=>`<button class="chip" style="cursor:pointer;min-height:36px;${regOn===k?'background:var(--sun);color:#1B1A2E':''}" data-act="reg" data-k="${k}">${v}</button>`).join('')+legendHTML();
+  renderPlist();
+}
+
+/* ---------- info ---------- */
+function renderInfo(){
+  const cons=Object.values(CON).sort((a,b)=>(a.o||0)-(b.o||0));
+  const rate=+S.rate||108;
+  $('#info-body').innerHTML=`<div class="panel" style="grid-column:1/-1"><div class="row"><h3 class="grow"><i class="ti ti-calculator"></i> מחשבון כסף: רופי ↔ שקל</h3><span class="muted" style="font-size:13px">1 ₪ ≈ <input data-act="sset" data-f="rate" value="${rate}" inputmode="decimal" aria-label="שער" style="width:80px;min-height:32px;padding:2px 6px;display:inline-block"> רופי</span></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px">
+  <label class="muted" style="font-size:14px">כמה שילמתי ברופי (LKR)<input id="cv-lkr" inputmode="decimal" placeholder="למשל 3500" style="font-size:24px;min-height:56px"></label>
+  <label class="muted" style="font-size:14px">כמה זה בשקלים (₪)<input id="cv-ils" inputmode="decimal" placeholder="0" style="font-size:24px;min-height:56px"></label></div>
+  <div class="row" style="margin-top:10px">${[500,1000,2000,5000,10000].map(n=>`<button class="btn sm" data-act="cvq" data-v="${n}">${n.toLocaleString('he-IL')} רופי</button>`).join('')}</div>
+  <p class="muted" style="font-size:13px;margin:8px 0 0">השער בערך, וכדאי לעדכן אותו ידנית בשדה למעלה לפי מה שהכספומט או הצ׳יינג׳ נותנים.</p></div>
+  <div class="panel"><h3><i class="ti ti-motorbike"></i> מוניות, טוק־טוקים ומשלוחי אוכל</h3>
+  <div class="todo-li"><span class="grow"><b>PickMe</b><br><span class="muted" style="font-size:14px">האפליקציה המקומית: טוק־טוקים, מוניות, ומשלוחי אוכל ב־PickMe Food.</span></span><a class="btn sm hot" href="https://pickme.lk/" target="_blank" rel="noopener">פתיחה</a></div>
+  <div class="todo-li"><span class="grow"><b>Uber ו־Uber Eats</b><br><span class="muted" style="font-size:14px">נסיעות ומשלוחי אוכל, בעיקר בקולומבו ובערים הגדולות.</span></span><a class="btn sm" href="https://www.uber.com/cities/colombo" target="_blank" rel="noopener">פתיחה</a></div>
+  <p class="muted" style="font-size:14px;margin:8px 0 0">באזור ווליגמה והדרום האפליקציות פחות זמינות. שמרו מספרים של נהגים וטוק־טוקים טובים ב״טלפונים שלנו״.</p></div>
+`+`
+  <div class="panel"><h3><i class="ti ti-waves"></i> עונות הגלישה</h3><table class="info-t"><tr><th>איפה</th><th>עונה</th><th>בטיול שלנו</th></tr><tr><td>ווליגמה והדרום־מערב</td><td>נובמבר–מרץ</td><td class="ok">בעונה</td></tr><tr><td>ארוגם / טרינקומלי</td><td>מאי–ספטמבר</td><td class="no">לא בעונה</td></tr><tr><td>אוקטובר, אפריל</td><td>עונות מעבר</td><td class="muted">—</td></tr></table><p class="muted" style="font-size:14px;margin:8px 0 0">אוקטובר הוא החודש הכי גרוע. שייט לווייתנים במיריסה: בערך נובמבר–אפריל.</p><a class="btn sm" style="margin-top:8px" href="https://www.google.com/search?q=Weligama+surf+forecast" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> תחזית גלים לווליגמה</a></div>
+  <div class="panel"><h3><i class="ti ti-phone"></i> טלפונים שלנו</h3>
+  ${dbState==='on'&&got.con&&!cons.length?`<button class="btn hot" data-act="seed" data-k="con" style="margin:8px 0"><i class="ti ti-wand"></i> יצירת רשימת טלפונים</button>`:''}
+  ${cons.map(c=>`<div class="row" style="padding:6px 0;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)"><input data-act="cset" data-id="${esc(c.id)}" data-f="n" value="${esc(c.n)}" aria-label="שם" style="flex:1 1 140px"><input data-act="cset" data-id="${esc(c.id)}" data-f="ph" value="${esc(c.ph)}" placeholder="מספר" inputmode="tel" dir="ltr" aria-label="מספר" style="flex:1 1 120px">${c.ph?`<a class="btn sm" href="https://wa.me/${esc(String(c.ph).replace(/\D/g,''))}" target="_blank" rel="noopener" aria-label="וואטסאפ"><i class="ti ti-brand-whatsapp"></i></a>`:''}<button class="x" data-act="cdel" data-id="${esc(c.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
+  ${dbState==='on'?`<button class="btn sm" data-act="cadd" style="margin-top:10px"><i class="ti ti-plus"></i> טלפון חדש</button>`:''}</div>
+  <div class="panel"><h3><i class="ti ti-sim"></i> תקשורת וכסף</h3><ul style="margin:8px 0 0;padding-inline-start:18px"><li><b>סים:</b> Dialog, קונים כבר בשדה.</li><li><b>כספומט:</b> BOC (Bank of Ceylon).</li><li><b>מטבע:</b> רופי סרי לנקי (LKR). מזומן לטוק־טוקים ולאוטובוסים.</li><li><b>חשמל:</b> שקעים מסוג D ו־G, ‏230V. צריך מתאם.</li></ul></div>
+  <div class="panel"><h3><i class="ti ti-bus"></i> תחבורה</h3><ul style="margin:8px 0 0;padding-inline-start:18px"><li><b>מוניות ונהגים:</b> שומרים מספרים של נהגים טובים (ברשימה למעלה). יש גם את האפליקציה PickMe.</li><li><b>אוטובוסים:</b> עולים בתחנה ומשלמים מזומן.</li><li><b>רכבות:</b> מחפשים בגוגל Sri Lanka Railways. הרכבת מאלה לקנדי היא הכי יפה, וגם קו החוף מקולומבו לווליגמה יפה מאוד.</li></ul></div>
+  <div class="panel"><h3><i class="ti ti-urgent"></i> חירום</h3><table class="info-t"><tr><td>משטרה</td><td dir="ltr" style="text-align:end"><b>119</b></td></tr><tr><td>אמבולנס (Suwa Seriya)</td><td dir="ltr" style="text-align:end"><b>1990</b></td></tr></table></div>
+  <div class="panel"><h3><i class="ti ti-message-language"></i> סינהלית להישרדות</h3><table class="info-t"><tr><td><b>אָיוּבּוֹוָן</b></td><td>שלום (ושתחיה הרבה)</td></tr><tr><td><b>בּוֹהוֹמָה סְתוּתִי</b></td><td>תודה רבה</td></tr><tr><td><b>קִיאָדָה?</b></td><td>כמה זה?</td></tr><tr><td><b>אוֹו / נֶהֶ</b></td><td>כן / לא</td></tr></table></div>
+  <div class="panel"><h3><i class="ti ti-settings"></i> הגדרות הטיול</h3>
+  <div class="grid" style="gap:10px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label>כינוי ראשון<input data-act="sset" data-f="a" value="${esc(S.a)}"></label><label>כינוי שני<input data-act="sset" data-f="b" value="${esc(S.b)}"></label><label>נחיתה<input type="date" data-act="sset" data-f="start" value="${S.start}"></label><label>טיסה חזרה<input type="date" data-act="sset" data-f="end" value="${S.end}"></label></div>
+  <p class="muted" style="font-size:14px;margin:10px 0 0">כל מי שיש לו את הקישור יכול לראות. כדי לערוך ולהעלות תמונות צריך את קוד הטיול. <button class="btn sm" data-act="askcode">${SBX.code?'החלפת קוד':'הכנסת קוד'}</button></p></div>`;
+}
+
+/* ---------- router ---------- */
+const R={today:renderToday,flights:renderFlights,map:renderMap,places:renderPlaces,plan:renderPlan,lists:renderLists,gear:renderGear,guide:renderGuide,journal:renderJournal,info:renderInfo};
+function show(v){
+  if(v==='journal')v='plan';
+  if(!R[v])v='today';view=v;
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
+  document.querySelectorAll('nav.tabs a,.side a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.body.classList.remove('menu-open');
+  R[v]();reveal();if(v==='today')headline();
+  $('#fab').hidden=v!=='plan';
+}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
+function reveal(){if(!io)return;document.querySelectorAll('main>section:not([hidden]) :is(.panel,.bubble,.pcard,.day,.heroband):not(.mapbox):not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i,6)*60+'ms';io.observe(el)})}
+function rerender(){
+  const a=document.activeElement;
+  if(a&&a.matches('input:not([type=checkbox]):not([type=file]),textarea,select')&&a.closest('main')){pending=true;return}
+  R[view]();
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending){const a=document.activeElement;if(!(a&&a.matches('input,textarea,select')&&a.closest('main'))){pending=false;R[view]()}}},50));
+addEventListener('hashchange',()=>{show(location.hash.slice(1));scrollTo({top:0})});
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.closest('.dcard')){e.preventDefault();const s=e.target.closest('.dcard').dataset.day;location.hash='plan';setTimeout(()=>{const d=document.getElementById('d-'+s);if(d)d.scrollIntoView({behavior:'smooth',block:'center'})},250);return}
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='sea'){if(!db){askCode();return}SEA={lvl:+el.dataset.v,note:'',ts:Date.now(),by:me};put('meta/sea',{...SEA});renderToday();toast('נשלח ללויזו');return}
+  if(a==='scdel'){delete SC[el.dataset.id];put('scout/'+el.dataset.id,null);renderToday();return}
+  if(a==='lb'){lbOpen(el.dataset.date,el.dataset.k);return}
+  if(a==='lbx'){lbClose();return}
+  if(a==='lbp'){LB.i++;lbDraw();return}
+  if(a==='lbn'){LB.i--;lbDraw();return}
+  if(a==='lbmap'){const c=lbCur();const l=c&&mLoc(c.m);lbClose();if(l&&ML){location.hash='map';setTimeout(()=>ML.flyTo({center:[l.lo,l.la],zoom:15}),300)}return}
+  if(a==='mgal'){const ids=el.dataset.ids.split(',');const L=allMedia().filter(x=>ids.includes(x.s+':'+x.k)).map(x=>[x.s,x.k]);lbOpenList(L,0);return}
+  if(a==='lbs'){lbSave();return}
+  if(a==='cvq'){const n=+el.dataset.v,r=+S.rate||108;$('#cv-lkr').value=n.toLocaleString('en-US');$('#cv-ils').value=(n/r).toFixed(0);return}
+  if(a==='gpick'){gateStep(el.dataset.w);return}
+  if(a==='gyes'){me=el.dataset.w;LS.set('lk-me',me);LS.set('lk-gate','1');fillMe();$('#gate').hidden=true;const gv=el.dataset.guide?'guide':'today';location.hash=gv;show(gv);if(!SBX.code){$('#gate').hidden=false;gateStep('code')}return}
+  if(a==='gskip'){$('#gate').hidden=true;return}
+  if(a==='askcode'){askCode();return}
+  if(a==='goday'){location.hash='plan';const s=el.dataset.day;setTimeout(()=>{const d=document.getElementById('d-'+s);if(d)d.scrollIntoView({behavior:'smooth',block:'center'})},250);return}
+  if(a==='jumptoday'){e.preventDefault();const t=today()<S.start?S.start:today();const d=document.getElementById('d-'+t);if(d)d.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(a==='menu'){document.body.classList.toggle('menu-open');return}
+  if(a==='tilt'){const m=$('#mapbox');const on=m.classList.toggle('tilt');el.innerHTML=on?'<i class="ti ti-map"></i> מבט מלמעלה':'<i class="ti ti-3d-cube-sphere"></i> מבט תלת־ממדי';return}
+  if(a==='reg'){regOn=el.dataset.k;renderPlaces();return}
+  if(a==='fadd'){if(!db){askCode();return}const id='f'+Date.now().toString(36);const f={al:'Etihad',no:'',from:'TLV',to:'CMB',dep:'',arr:'',ref:'',seat:'',who:'ab',st:'plan',note:''};FL[id]={...f,id};editF=id;put('flights/'+id,f);if(view!=='flights')location.hash='flights';else renderFlights();return}
+  if(a==='fedit'){editF=editF===el.dataset.id?null:el.dataset.id;renderFlights();return}
+  if(a==='fdel'){delete FL[el.dataset.id];editF=null;put('flights/'+el.dataset.id,null);renderFlights();return}
+  if(a==='fly'){e.preventDefault();if(view!=='map'){location.hash='map';const id=el.dataset.id;const w=()=>ML&&ML.loaded()?pickPlace(id):setTimeout(w,200);setTimeout(w,300)}else pickPlace(el.dataset.id)}
+  else if(a==='pre'){if(ML)ML.fitBounds(BOX[el.dataset.k],{padding:30,duration:900})}
+  else if(a==='zin'){const r=svg.getBoundingClientRect();zoomAt(1/1.6,r.left+r.width/2,r.top+r.height/2)}
+  else if(a==='zout'){const r=svg.getBoundingClientRect();zoomAt(1.6,r.left+r.width/2,r.top+r.height/2)}
+  else if(a==='gogo'){const v=el.dataset.v,c=el.dataset.c;if(!v){const g=$('#guide-full');g&&g.scrollIntoView({behavior:'smooth'});return}if(v==='map'||v==='places'){soloCat=c||null;Object.keys(CATS).forEach(k=>catOn[k]=!soloCat||k===soloCat)}location.hash=v;if(v==='map')setTimeout(()=>{try{$('#legend').innerHTML=legendHTML();filterMarkers()}catch(e){}},500)}
+  else if(a==='cat'){const k=el.dataset.k;soloCat=(!k||soloCat===k)?null:k;Object.keys(CATS).forEach(c=>catOn[c]=!soloCat||c===soloCat);if(view==='places')renderPlaces();else{$('#legend').innerHTML=legendHTML();filterMarkers()}}
+  else if(a==='unsel'){selId=null;renderDetail();filterMarkers()}
+  else if(a==='pst'){const cur=PL[el.dataset.id]||{};const v=cur.s===el.dataset.v?'':el.dataset.v;PL[el.dataset.id]={...cur,s:v};put('pl/'+el.dataset.id,PL[el.dataset.id]);renderDetail();renderPlist()}
+  else if(a==='addday'){const s=$('#addday').value,p=PI[el.dataset.id];saveDay(s,d=>d.items.push({t:p.n,p:p.id,d:false}));toast('נוסף ל'+dlabel(s).wd+' '+dlabel(s).dm);renderDetail()}
+  else if(a==='ddel'){saveDay(el.dataset.date,d=>d.items.splice(+el.dataset.i,1));renderPlan()}
+  else if(a==='iwho'){const i=ITEMS[el.dataset.id];const nx={a:'b',b:'ab',ab:'a'}[i.w]||'ab';const it={...i,w:nx};delete it.id;ITEMS[el.dataset.id]={...it,id:el.dataset.id};put('items/'+el.dataset.id,it);R[view]()}
+  else if(a==='gsecdel'){const g=el.dataset.g;const li=Object.values(ITEMS).filter(i=>i.l==='gear'&&(i.g||'כללי')===g);if(li.length&&!confirm('למחוק את "'+g+'" עם '+li.length+' פריטים?'))return;li.forEach(i=>{delete ITEMS[i.id];put('items/'+i.id,null)});GSEC=GSEC.filter(x=>x!==g);R[view]()}
+  else if(a==='idel'){delete ITEMS[el.dataset.id];put('items/'+el.dataset.id,null);R[view]()}
+  else if(a==='cadd'){const id='c'+Date.now().toString(36);const c={n:'',ph:'',o:Date.now()};CON[id]={...c,id};put('contacts/'+id,c);renderInfo()}
+  else if(a==='cdel'){delete CON[el.dataset.id];put('contacts/'+el.dataset.id,null);renderInfo()}
+  else if(a==='jedit'){editJ=editJ===el.dataset.date?null:el.dataset.date;R[view]()}
+  else if(a==='jtoday'){editJ=today()<S.start?S.start:today()}
+  else if(a==='jwave'){const v=+el.dataset.v;saveJ(el.dataset.date,j=>j.wave=j.wave===v?0:v);R[view]()}
+  else if(a==='jdelph'){saveJ(el.dataset.date,j=>j.photos.splice(+el.dataset.k,1));R[view]()}
+  else if(a==='seed')seed(el.dataset.k,el);
+});
+document.addEventListener('change',async e=>{
+  const el=e.target;const a=el.dataset&&el.dataset.act;if(!a)return;
+  if(a==='dtog')saveDay(el.dataset.date,d=>{d.items[+el.dataset.i].d=el.checked}),R[view]();
+  else if(a==='itog'){const i=ITEMS[el.dataset.id];const it={...i,d:el.checked};delete it.id;ITEMS[el.dataset.id]={...it,id:el.dataset.id};put('items/'+el.dataset.id,it);R[view]()}
+  else if(a==='iset'){const v=el.value.trim();const i=ITEMS[el.dataset.id];if(!i)return;if(!v){el.value=i.t;return}const it={...i,t:v};delete it.id;ITEMS[el.dataset.id]={...it,id:el.dataset.id};put('items/'+el.dataset.id,it)}
+  else if(a==='gren'){const v=el.value.trim(),o=el.dataset.g;if(!v||v===o){el.value=o;return}GSEC=GSEC.map(x=>x===o?v:x);Object.values(ITEMS).filter(i=>i.l==='gear'&&(i.g||'כללי')===o).forEach(i=>{const it={...i,g:v};delete it.id;ITEMS[i.id]={...it,id:i.id};put('items/'+i.id,it)});R[view]()}
+  else if(a==='dbase')saveDay(el.dataset.date,d=>d.base=el.value);
+  else if(a==='pnote'){const cur=PL[el.dataset.id]||{};PL[el.dataset.id]={...cur,note:el.value};put('pl/'+el.dataset.id,PL[el.dataset.id])}
+  else if(a==='seanote'){SEA={...SEA,note:el.value,ts:Date.now(),by:me};put('meta/sea',{...SEA})}
+  else if(a==='fset'){const f={...FL[el.dataset.id],[el.dataset.f]:el.value};FL[el.dataset.id]=f;const w={...f};delete w.id;put('flights/'+el.dataset.id,w);if(el.dataset.f==='st')renderFlights()}
+  else if(a==='cset'){const c={...CON[el.dataset.id],[el.dataset.f]:el.value};CON[el.dataset.id]=c;const w={...c};delete w.id;put('contacts/'+el.dataset.id,w)}
+  else if(a==='jtext')saveJ(el.dataset.date,j=>j.text=el.value);
+  else if(a==='jheart')saveJ(el.dataset.date,j=>j.heart=el.value);
+  else if(a==='sset'){if(el.dataset.f==='end'&&el.value<S.start||el.dataset.f==='start'&&el.value>S.end){toast('התאריכים לא מסתדרים');el.value=S[el.dataset.f];return}S[el.dataset.f]=el.dataset.f==='rate'?(parseFloat(el.value)||108):el.value;put('meta/settings',{...S});fillMe()}
+  else if(a==='quickph'){const t=today();const d=t<S.start?S.start:t>S.end?S.end:t;await uploadMedia([...el.files],d,'')}
+  else if(a==='jphoto')await uploadMedia([...el.files],el.dataset.date,'');
+  else if(a==='pphoto'){const d=($('#addday')||{}).value||(today()>=S.start&&today()<=S.end?today():S.start);await uploadMedia([...el.files],d,el.dataset.id)}
+  else if(a==='lbplace'){const c=lbCur();if(!c)return;saveJ(c.s,j=>{const it=mItem(j.photos[c.k]);delete it.la;delete it.lo;if(el.value)it.p=el.value;else delete it.p;if(!it.v)delete it.v;j.photos[c.k]=it});lbDraw();if(view==='map')renderMap()}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target;const a=f.dataset.act;if(!a)return;e.preventDefault();
+  const t=f.t.value.trim();if(!t)return;
+  if(a==='scadd'){const id='s'+Date.now().toString(36);const r={t,note:(f.note&&f.note.value.trim())||'',ts:Date.now(),by:me};SC[id]={...r,id};put('scout/'+id,r);renderToday();toast('נשלח ללויזו');return}
+  if(a==='dadd'){saveDay(f.dataset.date,d=>d.items.push({t,p:'',d:false}));renderPlan()}
+  if(a==='gsecadd'){if(!GSEC.includes(t))GSEC.push(t);R[view]();return}
+  if(a==='iadd'){const id='i'+Date.now().toString(36);const it={t,l:f.dataset.l,w:me==='a'||me==='b'?me:'ab',d:false,o:Date.now()};if(f.dataset.g)it.g=f.dataset.g;ITEMS[id]={...it,id};put('items/'+id,it);R[view]()}
+});
+$('#psearch').addEventListener('input',renderPlist);
+document.addEventListener('input',e=>{const r=+S.rate||108;const f=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isNaN(n)?'':n};
+  if(e.target.id==='cv-lkr'){const n=f(e.target.value);$('#cv-ils').value=n===''?'':(n/r).toFixed(n/r<10?2:0)}
+  if(e.target.id==='cv-ils'){const n=f(e.target.value);$('#cv-lkr').value=n===''?'':Math.round(n*r).toLocaleString('en-US')}});
+function fillMe(){$('#me').innerHTML=`<option value="a" ${me==='a'?'selected':''}>אני ${esc(S.a)}</option><option value="b" ${me==='b'?'selected':''}>אני ${esc(S.b)}</option>`}
+$('#me').addEventListener('change',e=>{me=e.target.value;LS.set('lk-me',me);R[view]();reveal()});
+
+async function seed(k,btn){
+  btn.disabled=true;btn.textContent='טוען…';
+  try{
+    if(k==='days'){for(const [s,[b,its]] of Object.entries(DEF_DAYS)){if(DAYS[s])continue;const d={base:b,items:its.map(x=>({t:x[0],p:x[1]||'',d:false})),note:''};DAYS[s]=d;await db.doc('days/'+s).set(d)}renderPlan()}
+    if(k==='items'){let o=0;for(const [l,arr] of Object.entries(DEF_ITEMS))for(const [t,w] of arr){o++;const id=l+'-'+o;const it={t,l,w,d:false,o};ITEMS[id]={...it,id};await db.doc('items/'+id).set(it)}renderLists()}
+    if(k==='con'){let o=0;for(const [n,ph] of DEF_CON){o++;const id='c'+o;const c={n,ph,o};CON[id]={...c,id};await db.doc('contacts/'+id).set(c)}renderInfo()}
+    toast('נטען. אפשר לערוך הכל');
+  }catch(err){toast('לא הצלחתי לשמור. אולי אין הרשאת עריכה');btn.disabled=false}
+}
+
+document.addEventListener('keydown',e=>{if(!LB)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft'){LB.i++;lbDraw()}else if(e.key==='ArrowRight'){LB.i--;lbDraw()}});
+let lbx0=null;$('#lb').addEventListener('touchstart',e=>{lbx0=e.touches[0].clientX},{passive:true});$('#lb').addEventListener('touchend',e=>{if(lbx0===null||!LB)return;const dx=e.changedTouches[0].clientX-lbx0;lbx0=null;if(Math.abs(dx)>50){LB.i+=dx>0?1:-1;lbDraw()}},{passive:true});
+
+function askCode(){$('#gate').hidden=false;gateStep('code')}
+async function tryCode(){const i=$('#codein');const c=(i.value||'').trim().toLowerCase();if(!c)return;const b=$('#codego');b.disabled=true;b.textContent='בודק…';const ok=await checkCode(c);if(ok){LS.set('lk-code',c);location.reload()}else{b.disabled=false;b.textContent='כניסה';$('#codeerr').hidden=false}}
+function gateStep(w){const g=$('#gate-in');
+  if(w==='code'){g.innerHTML=`<h1 class="hw">קוד הטיול</h1><p style="font-size:18px;margin:0 0 14px">כדי לערוך ולהעלות תמונות, מכניסים פעם אחת את הקוד. הטלפון יזכור אותו.</p><input id="codein" inputmode="text" autocomplete="off" autocapitalize="off" dir="ltr" style="font-size:24px;text-align:center;max-width:260px;width:100%" placeholder="הקוד" onkeydown="if(event.key==='Enter')tryCode()"><p id="codeerr" hidden style="color:#C0392B;font-weight:700;margin:8px 0 0">הקוד לא נכון, נסו שוב</p><button id="codego" class="btn big-btn hot pressable" onclick="tryCode()" style="margin-top:14px">כניסה</button><button class="btn sm" data-act="gskip" style="margin-top:14px">רק להסתכל בינתיים</button>`;setTimeout(()=>{const i=$('#codein');i&&i.focus()},50);return}
+  if(!w){g.innerHTML=`<h1 class="hw">מי אתה?</h1><button class="btn big-btn hot pressable" data-act="gpick" data-w="a">אני ${esc(S.a)}</button><button class="btn big-btn sea pressable" data-act="gpick" data-w="b">אני ${esc(S.b)}</button>`}
+  else g.innerHTML=`<h1 class="hw">${esc(nm(w))},</h1><h1 class="hw" style="animation-delay:.25s">אתה מוכן?</h1><button class="btn big-btn hot pressable" data-act="gyes" data-w="${w}">כן!</button><button class="btn sea pressable" data-act="gyes" data-w="${w}" data-guide="1" style="margin-top:12px">קודם תראו לי איך זה עובד</button><button class="btn sm" data-act="gpick" data-w="" style="margin-top:18px">אחורה</button>`}
+if(LS.get('lk-gate','')!=='1'){$('#gate').hidden=false;gateStep('')}
+/* ---------- boot ---------- */
+fillMe();show(location.hash.slice(1)||'today');
+const setSync=(t,ic)=>{$('#sync').innerHTML=`<i class="ti ${ic}" aria-hidden="true"></i> ${t}`};
+(async()=>{
+  const timer=setTimeout(()=>{if(dbState==='wait'){setSync('לא מחובר','ti-cloud-off');const b=$('#banner');b.hidden=false;b.textContent='המידע המשותף עוד לא נטען. בדקו שיש אינטרנט ורעננו את הדף.'}},10000);
+  try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+  try{assets=window.claude?await window.claude.use('assets'):null}catch(e){assets=null}
+  try{dls=window.claude?await window.claude.use('downloads'):null}catch(e){dls=null}
+  if(!db){clearTimeout(timer);dbState='off';setSync('תצוגה בלבד','ti-cloud-off');const b=$('#banner');b.hidden=false;b.textContent='אין חיבור לשרת כרגע. בדקו שיש אינטרנט ורעננו את הדף.';R[view]();return}
+  dbState='on';setSync('שומר לשניכם','ti-cloud-check');R[view]();
+  const onErr=()=>{setSync('בעיית חיבור','ti-cloud-off')};
+  const sub=(col,key,store)=>db.collection(col).onSnapshot(s=>{clearTimeout(timer);$('#banner').hidden=true;for(const k in store)delete store[k];s.docs.forEach(d=>{store[d.id]={...d.data(),id:d.id}});if(!s.metadata.fromCache&&key)got[key]=true;rerender()},onErr);
+  sub('flights','fl',FL);sub('scout',null,SC);db.doc('meta/sea').onSnapshot(x=>{SEA=x.exists?{...x.data()}:{};rerender()},onErr);sub('days','days',DAYS);sub('pl',null,PL);sub('items','items',ITEMS);sub('contacts','con',CON);sub('journal','jr',JR);
+  db.doc('meta/settings').onSnapshot(s=>{if(s.exists){S={...S,...s.data()};fillMe();rerender()}},onErr);
+})();
+}
+</script>
+</body>
+</html>
