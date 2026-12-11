@@ -733,7 +733,7 @@ const DEF_ITEMS={todo:[['טיסות הוזמנו באתיחאד (9ACCD8)','a'],[
 pack:[['גלשן: להביא או לשכור? להחליט','ab'],['ליש ושעווה','ab'],['לייקרה או חולצת UV','ab'],['נעלי ריף','ab'],['קרם הגנה ידידותי לשונית','ab'],['מסכה, שנורקל וציוד צלילה חופשית','a'],['פנס ראש (חובה לנילדיה פוקונה)','ab'],['מעיל קל לערבים באלה','ab'],['מעיל גשם','ab'],['נעלי הליכה','ab'],['מתאם חשמל Type D/G','ab'],['סוללה ניידת','ab'],['תיק יבש','ab'],['מגבת מיקרופייבר','ab'],['דוחה יתושים','ab'],['ערכת עזרה ראשונה ותרופות','ab'],['בגדים שמכסים כתפיים וברכיים (למקדשים)','ab']],
 scout:[['לסגור לינה לשניכם בווליגמה מה־22.12','b'],['לסגור נהג מהשדה ל־22.12 בשעה 14:50','b'],['לבדוק בית ספר לגלישה והשכרת גלשנים','b'],['לבדוק את מועדון הצלילה החופשית','b'],['למצוא כביסה ולשמור את המספר','b'],['לבדוק איפה הכי טוב לגלוש השבוע','b']],
 must:[['שייט לווייתנים','ab'],['רכבת אלה–קנדי','ab'],['זריחה בליטל אדמס פיק','ab'],['קורס צלילה חופשית','a'],['לטפס על סלע האריה','ab'],['גל ראשון בהירקטיה','ab']]};
-const LISTS={scout:['משימות שטח של חורחה','ti-binoculars'],todo:['לפני הטיסה','ti-plane-departure'],must:['חייבים לעשות','ti-flame']};
+const LISTS={must:['חייבים לעשות','ti-flame','דברים שאנחנו חייבים לעשות בהמשך הטיול'],notes:['פתקים והמלצות מהשטח','ti-notes','מישהו המליץ על משהו? מקום, מסעדה, טיפ? רושמים פה שלא נשכח']};
 const DEF_CON=[['כביסה בווליגמה','',''],['נהג / מונית','',''],['בית ספר לגלישה','',''],['צלילה חופשית','','']];
 
 let S={rate:108,start:'2026-12-22',end:'2027-01-14',a:'לויזו',b:'חורחה',hero:''};
@@ -846,9 +846,8 @@ function renderToday(){
     const td=Object.values(ITEMS).filter(i=>i.l==='todo'),open=td.filter(i=>!i.d);
     const pk=Object.values(ITEMS).filter(i=>i.l==='gear'),pct=pk.length?Math.round(pk.filter(i=>i.d).length/pk.length*100):0;
     main=`<div class="bubble"><div class="big">עוד ${n} ימים</div><p style="margin:6px 0 0;font-size:18px">לנחיתה בקולומבו (${dlabel(S.start).dm}). הגלים כבר מחכים, הלב עוד מתחמם.</p></div>
-      <div class="panel"><div class="row"><h3 class="grow">מה נשאר לפני הטיסה</h3><a class="btn sm" href="#lists">לכל הרשימות</a></div>
-      ${open.length?open.slice(0,6).map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" aria-label="בוצע"><span class="grow">${esc(i.t)}</span><span class="chip who w-${i.w}">${esc(nm(i.w))}</span></div>`).join(''):`<p class="muted">${got.items?'הכל סגור. יאללה.':'הרשימות נטענות…'}</p>`}
-      <p style="margin:12px 0 4px" class="muted">ציוד ארוז: ${pct}%</p><div class="prog"><i style="width:${pct}%"></i></div></div>`;
+      <div class="panel"><div class="row"><h3 class="grow">הציוד</h3><a class="btn sm" href="#gear">לרשימת הציוד</a></div>
+      <p style="margin:12px 0 4px" class="muted">ארוז: ${pct}%</p><div class="prog"><i style="width:${pct}%"></i></div></div>`;
     side=`<div class="grid">${seaHTML()}${Object.keys(SC).length?scoutFeedHTML(3,false):''}${nextFlightHTML()}<div class="panel"><h3>המסלול בקצרה</h3>${phasesHTML()}<p class="muted" style="margin:10px 0 0">דרום ← הרים ← דרום. ${diff(S.start,S.end)+1} ימים.</p><a class="btn" style="margin-top:10px" href="#plan">למסלול המלא</a></div>
       <div class="panel"><h3>העונה</h3><p style="margin:6px 0 0"><span class="ok">החוף הדרומי בעונה</span> (נובמבר–מרץ). ארוגם וטרינקומלי לא בעונה עכשיו.</p></div></div>`;
   }else{
@@ -925,7 +924,7 @@ function jorgeHTML(){
   ${a?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-arrival"></i> לויזו נוחת בעוד</h3><span class="chip" dir="ltr">${esc(a.f.no)} · CMB ${esc(a.f.arr.split('T')[1]||'')}</span></div>
   <div class="cd" id="pick"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div>
   <div class="row" style="margin-top:12px"><a class="btn sea" href="https://www.google.com/search?q=${encodeURIComponent(String(a.f.no).replace(/\s/g,'')+' flight status')}" target="_blank" rel="noopener"><i class="ti ti-broadcast"></i> סטטוס הטיסה שלו</a></div></div>`:''}
-  <div class="grid g2">${seaHTML()}${scoutTasksHTML()}</div>${scoutFeedHTML(8,true)}`;
+  <div class="grid g2">${seaHTML()}</div>${scoutFeedHTML(8,true)}`;
 }
 let pkPrev={};
 function tickPick(force){const box=$('#pick');const a=nivArr();if(!box||!a)return;const ms=Math.max(0,a.at-new Date());const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};box.querySelectorAll('b').forEach(b=>{const n=v[b.dataset.u];if(force||pkPrev[b.dataset.u]!==n){b.textContent=String(n).padStart(2,'0');b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}});pkPrev=v}
@@ -1202,12 +1201,12 @@ const GUIDE=[
 {k:'gear',ic:'ti-backpack',bg:'#B7E59B',t:'ציוד ורשימות',go:'gear',s:[
 'ב"ציוד": כל הציוד לפי קטגוריות. וי = ארוז. לוחצים על השם כדי לשנות אותו, ועל הפח כדי למחוק.',
 'שורת "להוסיף…" בכל קטגוריה מוסיפה פריט. למטה אפשר לפתוח קטגוריה חדשה.',
-'ב"רשימות": משימות לפני הטיסה, חייבים לעשות, ומשימות השטח של חורחה.'],tip:null},
+'ב"רשימות": "חייבים לעשות", ו"פתקים והמלצות מהשטח". מישהו המליץ על מקום? רושמים שם שלא נשכח. לוחצים על הטקסט כדי לשנות אותו.'],tip:null},
 {k:'jorge',ic:'ti-binoculars',bg:'#FFB3A7',t:'חורחה: הכלים שלך',go:'today',s:[
 'כשנכנסים בתור חורחה, דף הבית מראה כמה זמן נשאר עד שלויזו נוחת, עם סטטוס הטיסה שלו.',
 '"מצב הים היום": לחיצה אחת (שטוח, קטן ונעים, טוב!, ענק) ולויזו רואה את זה אצלו בדף הבית. אפשר להוסיף הערה.',
 '"דיווח מהשטח": מצאת מקום טוב, מסעדה או שובר? כותבים ושולחים, וזה מופיע אצל לויזו.',
-'"משימות שטח": מה לויזו ביקש לבדוק לפני שהוא מגיע. מסמנים וי כשסגרת.',
+'שמעת המלצה טובה? רושמים אותה ב"רשימות" ← "פתקים והמלצות מהשטח".',
 'צילמת? ב"מסלול ויומן", ביום הרלוונטי, לוחצים "תמונות, סרטונים ויומן" ועל ריבוע המצלמה.'],tip:null},
 {k:'info',ic:'ti-info-circle',bg:'#D9C7FF',t:'מידע שימושי',go:'info',s:[
 'מחשבון כסף: כותבים רופי ומקבלים שקלים, או הפוך. השער ניתן לעדכון.',
@@ -1254,11 +1253,11 @@ function renderGear(){$('#gear-body').innerHTML=gearHTML(Object.values(ITEMS))}
 function renderLists(){
   const all=Object.values(ITEMS);
   let h='';
-  h+=Object.entries(LISTS).map(([l,[t,ic]])=>{
+  h+=Object.entries(LISTS).map(([l,[t,ic,sub]])=>{
     const its=all.filter(i=>i.l===l).sort((a,b)=>(a.o||0)-(b.o||0)),dn=its.filter(i=>i.d).length,pct=its.length?Math.round(dn/its.length*100):0;
-    return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ${ic}"></i> ${t}</h3><span class="muted">${dn}/${its.length}</span></div><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
-    ${its.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="בוצע"><span class="grow ${i.d?'done':''}">${esc(i.t)}</span><button class="chip who w-${i.w}" data-act="iwho" data-id="${esc(i.id)}" title="למי זה שייך">${esc(nm(i.w))}</button><button class="x" data-act="idel" data-id="${esc(i.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
-    <form class="row" data-act="iadd" data-l="${l}" style="margin-top:8px"><input name="t" placeholder="להוסיף…" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>`}).join('');
+    return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ${ic}"></i> ${t}</h3><span class="muted">${dn}/${its.length}</span></div><p class="muted" style="margin:4px 0 0;font-size:14px">${sub||''}</p><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+    ${its.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="בוצע"><input class="grow ${i.d?'done':''}" data-act="iset" data-id="${esc(i.id)}" value="${esc(i.t)}" aria-label="טקסט" style="border:0;background:transparent;padding:4px 0;min-width:0"><button class="chip who w-${i.w}" data-act="iwho" data-id="${esc(i.id)}" title="למי זה שייך">${esc(nm(i.w))}</button><button class="x" data-act="idel" data-id="${esc(i.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
+    <form class="row" data-act="iadd" data-l="${l}" style="margin-top:8px"><input name="t" placeholder="${l==='notes'?'למשל: מישהו המליץ על…':'להוסיף…'}" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>`}).join('');
   $('#lists-body').innerHTML=h;
 }
 
