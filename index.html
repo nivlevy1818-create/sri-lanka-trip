@@ -306,6 +306,16 @@ body.menu-open #scrim{display:block}
 .gstep .gn{flex:none;width:40px;height:40px;border-radius:50%;background:#8EE0D8;border:2.5px solid var(--ink);display:grid;place-items:center;font-size:22px}
 .gstep .gt{flex:1;display:flex;flex-direction:column;gap:2px}.gstep .gt b{font-family:'Secular One',sans-serif;font-weight:400;font-size:19px}.gstep .gt span{font-size:15px;line-height:1.4}
 .gjorge{background:#CCFBF1;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.5}
+.gfeat{display:grid;gap:10px}
+.gfeat button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--panel);border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:12px}
+.gfeat .ge{font-size:32px;flex:none}.gfeat .gt{flex:1;display:flex;flex-direction:column;gap:3px}.gfeat .gt b{font-family:'Secular One',sans-serif;font-weight:400;font-size:19px}.gfeat .gt span{font-size:15px;line-height:1.45}
+.chatlog{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+.cm{max-width:85%;padding:9px 12px;border:2px solid var(--ink);border-radius:14px;line-height:1.5;font-size:15px}
+.cm.bot{align-self:flex-start;background:#CCFBF1;border-start-start-radius:4px}
+.cm.me{align-self:flex-end;background:#FFD45C;border-start-end-radius:4px}
+.cm a{font-weight:700}
+.chatsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chatsug button{font:inherit;font-size:14px;cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:5px 10px;color:inherit}
 .gq2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .gq2 button{all:unset;cursor:pointer;background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .gq2 button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
@@ -1372,6 +1382,39 @@ const GS=[
 ['📝','פתקים','המלצות ששמעתם','lists',''],
 ['🆘','קרה משהו?','ביטוח ומספרי חירום','info',''],
 ];
+
+const KB=[
+ [['תמונה','תמונות','סרטון','לצלם','צילמתי','להעלות','מעלים','העלאה','וידאו'],'נכנסים ל"יומן מסע", בוחרים את היום בפס למעלה, ובחלק "תמונות וסרטונים" לוחצים על הריבוע הצהוב "הוספה". התמונה מופיעה גם על המפה במקום שבו צולמה.','plan'],
+ [['למחוק תמונה','מחיקת תמונה','להסיר תמונה'],'ביומן מסע, בחלק התמונות לוחצים "מחיקה", ואז על ה־X שעל התמונה.','plan'],
+ [['יומן','סיכום','לכתוב','כתיבה','מה עברנו'],'ביומן מסע, בחלק "יומן", כותבים סיכום יומי ורגע של לב פתוח. הכל נשמר לבד.','plan'],
+ [['ים','גלים','גל','תחזית','לגלוש','גלישה היום','swell'],'תחזית גלים לכל חוף נמצאת ב"מידע שימושי" ← "תחזית גלים". בוחרים חוף ורואים גובה גל, רוח ותחזית לימים הבאים.','info'],
+ [['איך היה הים','מצב הים','שטוח','ענק'],'ביומן מסע, בסוף היום, בוחרים איך היה הים: שטוח, קטן ונעים, טוב!, ענק, או לא נכנסנו למים.','plan'],
+ [['מסעדה','מסעדות','אוכל','לאכול','רעב','רעבים','ארוחה'],'במפה לוחצים על "מסעדות מומלצות". נפתחת רשימה. אם לוחצים קודם "איפה אני?", היא מסודרת מהקרוב אליכם.','map','rest'],
+ [['גלוטן','צליאק','ללא גלוטן'],'במפה לוחצים על "ללא גלוטן" ומקבלים רק מקומות שמתאימים. תמיד כדאי לשאול במקום על מגע צולב.','map','gf'],
+ [['קפה','בר','שקיעה','לשתות','דרינק'],'במפה לוחצים על "בתי קפה וברים".','map','food'],
+ [['גלישה','לגלוש','שובר','ספוט','בית ספר','שיעור','מחנה'],'במפה יש "גלישה" (כל השוברים) ו"גלישה: בתי ספר ומחנות". לחיצה פותחת רשימה עם הסבר על כל מקום.','map','surf'],
+ [['איפה אני','מיקום','קרוב','ליד','רחוק','מרחק'],'במפה לוחצים על הכפתור הצהוב "איפה אני?". נקודה כחולה מראה איפה אתם, וכל מקום מראה כמה הוא רחוק וכמה זמן נסיעה.','map'],
+ [['ניווט','להגיע','מגיעים','דרך','נסיעה','גוגל מפות','וויז'],'לוחצים על מקום, ואז "ניווט לשם בגוגל מפות". גוגל פותח מסלול מהמקום שבו אתם עומדים.','map'],
+ [['טיול','טבע','מפל','טרק','תצפית','הר'],'במפה יש "טבע וטיולים" ו"תצפיות".','map','hike'],
+ [['חוף','שנורקל','לשחות','ים ומים','צבים'],'במפה לוחצים על "ים ומים": חופים, שנורקלינג וצבי ים.','map','sea'],
+ [['ספארי','חיות','פילים','לוויתן','לוויתנים','נמר'],'במפה לוחצים על "ספארי": פארקים, פילים ולוויתנים.','map','wild'],
+ [['רכבת','תחנה','אוטובוס'],'במפה לוחצים על "תחנות רכבת". תחנות אוטובוס נמצאות תחת "מעשי".','map','train'],
+ [['טיסה','טיסות','מתי טסים','מושב','סטטוס'],'בדף "טיסות" יש את כל הטיסות עם שעות ומושבים, וכפתור "סטטוס חי".','flights'],
+ [['ציוד','לארוז','ארוז','תיק'],'בדף "ציוד": וי = ארוז. לוחצים על שם כדי לשנות, ועל הפח כדי למחוק.','gear'],
+ [['פתק','המלצה','המליץ','לזכור','רשימה','חייבים'],'בדף "רשימות" יש "חייבים לעשות" ו"פתקים והמלצות מהשטח". כותבים ולוחצים +.','lists'],
+ [['ביטוח','רופא','חולה','בית חולים','פספורט','קרה משהו','חירום','תאונה','נפצעתי'],'ב"מידע שימושי" ← "ביטוח: PassportCard" יש כפתור וואטסאפ וחיוג למוקד 24/7. מסכן חיים? אמבולנס 1990.','info'],
+ [['טלפון','מספר','משטרה','אמבולנס'],'ב"מידע שימושי" יש "רשימת טלפונים חשובים" ו"חירום". אמבולנס: 1990. משטרה: 119.','info'],
+ [['כסף','רופי','שקל','להמיר','מחשבון','כמה עולה'],'ב"מידע שימושי" יש מחשבון: כותבים רופי ומקבלים שקלים.','info'],
+ [['מונית','טוקטוק','טוק','פיקמי','pickme','אובר','uber','משלוח'],'ב"מידע שימושי" ← "מוניות": PickMe ו־Uber.','info'],
+ [['איפה ישנים','לינה','מלון','בסיס'],'ביומן מסע, בחלק "איפה ישנים", בוחרים את המקום של אותו יום.','plan'],
+ [['גיבוי','לשמור','ימחק','נמחק','לאבד'],'הכל נשמר אוטומטית. בנוסף, ב"מידע שימושי" יש "הורדת גיבוי" ששומר עותק לטלפון.','info'],
+ [['מי אני','להחליף','חורחה','לויזו','שם'],'בפינה למעלה יש בחירה של מי אתה: לויזו או חורחה.',''],
+ [['למה','מה זה','האתר','בשביל מה'],'זה האתר של הטיול שלנו: לדעת מה עושים כל יום, למצוא לאן ללכת, ולשמור את כל הזיכרונות במקום אחד.','guide'],
+];
+const NAVL={plan:'יומן מסע',map:'מפה',info:'מידע שימושי',flights:'טיסות',gear:'ציוד',lists:'רשימות',guide:'מדריך'};
+function botAnswer(q){const t=q.toLowerCase().replace(/[?!.,]/g,' ');let best=null,bs=0;KB.forEach(k=>{let sc=0;k[0].forEach(w=>{if(t.includes(w.toLowerCase()))sc+=w.length>4?2:1});if(sc>bs){bs=sc;best=k}});return bs?best:null}
+function chatSay(cls,html){const l=$('#chatlog');if(!l)return;const d=document.createElement('div');d.className='cm '+cls;d.innerHTML=html;l.appendChild(d);l.scrollTop=l.scrollHeight}
+function chatAsk(q){chatSay('me',esc(q));setTimeout(()=>{const a=botAnswer(q);if(a){chatSay('bot',esc(a[1])+(a[2]?` <br><button class="btn sm sea" style="margin-top:6px" data-act="gogo" data-v="${a[2]}" data-c="${a[3]||''}">ל${NAVL[a[2]]||'שם'} ←</button>`:''))}else chatSay('bot','לא בטוח שהבנתי 🤔 נסה במילים אחרות, למשל: "איך מעלים תמונה?", "איפה יש אוכל?", "מה התחזית?". ואפשר תמיד לשאול את לויזו 😉')},350)}
 function renderGuide(){
   const jg=me==='b',you=jg?'חורחה':'אחי';
   const flow=[
@@ -1382,21 +1425,26 @@ function renderGuide(){
     ['📖','בסוף הטיול','יש לנו סיפור של כל המסע: תמונות, מקומות ורגעים. לכל החיים.','plan',''],
   ];
   const feats=[
-    ['🧭','יומן מסע','כל יום: איפה ישנים, מה עשינו, תמונות ויומן','plan',''],
-    ['🗺️','מפה','300 מקומות. "איפה אני?" מראה כמה רחוק','map',''],
-    ['✨','אטרקציות','חיפוש, ומה הכי קרוב אליכם','places',''],
-    ['✈️','טיסות','שעות, מושבים וסטטוס חי','flights',''],
-    ['🎒','ציוד','מה ארזנו','gear',''],
-    ['📝','רשימות','חייבים לעשות ופתקים מהשטח','lists',''],
-    ['🆘','מידע שימושי','ביטוח, חירום, מחשבון כסף, מוניות','info',''],
+    ['🧭','יומן מסע','הלב של האתר. בוחרים יום בפס למעלה, ובו: איפה ישנים, מה עשינו (עם וי), תמונות וסרטונים, סיכום יומי ואיך היה הים.','plan',''],
+    ['🗺️','מפה','300 מקומות על מפה אמיתית. לוחצים על סוג (גלישה, אוכל, טבע…) ומקבלים רשימה. "איפה אני?" מראה איפה אתם ומה רחוק.','map',''],
+    ['✨','אטרקציות','אותם מקומות כרשימה. מחפשים לפי שם, מסננים לפי אזור, ו"הכי קרוב אליי" ממיין לפי מרחק.','places',''],
+    ['✈️','טיסות','כל הטיסות שלנו עם שעות ומושבים, וכפתור לסטטוס חי של הטיסה.','flights',''],
+    ['🎒','ציוד','רשימת הציוד לפי תיקים. וי = ארוז. אפשר להוסיף, לשנות ולמחוק.','gear',''],
+    ['📝','רשימות','"חייבים לעשות" ו"פתקים והמלצות מהשטח": מישהו המליץ על מקום? רושמים כאן.','lists',''],
+    ['🆘','מידע שימושי','תחזית גלים לכל חוף, מחשבון שקל־רופי, מוניות, טלפונים חשובים, ביטוח PassportCard וגיבוי.','info',''],
   ];
+
   $('#guide-body').innerHTML=`
   <div class="gintro"><div class="ge">🏄‍♂️🇱🇰</div><h3>${jg?'חורחה, ':''}זה האתר של הטיול שלנו</h3><p>כל מה שצריך בטיול נמצא כאן, במקום אחד. משתמשים בו כל יום, מהנחיתה ועד הטיסה הביתה.</p><div class="gwhy"><span>🧭 לדעת מה עושים</span><span>📍 למצוא לאן ללכת</span><span>📸 לשמור את הזיכרונות</span></div></div>
   <h3 class="gh">יום רגיל בטיול</h3>
   <div class="gflow">${flow.map((f,i)=>`<button class="gstep" data-act="gogo" data-v="${f[3]}" data-c="${f[4]}"><span class="gn">${f[0]}</span><span class="gt"><b>${f[1]}</b><span>${f[2]}</span></span><i class="ti ti-chevron-left"></i></button>`).join('')}</div>
   ${jg?`<div class="gjorge"><b>🌊 עוד משהו אחד, חורחה:</b> עד שלויזו נוחת, בדף הבית אפשר לדווח לו איך הים. לחיצה אחת.</div>`:''}
   <h3 class="gh">מה יש באתר</h3>
-  <div class="gq2">${feats.map(q=>`<button data-act="gogo" data-v="${q[3]}" data-c="${q[4]}"><span class="ge">${q[0]}</span><b>${q[1]}</b><span>${q[2]}</span></button>`).join('')}</div>`;
+  <div class="gfeat">${feats.map(q=>`<button data-act="gogo" data-v="${q[3]}" data-c="${q[4]}"><span class="ge">${q[0]}</span><span class="gt"><b>${q[1]}</b><span>${q[2]}</span></span><i class="ti ti-chevron-left"></i></button>`).join('')}</div>
+  <h3 class="gh">יש לך שאלה? שאל אותי 💬</h3>
+  <div class="panel gchat"><div id="chatlog" class="chatlog"><div class="cm bot">היי${jg?' חורחה':''}! אני העוזר של האתר. מה תרצה לדעת?</div></div>
+  <div class="chatsug">${['איך מעלים תמונה?','איך מוצאים מסעדה ליד?','איפה רואים את הגלים?','מה עושים אם קרה משהו?'].map(q=>`<button data-act="askq" data-q="${q}">${q}</button>`).join('')}</div>
+  <form class="row" data-act="chat" style="margin-top:8px"><input name="t" placeholder="כתוב שאלה…" class="grow" autocomplete="off"><button class="btn sm hot" aria-label="שליחה"><i class="ti ti-send"></i></button></form></div>`;
 }
 function renderGear(){$('#gear-body').innerHTML=gearHTML(Object.values(ITEMS))}
 function renderLists(){
@@ -1616,6 +1664,7 @@ document.addEventListener('click',e=>{
   else if(a==='gogo'){const v=el.dataset.v,c=el.dataset.c;if(!v){const g=$('#guide-full');g&&g.scrollIntoView({behavior:'smooth'});return}if(v==='map'||v==='places'){soloCat=c||null;Object.keys(CATS).forEach(k=>catOn[k]=!soloCat||k===soloCat)}location.hash=v;if(v==='map')setTimeout(()=>{try{$('#legend').innerHTML=legendHTML();filterMarkers();renderCatList()}catch(e){}},500)}
   else if(a==='nearme'){if(!navigator.geolocation){toast('אין גישה למיקום');return}toast('מחפש איפה אתם…');navigator.geolocation.getCurrentPosition(p=>{MYPOS={la:p.coords.latitude,lo:p.coords.longitude};renderPlist();toast('ממוין לפי מה שהכי קרוב אליכם')},()=>toast('צריך לאשר גישה למיקום בטלפון'),{enableHighAccuracy:true,timeout:15000})}
   else if(a==='catpick'){const id=el.dataset.id;$('#ml').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>pickPlace(id),350)}
+  else if(a==='askq'){chatAsk(el.dataset.q)}
   else if(a==='whereami'){if(GEO){try{GEO.trigger()}catch(e){}}}
   else if(a==='cat'){const k=el.dataset.k;soloCat=(!k||soloCat===k)?null:k;Object.keys(CATS).forEach(c=>catOn[c]=!soloCat||c===soloCat);if(view==='places')renderPlaces();else{$('#legend').innerHTML=legendHTML();filterMarkers();renderCatList();if(soloCat&&matchMedia('(max-width:700px)').matches){const c=$('#catlist');c&&c.scrollIntoView({behavior:'smooth',block:'start'})}}}
   else if(a==='unsel'){selId=null;renderDetail();filterMarkers()}
@@ -1660,6 +1709,7 @@ document.addEventListener('submit',e=>{
   const t=f.t.value.trim();if(!t)return;
   if(a==='scadd'){const id='s'+Date.now().toString(36);const r={t,note:(f.note&&f.note.value.trim())||'',ts:Date.now(),by:me};SC[id]={...r,id};put('scout/'+id,r);renderToday();toast('נשלח ללויזו');return}
   if(a==='dadd'){saveDay(f.dataset.date,d=>d.items.push({t,p:'',d:false}));renderPlan()}
+  if(a==='chat'){f.t.value='';chatAsk(t);return}
   if(a==='gsecadd'){if(!GSEC.includes(t))GSEC.push(t);R[view]();return}
   if(a==='iadd'){const id='i'+Date.now().toString(36);const it={t,l:f.dataset.l,w:me==='a'||me==='b'?me:'ab',d:false,o:Date.now()};if(f.dataset.g)it.g=f.dataset.g;ITEMS[id]={...it,id};put('items/'+id,it);R[view]()}
 });
