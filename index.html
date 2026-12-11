@@ -198,6 +198,7 @@ body.menu-open #scrim{display:block}
 </style>
 <section id="v-flights" class="wrap grid" hidden>
   <div class="row"><h2 class="grow">יומן טיסות</h2><button class="btn hot" data-act="fadd"><i class="ti ti-plus"></i> טיסה חדשה</button></div>
+  <div id="globe" class="panel globe"></div>
   <div id="flights-body" class="grid"></div>
 </section>
 
@@ -295,6 +296,17 @@ body.menu-open #scrim{display:block}
 .wxdays{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 .wxdays>div{flex:1 0 64px;border:2px solid var(--ink);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;color:#1B1A2E}
 .wxdays b{font-size:16px}
+.globe{padding:14px}
+.gstage{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1}
+#glc{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.ghint{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted);pointer-events:none}
+.gltl{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}
+.gtl{flex:1 0 108px;font:inherit;color:inherit;cursor:pointer;border:2.5px solid var(--ink);border-radius:14px;background:var(--panel);padding:6px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:2px 2px 0 var(--ink)}
+.gtl b{font-family:'Secular One',sans-serif;font-weight:400;font-size:16px}.gtl small{font-size:12px;color:var(--muted)}
+.gtl.on{background:#FF8A5B}.gtl.done{opacity:.6}
+.gcard{border-top:2px dashed var(--ink);margin-top:8px;padding-top:12px;animation:sheet .25s ease}
+.fline small{display:block;text-align:center;margin-top:2px}
+.flight.flash{outline:4px solid var(--coral);outline-offset:3px}
 .gintro{background:#FFD45C;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px;text-align:center}
 .gintro .ge{font-size:40px}.gintro h3{margin:6px 0 4px;font-size:24px}.gintro p{margin:0 0 12px;font-size:17px;line-height:1.5}
 .gwhy{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.gwhy span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px}
@@ -500,6 +512,8 @@ window.checkCode=async c=>{const t=supabase.createClient(SB_URL,SB_KEY,{global:{
 })();
 </script>
 <script src="lib/maplibre-gl.js"></script>
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1499,7 +1513,7 @@ const FST={plan:['מתוכנן','var(--panel)'],ontime:['בזמן','#8EE0D8'],la
 const fdt=v=>{if(!v)return '—';const[d,t]=v.split('T');const l=dlabel(d);return `${l.wd} ${l.dm}${t?' · '+t.slice(0,5):''}`};
 function renderFlights(){
   const fl=Object.values(FL).sort((a,b)=>String(a.dep||'').localeCompare(String(b.dep||'')));
-  let h=`<div class="bubble"><p style="margin:0">כאן נשמרות כל הטיסות (כל קטע בנפרד, למשל תל אביב ← אבו דאבי ← קולומבו). את הסטטוס החי פותחים בכפתור, ישר מול חברת התעופה ומעקב הטיסות.</p></div>`;
+  let h='';setTimeout(initGlobe,0);
   
   if(false){}
   else if(got.fl&&!fl.length)h+=`<div class="panel"><p style="margin:0 0 10px">עוד אין טיסות ביומן.</p><button class="btn hot" data-act="fadd"><i class="ti ti-plus"></i> להוסיף את הטיסה הראשונה</button></div>`;
@@ -1510,13 +1524,101 @@ function renderFlights(){
       <label>מי טס<select data-act="fset" data-id="${esc(id)}" data-f="who">${['ab','a','b'].map(w=>`<option value="${w}" ${f.who===w?'selected':''}>${esc(nm(w))}</option>`).join('')}</select></label></div>
       <textarea data-act="fset" data-id="${esc(id)}" data-f="note" placeholder="הערות: טרמינל, כבודה, גלשן…">${esc(f.note||'')}</textarea>
       <button class="btn sm" data-act="fdel" data-id="${esc(id)}" style="justify-self:start"><i class="ti ti-trash"></i> מחיקת הטיסה</button></div>`;
-    return `<div class="panel flight"><div class="row"><span class="chip"><i class="ti ti-plane"></i> ${esc(f.al||'טיסה')} <b dir="ltr">${esc(f.no||'')}</b></span><span class="chip who w-${f.who||'ab'}">${esc(nm(f.who||'ab'))}</span>${dn!==null&&dn>=0?`<span class="chip" style="background:var(--sun);color:#1B1A2E">${dn===0?'היום!':'בעוד '+dn+' ימים'}</span>`:''}<span class="grow"></span><button class="btn sm" data-act="fedit" data-id="${esc(id)}"><i class="ti ti-pencil"></i></button></div>
+    return `<div class="panel flight" id="fp-${esc(id)}"><div class="row"><span class="chip"><i class="ti ti-plane"></i> ${esc(f.al||'טיסה')} <b dir="ltr">${esc(f.no||'')}</b></span><span class="chip who w-${f.who||'ab'}">${esc(nm(f.who||'ab'))}</span>${dn!==null&&dn>=0?`<span class="chip" style="background:var(--sun);color:#1B1A2E">${dn===0?'היום!':'בעוד '+dn+' ימים'}</span>`:''}<span class="grow"></span><button class="btn sm" data-act="fedit" data-id="${esc(id)}"><i class="ti ti-pencil"></i></button></div>
       <div class="froute"><div><div class="code" dir="ltr">${esc(f.from||'???')}</div><div class="muted">${fdt(f.dep)}</div></div><div class="fline"><i class="ti ti-plane"></i></div><div><div class="code" dir="ltr">${esc(f.to||'???')}</div><div class="muted">${fdt(f.arr)}</div></div></div>
       <div class="row"><label class="row" style="gap:6px">סטטוס<select data-act="fset" data-id="${esc(id)}" data-f="st" style="width:auto;background:${st[1]};color:#1B1A2E">${Object.entries(FST).map(([k,v])=>`<option value="${k}" ${(f.st||'plan')===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>${f.ref?`<span class="chip">הזמנה: <b dir="ltr">${esc(f.ref)}</b></span>`:''}${f.seat?`<span class="chip">מושבים: ${esc(f.seat)}</span>`:''}</div>
       ${no?`<div class="row"><a class="btn sea" href="https://www.google.com/search?q=${encodeURIComponent(no+' flight status')}" target="_blank" rel="noopener"><i class="ti ti-broadcast"></i> סטטוס חי</a><a class="btn" href="https://www.flightradar24.com/data/flights/${encodeURIComponent(no.toLowerCase())}" target="_blank" rel="noopener"><i class="ti ti-radar"></i> מעקב על המפה</a><a class="btn" href="https://www.etihad.com/" target="_blank" rel="noopener"><i class="ti ti-ticket"></i> אתר החברה</a></div>`:''}
       ${f.note?`<p class="muted" style="margin:0">${esc(f.note)}</p>`:''}</div>`}).join('');
   $('#flights-body').innerHTML=h;
 }
+
+/* ---------- flight globe ---------- */
+const APT={TLV:[34.8867,32.0114,'תל אביב'],AUH:[54.6511,24.433,'אבו דאבי'],CMB:[79.8841,7.1808,'קולומבו'],DXB:[55.3644,25.2532,'דובאי'],DOH:[51.6081,25.2731,'דוחא'],BOM:[72.8679,19.0896,'מומבאי'],DEL:[77.1031,28.5562,'דלהי'],MLE:[73.529,4.1918,'מלדיביים'],IST:[28.8146,40.9769,'איסטנבול'],BKK:[100.7501,13.69,'בנגקוק'],HRI:[81.1243,6.2845,'מטאלה']};
+let GLB=null;
+const toMs=v=>v?new Date(v+(v.length===16?':00':'')+'+00:00').getTime():NaN;
+const fdur=f=>{const a=new Date(f.dep),b=new Date(f.arr);if(!f.dep||!f.arr)return '';const off={TLV:2,AUH:4,CMB:5.5,DXB:4,DOH:3,BOM:5.5,DEL:5.5,MLE:5,IST:3,BKK:7};const m=Math.round(((b-a)/60000)-((off[f.to]||0)-(off[f.from]||0))*60);return m>0?Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' שע׳':''};
+function gFlights(){return Object.values(FL).filter(f=>APT[f.from]&&APT[f.to]).sort((a,b)=>String(a.dep||'').localeCompare(String(b.dep||'')))}
+async function initGlobe(){
+  const host=$('#globe');if(!host)return;
+  if(!window.d3||!window.topojson){host.hidden=true;return}
+  if(!GLB||!host.querySelector('canvas')){
+    host.innerHTML=`<div class="row" style="margin-bottom:6px"><h3 class="grow" style="margin:0">✈️ המסע שלנו באוויר</h3><span class="chip" id="glst"></span></div><div class="gstage"><canvas id="glc"></canvas><div class="ghint">גוררים לסובב · לוחצים על מסלול</div></div><div id="gltl" class="gltl"></div><div id="glcard"></div>`;
+    let land=null;try{const tj=await (await fetch('lib/land.json')).json();land=topojson.feature(tj,tj.objects.land)}catch(e){}
+    GLB={land,rot:[-60,-18,0],sel:null,t:0,last:performance.now(),drag:false,hold:0,raf:0};
+    const cv=$('#glc');
+    let p0=null,r0=null,moved=false;
+    cv.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY];r0=GLB.rot.slice();moved=false;GLB.drag=true;cv.setPointerCapture(e.pointerId)});
+    cv.addEventListener('pointermove',e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];if(Math.abs(dx)+Math.abs(dy)>4)moved=true;const k=0.35;GLB.rot=[r0[0]+dx*k,Math.max(-70,Math.min(70,r0[1]-dy*k)),0];GLB.hold=performance.now()+3500});
+    cv.addEventListener('pointerup',e=>{GLB.drag=false;if(!moved)gPick(e);p0=null});
+    cv.addEventListener('pointercancel',()=>{GLB.drag=false;p0=null});
+  }
+  gTimeline();gCard();
+  if(!GLB.raf)GLB.raf=requestAnimationFrame(gLoop);
+}
+function gProj(){const cv=$('#glc');if(!cv)return null;const w=cv.clientWidth,h=cv.clientHeight;return d3.geoOrthographic().scale(Math.min(w,h)/2-6).translate([w/2,h/2]).clipAngle(90).rotate(GLB.rot)}
+function gState(){
+  const fl=gFlights(),now=Date.now();
+  const live=fl.find(f=>{const a=toMs(f.dep)-((({TLV:2,AUH:4,CMB:5.5})[f.from]||0)*3600e3),b=toMs(f.arr)-((({TLV:2,AUH:4,CMB:5.5})[f.to]||0)*3600e3);return now>=a&&now<=b});
+  return {fl,live};
+}
+function gPos(f,t){const a=APT[f.from],b=APT[f.to];const ip=d3.geoInterpolate([a[0],a[1]],[b[0],b[1]]);return {p:ip(t),n:ip(Math.min(1,t+0.01)),q:ip(Math.max(0,t-0.01))}}
+function gLoop(ts){
+  GLB.raf=0;if(view!=='flights'||!$('#glc'))return;
+  const cv=$('#glc'),dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const dt=Math.min(64,ts-GLB.last);GLB.last=ts;
+  const {fl,live}=gState();if(!fl.length){GLB.raf=requestAnimationFrame(gLoop);return}
+  // plane position
+  let cur,tt;
+  if(GLB.sel&&!live){cur=fl.find(f=>f.id===GLB.sel)||fl[0];GLB.t=(GLB.t+dt/4200)%1.25;tt=Math.min(1,GLB.t)}
+  else if(live&&(!GLB.sel||GLB.sel===live.id)){cur=live;const a=toMs(live.dep)-(({TLV:2,AUH:4,CMB:5.5})[live.from]||0)*3600e3,b=toMs(live.arr)-(({TLV:2,AUH:4,CMB:5.5})[live.to]||0)*3600e3;tt=Math.max(0,Math.min(1,(Date.now()-a)/(b-a)))}
+  else if(GLB.sel){cur=fl.find(f=>f.id===GLB.sel)||fl[0];GLB.t=(GLB.t+dt/4200)%1.25;tt=Math.min(1,GLB.t)}
+  else{GLB.t=(GLB.t+dt/3800)%(fl.length);const k=Math.floor(GLB.t);cur=fl[k];tt=GLB.t-k}
+  const pp=gPos(cur,tt);
+  // follow
+  if(!GLB.drag&&ts>GLB.hold){const tgt=[-pp.p[0],-Math.max(-50,Math.min(50,pp.p[1]))];let dx=tgt[0]-GLB.rot[0];dx=((dx+540)%360)-180;GLB.rot=[GLB.rot[0]+dx*0.04,GLB.rot[1]+(tgt[1]-GLB.rot[1])*0.04,0]}
+  const pr=gProj(),path=d3.geoPath(pr,ctx),R=pr.scale(),[cx,cy]=pr.translate();
+  // ocean
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);const gr=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R);gr.addColorStop(0,'#BFF3EE');gr.addColorStop(1,'#5BC6E8');ctx.fillStyle=gr;ctx.fill();
+  ctx.beginPath();path(d3.geoGraticule10());ctx.strokeStyle='rgba(27,26,46,.12)';ctx.lineWidth=1;ctx.stroke();
+  if(GLB.land){ctx.beginPath();path(GLB.land);ctx.fillStyle='#FFF4DC';ctx.fill();ctx.strokeStyle='#1B1A2E';ctx.lineWidth=1.3;ctx.stroke()}
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle='#1B1A2E';ctx.lineWidth=3;ctx.stroke();
+  // arcs
+  const now=Date.now();
+  fl.forEach(f=>{const a=APT[f.from],b=APT[f.to];const ls={type:'LineString',coordinates:d3.range(0,1.0001,1/48).map(d3.geoInterpolate([a[0],a[1]],[b[0],b[1]]))};const done=toMs(f.arr)<now,on=f===cur;
+    ctx.beginPath();path(ls);ctx.setLineDash(on?[]:done?[]:[6,6]);ctx.lineWidth=on?4.5:2.5;ctx.strokeStyle=on?'#FF5A36':done?'#9AA7B8':'#1B1A2E';ctx.stroke();ctx.setLineDash([])});
+  // airports
+  const ctr=pr.invert([cx,cy]);
+  const used=new Set();fl.forEach(f=>{used.add(f.from);used.add(f.to)});
+  used.forEach(c=>{const a=APT[c];if(d3.geoDistance([a[0],a[1]],ctr)>Math.PI/2-0.05)return;const [x,y]=pr([a[0],a[1]]);ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.fillStyle='#FFD45C';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#1B1A2E';ctx.stroke();
+    ctx.font="700 13px 'Secular One',sans-serif";ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeText(a[2]+' '+c,x,y-11);ctx.fillStyle='#1B1A2E';ctx.fillText(a[2]+' '+c,x,y-11)});
+  // plane
+  if(d3.geoDistance(pp.p,ctr)<Math.PI/2){const [x,y]=pr(pp.p),[x2,y2]=pr(pp.n),[x0,y0]=pr(pp.q);const ang=Math.atan2((y2-y0),(x2-x0));
+    ctx.save();ctx.translate(x,y);ctx.rotate(ang);const s=1.15;ctx.scale(s,s);ctx.beginPath();
+    ctx.moveTo(12,0);ctx.lineTo(4,-2);ctx.lineTo(-2,-11);ctx.lineTo(-6,-11);ctx.lineTo(-2,-2);ctx.lineTo(-9,-2);ctx.lineTo(-12,-6);ctx.lineTo(-14,-6);ctx.lineTo(-12,0);ctx.lineTo(-14,6);ctx.lineTo(-12,6);ctx.lineTo(-9,2);ctx.lineTo(-2,2);ctx.lineTo(-6,11);ctx.lineTo(-2,11);ctx.lineTo(4,2);ctx.closePath();
+    ctx.fillStyle='#FF5A36';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#1B1A2E';ctx.stroke();ctx.restore()}
+  const st=$('#glst');if(st){const txt=live?'🔴 באוויר עכשיו: '+(live.no||''):(cur?((cur.no||'')+' · '+cur.from+' → '+cur.to):'');if(st.textContent!==txt)st.textContent=txt}
+  GLB.cur=cur?cur.id:null;
+  GLB.raf=requestAnimationFrame(gLoop);
+}
+function gPick(e){
+  const cv=$('#glc'),r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,pr=gProj();if(!pr)return;
+  const ctr=pr.invert(pr.translate());let best=null,bd=22;
+  gFlights().forEach(f=>{const a=APT[f.from],b=APT[f.to],ip=d3.geoInterpolate([a[0],a[1]],[b[0],b[1]]);for(let i=0;i<=40;i++){const p=ip(i/40);if(d3.geoDistance(p,ctr)>Math.PI/2)continue;const q=pr(p),d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=f}}});
+  if(best)gSelect(best.id);
+}
+function gSelect(id){GLB.sel=GLB.sel===id?null:id;GLB.t=0;GLB.hold=0;gTimeline();gCard()}
+function gTimeline(){const el=$('#gltl');if(!el)return;const now=Date.now();
+  el.innerHTML=gFlights().map((f,i)=>{const done=toMs(f.arr)<now;return `<button class="gtl ${GLB.sel===f.id?'on':''} ${done?'done':''}" data-act="gsel" data-id="${esc(f.id)}"><small>${fdt(f.dep).split(' · ')[0]}</small><b dir="ltr">${esc(f.from)} → ${esc(f.to)}</b><small dir="ltr">${esc(f.no||'')}</small></button>`}).join('')}
+function gCard(){const el=$('#glcard');if(!el)return;const f=GLB.sel&&FL[GLB.sel];
+  if(!f){el.innerHTML=`<p class="muted" style="margin:8px 0 0;text-align:center">לוחצים על טיסה בציר או על המסלול בגלובוס כדי לראות פרטים</p>`;return}
+  const dn=f.dep?diff(today(),f.dep.split('T')[0]):null,no=String(f.no||'').replace(/\s/g,''),A=APT[f.from]||[],B=APT[f.to]||[];
+  el.innerHTML=`<div class="gcard"><div class="row"><span class="chip"><i class="ti ti-plane"></i> ${esc(f.al||'')} <b dir="ltr">${esc(f.no||'')}</b></span><span class="chip who w-${f.who||'ab'}">${esc(nm(f.who||'ab'))}</span>${dn!==null?`<span class="chip" style="background:var(--sun);color:#1B1A2E">${dn>0?'בעוד '+dn+' ימים':dn===0?'היום!':'כבר טסנו'}</span>`:''}</div>
+  <div class="froute" style="margin:12px 0"><div><div class="code" dir="ltr">${esc(f.from)}</div><div>${esc(A[2]||'')}</div><div class="muted">${fdt(f.dep)}</div></div><div class="fline"><i class="ti ti-plane"></i><small class="muted">${fdur(f)}</small></div><div><div class="code" dir="ltr">${esc(f.to)}</div><div>${esc(B[2]||'')}</div><div class="muted">${fdt(f.arr)}</div></div></div>
+  <div class="row" style="flex-wrap:wrap;gap:6px">${f.seat?`<span class="chip">מושב ${esc(f.seat)}</span>`:''}${f.ref?`<span class="chip">הזמנה <b dir="ltr">${esc(f.ref)}</b></span>`:''}</div>
+  ${f.note?`<p style="margin:8px 0 0;font-size:15px">${esc(f.note)}</p>`:''}
+  <div class="row" style="margin-top:10px;flex-wrap:wrap">${no?`<a class="btn sm sea" href="https://www.google.com/search?q=${encodeURIComponent(no+' flight status')}" target="_blank" rel="noopener"><i class="ti ti-broadcast"></i> סטטוס חי</a><a class="btn sm" href="https://www.flightradar24.com/data/flights/${encodeURIComponent(no.toLowerCase())}" target="_blank" rel="noopener"><i class="ti ti-radar"></i> FlightRadar</a>`:''}<button class="btn sm" data-act="gfull" data-id="${esc(f.id)}"><i class="ti ti-pencil"></i> עריכה</button></div></div>`}
 function nextFlightHTML(){
   const f=Object.values(FL).filter(x=>x.dep&&x.dep.split('T')[0]>=today()).sort((a,b)=>a.dep.localeCompare(b.dep))[0];
   if(!f)return `<div class="panel"><h3><i class="ti ti-plane"></i> הטיסה הבאה</h3><p class="muted" style="margin:6px 0 10px">עוד לא הוספתם טיסות.</p><a class="btn" href="#flights">ליומן הטיסות</a></div>`;
@@ -1665,6 +1767,8 @@ document.addEventListener('click',e=>{
   else if(a==='nearme'){if(!navigator.geolocation){toast('אין גישה למיקום');return}toast('מחפש איפה אתם…');navigator.geolocation.getCurrentPosition(p=>{MYPOS={la:p.coords.latitude,lo:p.coords.longitude};renderPlist();toast('ממוין לפי מה שהכי קרוב אליכם')},()=>toast('צריך לאשר גישה למיקום בטלפון'),{enableHighAccuracy:true,timeout:15000})}
   else if(a==='catpick'){const id=el.dataset.id;$('#ml').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>pickPlace(id),350)}
   else if(a==='askq'){chatAsk(el.dataset.q)}
+  else if(a==='gsel'){gSelect(el.dataset.id)}
+  else if(a==='gfull'){const c=document.getElementById('fp-'+el.dataset.id);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}}
   else if(a==='whereami'){if(GEO){try{GEO.trigger()}catch(e){}}}
   else if(a==='cat'){const k=el.dataset.k;soloCat=(!k||soloCat===k)?null:k;Object.keys(CATS).forEach(c=>catOn[c]=!soloCat||c===soloCat);if(view==='places')renderPlaces();else{$('#legend').innerHTML=legendHTML();filterMarkers();renderCatList();if(soloCat&&matchMedia('(max-width:700px)').matches){const c=$('#catlist');c&&c.scrollIntoView({behavior:'smooth',block:'start'})}}}
   else if(a==='unsel'){selId=null;renderDetail();filterMarkers()}
