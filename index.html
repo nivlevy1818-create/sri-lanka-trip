@@ -471,34 +471,13 @@ nav.tabs a[aria-current=page]{color:#1B1A2E;background:var(--sun);border:2px sol
 }
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 
-/* ---------- hero ---------- */
-.heroWrap{position:relative;perspective:900px}
-#cover{border:8px solid #fff;outline:3px solid var(--ink);box-shadow:8px 10px 0 var(--ink);transform:rotate(-1.2deg);transition:transform .25s ease-out;will-change:transform;overflow:hidden}
-#cover .pz{position:absolute;inset:-8% 0;will-change:transform}
-#cover .pz img,#cover .pz svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tape{position:absolute;width:92px;height:28px;background:rgba(255,212,92,.85);border:2px solid rgba(27,26,46,.25);z-index:3;pointer-events:none}
-.tape.t1{top:-6px;right:18px;transform:rotate(6deg)}.tape.t2{bottom:14px;left:-18px;transform:rotate(-38deg)}
-.shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:shine 7s ease-in-out infinite}
-@keyframes shine{0%,70%{background-position:130% 0}100%{background-position:-60% 0}}
-.floaty{position:absolute;font-size:34px;z-index:4;pointer-events:none;animation:floaty 5s ease-in-out infinite;filter:drop-shadow(2px 3px 0 rgba(27,26,46,.35))}
-.floaty.f1{top:-22px;left:8%;animation-delay:-1s}.floaty.f2{top:38%;right:-16px;animation-delay:-2.5s}.floaty.f3{bottom:-20px;left:42%;animation-delay:-3.7s}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(8deg)}}
-.ticker{overflow:hidden;border:3px solid var(--ink);border-radius:999px;background:#1B1A2E;color:#FFD45C;box-shadow:4px 4px 0 var(--ink);margin-top:18px}
-.ticker div{display:flex;gap:28px;white-space:nowrap;padding:9px 0;width:max-content;animation:tk 38s linear infinite;font-weight:700;font-size:16px}
-@keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
-.cd div{background:linear-gradient(160deg,#FFD45C,#FF8A5B);color:#1B1A2E}
-.cd div:nth-child(2){background:linear-gradient(160deg,#8EE0D8,#1FB5AD)}.cd div:nth-child(3){background:linear-gradient(160deg,#D9C7FF,#B18CF0)}.cd div:nth-child(4){background:linear-gradient(160deg,#B7E59B,#7CCB6B)}
-@media (prefers-reduced-motion:reduce){#cover{transform:none}}
 /* ---------- motion & delight ---------- */
 @keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 main>section.vin{animation:vin .38s cubic-bezier(.2,.8,.2,1)}
 .rv{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.9,.25,1.25)}
 .rv.in{opacity:1;transform:none}
 #sprog{position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#FF5A36,#FFD45C,#1FB5AD);transform-origin:right;transform:scaleX(0);z-index:60;pointer-events:none}
-.cover img{animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 40%}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
-.cover::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 14 Q15 2 30 14 T60 14 T90 14 T120 14 V26 H0Z' fill='%23FFF4DC'/%3E%3C/svg%3E") repeat-x;background-size:120px 26px;animation:wv 6s linear infinite;pointer-events:none}
-@keyframes wv{to{background-position:120px 0}}
+
 .btn{transition:transform .15s ease,box-shadow .15s ease}
 @media (hover:hover){.btn:hover{transform:translate(-1px,-2px);box-shadow:5px 6px 0 var(--ink)}}
 .btn:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 var(--ink)!important}
@@ -509,7 +488,7 @@ nav.tabs a[aria-current] i{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes slideR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 .pday.sl{animation:slideL .32s ease}.pday.sr{animation:slideR .32s ease}
 .ck{transition:transform .2s cubic-bezier(.2,1.6,.4,1)}.ck:checked{transform:scale(1.15)}
-.burst{position:fixed;pointer-events:none;z-index:90;font-size:22px;animation:fly .9s cubic-bezier(.15,.7,.3,1) forwards}
+.burst{position:fixed;pointer-events:none;z-index:90;width:9px;height:9px;border-radius:3px;border:1.5px solid #1B1A2E;animation:fly .9s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(var(--r))}}
 
 .catl-it{animation:vin .35s ease both}
@@ -992,7 +971,7 @@ function renderCover(){
   const n=diff(today(),S.start),inTrip=today()>=S.start&&today()<=S.end;
   const st=n>0?`עוד ${n}<br>ימים!`:inTrip?`יום ${diff(S.start,today())+1}<br>מתוך ${diff(S.start,S.end)+1}`:'היה<br>אגדי';
   const img=`<img src="${S.hero?BLOB(S.hero):'hero.jpg'}" alt="${esc(S.a)} ו${esc(S.b)} מחזיקים גלשנים על צוק מעל הג׳ונגל, הים וסלע האריה" onerror="this.outerHTML=window.__cov">`;window.__cov=coverSVG();
-  $('#cover').innerHTML=`<div class="pz">${img}</div><span class="shine"></span><span class="tape t1"></span><span class="tape t2"></span>`;heroFx();$('.hero-title').textContent=S.a+' ו'+S.b+' כובשים את סרי לנקה';
+  $('#cover').innerHTML=img;$('.hero-title').textContent=S.a+' ו'+S.b+' כובשים את סרי לנקה';
   $('#cover-tools').innerHTML='';
 }
 
@@ -1011,7 +990,7 @@ function renderToday(){
       <h2 style="margin:10px 0 4px">היום ב${b?esc(b.n):'…'}</h2>${b?`<p class="muted" style="margin:0 0 8px">${esc(b.d)}</p>`:''}
       ${itemsHTML(t,d&&d.items)}
       <div class="row" style="margin-top:12px">${b?`<a class="btn sea" href="${gdir(b)}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i> ניווט ל${esc(b.n)}</a>`:''}<a class="btn" href="#plan"><i class="ti ti-pencil"></i> עריכת היום</a><a class="btn hot" href="#plan" data-act="jtoday"><i class="ti ti-notebook"></i> לכתוב ביומן</a></div></div>`;
-    side=`<div class="grid">${seaHTML()}<div class="panel"><h3>מחר</h3><p style="margin:6px 0 0">${dt&&PI[dt.base]?`<b>${esc(PI[dt.base].n)}</b> · `:''}${dt&&dt.items?dt.items.map(i=>esc(i.t)).join(' · '):'עוד פתוח'}</p></div>${nearHTML(b)}</div>`;
+    side=`<div class="grid"><div class="panel"><h3>מחר</h3><p style="margin:6px 0 0">${dt&&PI[dt.base]?`<b>${esc(PI[dt.base].n)}</b> · `:''}${dt&&dt.items?dt.items.map(i=>esc(i.t)).join(' · '):'עוד פתוח'}</p></div>${nearHTML(b)}</div>`;
   }else if(n>0&&me==='b'){
     main='';side='';
   }else if(n>0){
@@ -1020,7 +999,7 @@ function renderToday(){
     main=`<div class="bubble m-hide"><div class="big">עוד ${n} ימים</div><p style="margin:6px 0 0;font-size:18px">לנחיתה בקולומבו (${dlabel(S.start).dm}). הגלים כבר מחכים, הלב עוד מתחמם.</p></div>
       <div class="panel"><div class="row"><h3 class="grow">הציוד</h3><a class="btn sm" href="#gear">לרשימת הציוד</a></div>
       <p style="margin:12px 0 4px" class="muted">ארוז: ${pct}%</p><div class="prog"><i style="width:${pct}%"></i></div></div>`;
-    side=`<div class="grid">${seaHTML()}${Object.keys(SC).length?scoutFeedHTML(3,false):''}${nextFlightHTML()}<div class="panel m-hide"><h3>המסלול בקצרה</h3>${phasesHTML()}<p class="muted" style="margin:10px 0 0">דרום ← הרים ← דרום. ${diff(S.start,S.end)+1} ימים.</p><a class="btn" style="margin-top:10px" href="#plan">למסלול המלא</a></div>
+    side=`<div class="grid">${Object.keys(SC).length?scoutFeedHTML(3,false):''}${nextFlightHTML()}<div class="panel m-hide"><h3>המסלול בקצרה</h3>${phasesHTML()}<p class="muted" style="margin:10px 0 0">דרום ← הרים ← דרום. ${diff(S.start,S.end)+1} ימים.</p><a class="btn" style="margin-top:10px" href="#plan">למסלול המלא</a></div>
       <div class="panel m-hide"><h3>העונה</h3><p style="margin:6px 0 0"><span class="ok">החוף הדרומי בעונה</span> (נובמבר–מרץ). ארוגם וטרינקומלי לא בעונה עכשיו.</p></div></div>`;
   }else{
     main=`<div class="bubble"><div class="big">היה אגדי.</div><p style="margin:6px 0 0;font-size:18px">הטיול נגמר, והיומן נשאר. כל הימים, התמונות והגלים מחכים שם.</p><a class="btn hot" style="margin-top:10px" href="#plan"><i class="ti ti-notebook"></i> למסלול וליומן</a></div>`;
@@ -1056,13 +1035,14 @@ function renderTodayX(){
   const kmTot=Math.round(range().reduce((acc,s,i,a)=>{const d1=dayOf(s),d0=i?dayOf(a[i-1]):null;return acc+(d1&&d0&&PI[d1.base]&&PI[d0.base]?km(PI[d0.base],PI[d1.base])*1.3:0)},0));
   const next=range().filter(s=>s>=(before?S.start:t)).slice(0,7);
   const jorge=me==='b'&&t<=S.start;
-  $('#today-x').innerHTML=`${me==='b'?`<a class="panel pressable" href="#guide" style="background:#FFD45C;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit"><i class="ti ti-help-circle" style="font-size:40px"></i><div class="grow"><h3 style="margin:0">חורחה, איך משתמשים באתר?</h3><p style="margin:4px 0 0;font-size:15px">כל מה שצריך לדעת בשתי דקות. לוחצים כאן.</p></div><i class="ti ti-arrow-left" style="font-size:26px"></i></a><div class="panel mission"><h3 style="margin:0 0 4px">🫡 התפקיד שלך עד שלויזו נוחת</h3><div class="mlist"><button data-act="gojs" data-t="sea"><span>🌊</span><b>לבדוק את הים ולעדכן מהשטח</b><i class="ti ti-chevron-left"></i></button><button data-act="gogo" data-v="places" data-c=""><span>🧭</span><b>לבדוק חוויות ואטרקציות נוספות</b><i class="ti ti-chevron-left"></i></button><button data-act="gojs" data-t="scout"><span>🔎</span><b>לחקור את היעד ולהכניס דברים מעניינים לאתר</b><i class="ti ti-chevron-left"></i></button></div></div>`:`<div class="panel" style="background:#8EE0D8;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:180px"><h3 style="margin:0">צילמתם משהו?</h3><p class="m-hide" style="margin:4px 0 0;font-size:15px">מעלים מהגלריה, וזה נכנס ליומן ולמפה לבד.</p></div><label class="btn hot pressable" style="font-size:18px;padding:12px 18px"><i class="ti ti-camera-plus"></i> צילמתי משהו<input type="file" accept="image/*,video/*" multiple data-act="quickph" hidden></label><a class="btn sm m-hide" href="#guide"><i class="ti ti-help-circle"></i> איך משתמשים באתר?</a></div>`}${jorge?jorgeHTML():''}${before&&!jorge?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-departure"></i> ממריאים בעוד</h3><span class="chip">EY 600 · נתב״ג</span></div><div class="cd" id="cd"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div></div>`:''}
+  $('#today-x').innerHTML=`${me==='b'?`<a class="panel pressable" href="#guide" style="background:#FFD45C;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit"><i class="ti ti-help-circle" style="font-size:40px"></i><div class="grow"><h3 style="margin:0">חורחה, איך משתמשים באתר?</h3><p style="margin:4px 0 0;font-size:15px">כל מה שצריך לדעת בשתי דקות. לוחצים כאן.</p></div><i class="ti ti-arrow-left" style="font-size:26px"></i></a>`:`<div class="panel" style="background:#8EE0D8;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:180px"><h3 style="margin:0">צילמתם משהו?</h3><p class="m-hide" style="margin:4px 0 0;font-size:15px">מעלים מהגלריה, וזה נכנס ליומן ולמפה לבד.</p></div><label class="btn hot pressable" style="font-size:18px;padding:12px 18px"><i class="ti ti-camera-plus"></i> צילמתי משהו<input type="file" accept="image/*,video/*" multiple data-act="quickph" hidden></label><a class="btn sm m-hide" href="#guide"><i class="ti ti-help-circle"></i> איך משתמשים באתר?</a></div>`}${jorge?jorgeHTML():''}${before&&!jorge?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-departure"></i> ממריאים בעוד</h3><span class="chip">EY 600 · נתב״ג</span></div><div class="cd" id="cd"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div></div>`:''}
   <div class="panel"><div class="row"><h3 class="grow">איפה אנחנו במסע</h3><span class="muted" style="font-size:14px">${before?'את האמצע נכתוב בדרך':inTrip?'שלב '+(cur+1)+' מתוך '+st.length:'המסע הושלם'}</span></div>
   <div class="trk">${st.map(x=>`<div class="st ${t>S.end?'ok':x.st}"><div class="c">${(t>S.end||x.st==='ok')?'<i class="ti ti-check"></i>':x.i==='q'?'<b style="font-family:Secular One,sans-serif;font-size:20px">?</b>':`<i class="ti ${x.i}"></i>`}</div><span>${esc(x.l)}</span></div>`).join('')}</div></div>
   <div class="stats m-hide">${[[diff(S.start,S.end)+1,'ימים בסרי לנקה'],[P.length,'מקומות על המפה'],[Object.keys(FL).length||4,'טיסות'],[inTrip||!before?visited:kmTot,inTrip||!before?'מקומות שהיינו בהם':'ק״מ בדרכים (בערך)']].map(([n,l])=>`<div class="panel stat"><b data-to="${n}">0</b><span>${l}</span></div>`).join('')}</div>
   <div><div class="row" style="margin-bottom:8px"><h3 class="grow">יומן</h3><span class="muted" style="font-size:13px">החליקו לצדדים ←</span></div>
   <div class="strip">${next.map((s,i)=>{const d=dayOf(s),b=d&&PI[d.base],l=dlabel(s);return `<a href="#plan" class="panel dcard pressable ${s===t?'today':''}" data-day="${s}" style="text-decoration:none"><div class="muted" style="font-size:13px">${l.wd} · יום ${diff(S.start,s)+1}</div><div class="dt">${l.dm} ${b?'· '+esc(b.n):''}</div><ul>${(d&&d.items||[]).slice(0,3).map(it=>`<li>${esc(it.t)}</li>`).join('')}</ul></a>`}).join('')}</div></div>`;
   countUp();tickCd(true);tickPick(true);
+  const wb=document.querySelector('#today-x .wxbox');if(wb)renderWx(wb);
 }
 function countUp(){document.querySelectorAll('#today-x [data-to]').forEach(el=>{const to=+el.dataset.to;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=to;return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('he-IL');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 let cdPrev={};
@@ -1095,7 +1075,7 @@ function jorgeHTML(){
   ${a?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-arrival"></i> לויזו נוחת בעוד</h3><span class="chip" dir="ltr">${esc(a.f.no)} · CMB ${esc(a.f.arr.split('T')[1]||'')}</span></div>
   <div class="cd" id="pick"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div>
   <div class="row" style="margin-top:12px"><a class="btn sea" href="https://www.google.com/search?q=${encodeURIComponent(String(a.f.no).replace(/\s/g,'')+' flight status')}" target="_blank" rel="noopener"><i class="ti ti-broadcast"></i> סטטוס הטיסה שלו</a></div></div>`:''}
-  <div class="grid g2">${seaHTML()}</div>${scoutFeedHTML(8,true)}`;
+  ${scoutFeedHTML(8,true)}<div class="panel"><h3><i class="ti ti-ripple"></i> תחזית גלים</h3><div class="wxbox"></div></div>`;
 }
 let pkPrev={};
 function tickPick(force){const box=$('#pick');const a=nivArr();if(!box||!a)return;const ms=Math.max(0,a.at-new Date());const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};box.querySelectorAll('b').forEach(b=>{const n=v[b.dataset.u];if(force||pkPrev[b.dataset.u]!==n){b.textContent=String(n).padStart(2,'0');b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}});pkPrev=v}
@@ -1540,7 +1520,7 @@ function renderGuide(){
   <div class="gintro"><div class="ge">🏄‍♂️🇱🇰</div><h3>${jg?'חורחה, ':''}זה האתר של הטיול שלנו</h3><p>כל מה שצריך בטיול נמצא כאן, במקום אחד. משתמשים בו כל יום, מהנחיתה ועד הטיסה הביתה.</p><div class="gwhy"><span>🧭 לדעת מה עושים</span><span>📍 למצוא לאן ללכת</span><span>📸 לשמור את הזיכרונות</span></div></div>
   <h3 class="gh">יום רגיל בטיול</h3>
   <div class="gflow">${flow.map((f,i)=>`<button class="gstep" data-act="gogo" data-v="${f[3]}" data-c="${f[4]}"><span class="gn">${f[0]}</span><span class="gt"><b>${f[1]}</b><span>${f[2]}</span></span><i class="ti ti-chevron-left"></i></button>`).join('')}</div>
-  ${jg?`<div class="gjorge"><b>🌊 עוד משהו אחד, חורחה:</b> עד שלויזו נוחת, בדף הבית אפשר לדווח לו איך הים. לחיצה אחת.</div>`:''}
+  
   <h3 class="gh">מה יש באתר</h3>
   <div class="gfeat">${feats.map(q=>`<div class="gf"><div class="gfh"><span class="ge">${q[0]}</span><b>${q[1]}</b></div><dl><dt>מה זה?</dt><dd>${q[4]}</dd><dt>בשביל מה?</dt><dd>${q[5]}</dd><dt>איך?</dt><dd>${q[6]}</dd></dl><button class="btn sm sea" data-act="gogo" data-v="${q[2]}" data-c="${q[3]}">ל${q[1]} ←</button></div>`).join('')}</div>
   <h3 class="gh">יש לך שאלה? שאל אותי 💬</h3>
@@ -1735,10 +1715,10 @@ async function loadWx(id){
   const [m,w]=await Promise.all([fetch(`https://marine-api.open-meteo.com/v1/marine?${q}&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period&daily=wave_height_max,wave_period_max&current=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period`).then(r=>r.json()),fetch(`https://api.open-meteo.com/v1/forecast?${q}&current=wind_speed_10m,wind_direction_10m,temperature_2m&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh`).then(r=>r.json())]);
   const d={m,w};WXC[id]={t:Date.now(),d};return d;
 }
-async function renderWx(){
-  const el=$('#wx');if(!el)return;
-  el.innerHTML=`<select id="wxsel" aria-label="בחירת חוף" style="font-size:17px">${SPOTS.map(x=>`<option value="${x[0]}" ${x[0]===WXS?'selected':''}>${x[1]}</option>`).join('')}</select><div id="wxb" class="muted" style="margin-top:10px">טוען תחזית…</div>`;
-  $('#wxsel').onchange=e=>{WXS=e.target.value;try{localStorage.setItem('lk-wx',WXS)}catch(_){}renderWx()};
+async function renderWx(el){
+  if(!el){document.querySelectorAll('#wx,.wxbox').forEach(x=>renderWx(x));return}
+  el.innerHTML=`<select class="wxsel" aria-label="בחירת חוף" style="font-size:17px">${SPOTS.map(x=>`<option value="${x[0]}" ${x[0]===WXS?'selected':''}>${x[1]}</option>`).join('')}</select><div class="wxb muted" style="margin-top:10px">טוען תחזית…</div>`;
+  el.querySelector('.wxsel').onchange=e=>{WXS=e.target.value;try{localStorage.setItem('lk-wx',WXS)}catch(_){}renderWx(el)};const wb=el.querySelector('.wxb');
   try{
     const {m,w}=await loadWx(WXS);const c=m.current||{},cw=w.current||{};
     const h=c.wave_height??0,L=wvLbl(h);
@@ -1746,11 +1726,11 @@ async function renderWx(){
     const days=(m.daily&&m.daily.time||[]).map((t,i)=>({t,h:m.daily.wave_height_max[i],p:m.daily.wave_period_max[i]}));
     const mx=Math.max(...days.map(x=>x.h||0),...hrs.map(x=>x.h||0),0.5);
     const WDs=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
-    $('#wxb').innerHTML=`<div class="wxnow"><div class="wxbig" style="background:${L[1]}"><b>${(h||0).toFixed(1)}</b><span>מטר</span></div><div><div class="wxl" style="font-size:22px">${L[0]}</div><div>מחזור ${Math.round(c.wave_period||0)} שניות · מגיע מ${dirTxt(c.wave_direction||0)}</div><div>רוח ${Math.round(cw.wind_speed_10m||0)} קמ״ש מ${dirTxt(cw.wind_direction_10m||0)}${cw.temperature_2m!=null?` · ${Math.round(cw.temperature_2m)}°`:''}</div></div></div>
+    wb.classList.remove('muted');wb.innerHTML=`<div class="wxnow"><div class="wxbig" style="background:${L[1]}"><b>${(h||0).toFixed(1)}</b><span>מטר</span></div><div><div class="wxl" style="font-size:22px">${L[0]}</div><div>מחזור ${Math.round(c.wave_period||0)} שניות · מגיע מ${dirTxt(c.wave_direction||0)}</div><div>רוח ${Math.round(cw.wind_speed_10m||0)} קמ״ש מ${dirTxt(cw.wind_direction_10m||0)}${cw.temperature_2m!=null?` · ${Math.round(cw.temperature_2m)}°`:''}</div></div></div>
     <div class="wxh">היום, כל 3 שעות</div><div class="wxbars">${hrs.map(x=>`<div><span class="wxv">${(x.h||0).toFixed(1)}</span><i style="height:${Math.max(6,(x.h||0)/mx*70)}px;background:${wvLbl(x.h||0)[1]}"></i><small>${x.t.slice(11,13)}:00</small></div>`).join('')}</div>
     <div class="wxh">הימים הבאים</div><div class="wxdays">${days.map(x=>{const dd=new Date(x.t+'T12:00');const l=wvLbl(x.h||0);return `<div style="background:${l[1]}"><small>${WDs[dd.getDay()]} ${dd.getDate()}.${dd.getMonth()+1}</small><b>${(x.h||0).toFixed(1)}מ׳</b><small>${l[0]}</small></div>`}).join('')}</div>
     <p class="muted" style="font-size:13px;margin:8px 0 0">מתעדכן כל הזמן · Open‑Meteo</p>`;
-  }catch(e){$('#wxb').textContent='לא הצלחתי לטעון תחזית. בדקו אינטרנט ונסו שוב.'}
+  }catch(e){wb.textContent='לא הצלחתי לטעון תחזית. בדקו אינטרנט ונסו שוב.'}
 }
 const OPENF={};
 function renderInfo(){
@@ -1791,7 +1771,7 @@ function renderInfo(){
   <div class="grid" style="gap:10px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label>כינוי ראשון<input data-act="sset" data-f="a" value="${esc(S.a)}"></label><label>כינוי שני<input data-act="sset" data-f="b" value="${esc(S.b)}"></label><label>נחיתה<input type="date" data-act="sset" data-f="start" value="${S.start}"></label><label>טיסה חזרה<input type="date" data-act="sset" data-f="end" value="${S.end}"></label></div>
   <p class="muted" style="font-size:14px;margin:10px 0 0">כל מי שיש לו את הקישור יכול לראות ולערוך. שלחו את הקישור רק למי שאתם רוצים.</p></div>`;
   $('#info-body').insertAdjacentHTML('beforeend',ins);
-  renderWx();
+  renderWx($('#wx'));
   [...$('#info-body').children].forEach((p,i)=>{if(!p.classList||!p.classList.contains('panel'))return;const hd=p.firstElementChild;if(!hd)return;const key=hd.innerText.trim().slice(0,30);p.classList.add('fold');p.dataset.fk=key;hd.classList.add('fhd');if(OPENF[key]===undefined?(i===0||p.id==='wxp'):OPENF[key])p.classList.add('open')});
 }
 
@@ -1940,22 +1920,12 @@ function fitFoot(){const f=document.querySelector('.side .foot');if(!f||!f.clien
 addEventListener('resize',fitFoot);document.fonts&&document.fonts.ready.then(fitFoot);setTimeout(fitFoot,300);document.addEventListener('click',()=>setTimeout(fitFoot,320));
 
 /* ---------- fx ---------- */
-function heroFx(){const c=$('#cover');if(!c||c.dataset.fx)return;c.dataset.fx=1;
-  if(!c.parentElement.querySelector('.floaty')){c.parentElement.classList.add('heroWrap');['🌴','🏄‍♂️','🥥'].forEach((e,i)=>{const f=document.createElement('span');f.className='floaty f'+(i+1);f.textContent=e;c.parentElement.appendChild(f)})}
-  if(!$('#ticker')){const t=document.createElement('div');t.id='ticker';t.className='ticker';const items='🌊 ווליגמה · 🏄 מידיגמה · 🐋 לוויתנים במיריסה · 🚂 הרכבת לאלה · 🌉 גשר תשע הקשתות · 🦁 סלע האריה · 🐘 ספארי · 🥥 קוקוס על החוף · 🍛 רייס אנד קארי · 🌅 שקיעה בקוקונאט היל · 🧘 צ׳אקרה פתוחה · ';t.innerHTML=`<div><span>${items}</span><span>${items}</span></div>`;c.after(t)}
-  if(RM)return;
-  let tx=0,ty=0;const apply=()=>{const r=c.getBoundingClientRect(),vis=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));const rot=-1.2*Math.max(0,Math.min(1,(r.top)/200));c.style.transform=`rotate(${rot}deg) rotateX(${ty}deg) rotateY(${tx}deg)`;const pz=c.querySelector('.pz');if(pz)pz.style.transform=`translateY(${vis*-6}%)`};
-  addEventListener('scroll',apply,{passive:true});apply();
-  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*10;ty=-((e.clientY-r.top)/r.height-.5)*8;apply()});
-  c.addEventListener('pointerleave',()=>{tx=0;ty=0;apply()});
-  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=Math.max(-6,Math.min(6,e.gamma/6));ty=Math.max(-5,Math.min(5,(e.beta-45)/8));apply()},{passive:true});
-}
 
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function burst(x,y,set){if(RM)return;const E=set||['🎉','🌊','🥥','✨','🏄','🌴'];for(let i=0;i<10;i++){const d=document.createElement('span');d.className='burst';d.textContent=E[i%E.length];const a=Math.random()*Math.PI*2,r=50+Math.random()*70;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',(Math.sin(a)*r-40)+'px');d.style.setProperty('--r',(Math.random()*360-180)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),950)}}
+function burst(x,y){if(RM)return;const E=['#FF5A36','#FFD45C','#1FB5AD','#8EE0D8','#B18CF0'];for(let i=0;i<12;i++){const d=document.createElement('span');d.className='burst';d.style.background=E[i%E.length];const a=Math.random()*Math.PI*2,r=50+Math.random()*70;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',(Math.sin(a)*r-40)+'px');d.style.setProperty('--r',(Math.random()*360-180)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),950)}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('ck')&&t.checked){const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);buzz()}},true);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=jsea],[data-act=sea]');if(b){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,['🌊','💦','🐚','🏄']);buzz()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=jsea]');if(b){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);buzz()}},true);
 addEventListener('scroll',()=>{const p=$('#sprog');if(!p)return;const h=document.documentElement.scrollHeight-innerHeight;p.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`},{passive:true});
 /* ---------- boot ---------- */
 fillMe();show(location.hash.slice(1)||'today');
