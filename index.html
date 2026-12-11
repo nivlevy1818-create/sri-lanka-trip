@@ -62,7 +62,7 @@ body.menu-open #scrim{display:block}
   <div class="brand">לויזו וחורחה<span>כובשים את סרי לנקה</span></div>
   <a href="#today" data-v="today"><i class="ti ti-sun"></i>היום</a>
   <a href="#flights" data-v="flights"><i class="ti ti-plane"></i>יומן טיסות</a>
-  <a href="#plan" data-v="plan"><i class="ti ti-route"></i>מסלול ויומן</a>
+  <a href="#plan" data-v="plan"><i class="ti ti-route"></i>יומן מסלול</a>
   <a href="#map" data-v="map"><i class="ti ti-map-2"></i>מפה</a>
   <a href="#places" data-v="places"><i class="ti ti-sparkles"></i>אטרקציות</a>
   <a href="#gear" data-v="gear"><i class="ti ti-backpack"></i>ציוד</a>
@@ -179,7 +179,8 @@ body.menu-open #scrim{display:block}
 </section>
 
 <section id="v-places" class="wrap grid" hidden>
-  <div class="row"><h2 class="grow">אטרקציות</h2><input id="psearch" placeholder="חיפוש: אלה, לווייתנים, גלישה…" style="max-width:320px"></div>
+  <div class="row" style="flex-wrap:wrap;gap:10px"><h2 class="grow" style="margin:0">אטרקציות</h2><input id="psearch" type="search" placeholder="חיפוש: אלה, לווייתנים, גלישה…"></div>
+<style>#psearch{flex:0 1 320px;min-width:0}@media (max-width:700px){#psearch{flex:1 1 100%;width:100%}}</style>
   <div class="row" id="rfilter"></div>
   <div id="plist" class="plist"></div>
 </section>
@@ -212,7 +213,7 @@ body.menu-open #scrim{display:block}
 @media(max-width:560px){.day{grid-template-columns:64px minmax(0,1fr);gap:10px}.dnum{font-size:24px}}
 </style>
 <section id="v-plan" class="wrap grid" hidden>
-  <div class="row"><h2 class="grow">המסלול והיומן</h2><span class="chip"><i class="ti ti-camera"></i> בכל יום: תוכנית, תמונות ויומן</span></div>
+  <div class="row"><h2 class="grow">יומן מסלול</h2><span class="chip"><i class="ti ti-camera"></i> בכל יום: תוכנית, תמונות ויומן</span></div>
   <div id="plan-body" class="grid"></div>
 </section>
 
@@ -295,7 +296,7 @@ nav.tabs a[aria-current=page]{color:#1B1A2E;background:var(--sun);border:2px sol
   <a href="#today" data-v="today"><i class="ti ti-sun"></i>היום</a>
   <a href="#flights" data-v="flights"><i class="ti ti-plane"></i>טיסות</a>
   <a href="#map" data-v="map"><i class="ti ti-map-2"></i>מפה</a>
-  <a href="#plan" data-v="plan"><i class="ti ti-notebook"></i>מסלול</a>
+  <a href="#plan" data-v="plan"><i class="ti ti-notebook"></i>יומן מסלול</a>
   <button data-act="menu"><i class="ti ti-menu-2"></i>עוד</button>
 </nav>
 <div id="lb" hidden role="dialog" aria-label="צפייה בתמונות" style="position:fixed;inset:0;z-index:50;background:rgba(10,8,24,.94);display:flex;flex-direction:column">
@@ -1182,13 +1183,13 @@ const GUIDE=[
 'בטלפון: התפריט המלא נפתח מהכפתור למעלה, ובתחתית יש קיצורים: היום, טיסות, מפה, מסלול, עוד.',
 'הכל נשמר לבד ומתעדכן אצל שניכם. אין כפתור "שמירה".'],tip:'טיפ: בטלפון לוחצים "שיתוף" ואז "הוספה למסך הבית", וככה האתר נפתח כמו אפליקציה.'},
 {k:'photo',ic:'ti-camera-plus',bg:'#8EE0D8',t:'צילמתי משהו, איך מעלים?',go:'today',s:[
-'לויזו: בדף "היום" יש כפתור "צילמתי משהו". חורחה: נכנסים ל"מסלול ויומן", ביום של היום לוחצים "תמונות, סרטונים ויומן" ואז על ריבוע המצלמה.',
+'לויזו: בדף "היום" יש כפתור "צילמתי משהו". חורחה: נכנסים ל"יומן מסלול", ביום של היום לוחצים "תמונות, סרטונים ויומן" ואז על ריבוע המצלמה.',
 'הקבצים נכנסים ליומן של היום, ומופיעים גם על המפה במקום שבו צולמו. המיקום נלקח מהתמונה עצמה.',
-'רוצים לשייך ליום אחר? במסלול ויומן, ביום הרצוי, לוחצים "תמונות, סרטונים ויומן" ואז על ריבוע המצלמה.',
+'רוצים לשייך ליום אחר? ביומן מסלול, ביום הרצוי, לוחצים "תמונות, סרטונים ויומן" ואז על ריבוע המצלמה.',
 'רוצים לשייך למקום מסוים? במפה, לוחצים על הנקודה, ובכרטיס של המקום לוחצים "הוספה" ליד המצלמה.',
 'לחיצה על תמונה פותחת אותה בגדול. שם אפשר לדפדף, לשמור לטלפון, לפתוח, ולשנות לאיזה מקום היא שייכת.'],tip:'סרטונים: עד 32MB לסרטון. סרטון ארוך? קצרו אותו בטלפון לפני ההעלאה.'},
 {k:'journal',ic:'ti-notebook',bg:'#FFB3A7',t:'לכתוב ביומן',go:'plan',s:[
-'נכנסים ל"מסלול ויומן". כל יום בטיול הוא כרטיס.',
+'נכנסים ל"יומן מסלול". כל יום בטיול הוא כרטיס.',
 'בכרטיס של היום לוחצים "תמונות, סרטונים ויומן".',
 'כותבים "משפט היום" ו"רגע של לב פתוח", ובוחרים כמה גלים היה הים (1 עד 5).',
 'לוחצים "סיום". בסוף הטיול זה הופך לסיפור של כל המסע.'],tip:'הכפתור הצף "להיום" במסלול קופץ ישר ליום של היום.'},
@@ -1203,7 +1204,7 @@ const GUIDE=[
 'מסננים לפי אזור ולפי סוג, או מחפשים בשורת החיפוש.',
 'לכל מקום יש "במפה", שמראה אותו על המפה, ו"ניווט בגוגל מפות".'],tip:null},
 {k:'plan',ic:'ti-route',bg:'#FFD45C',t:'לתכנן את המסלול',go:'plan',s:[
-'ב"מסלול ויומן" כל יום הוא כרטיס. בוחרים בו "איפה ישנים" (הבסיס של היום).',
+'ב"יומן מסלול" כל יום הוא כרטיס. בוחרים בו "איפה ישנים" (הבסיס של היום).',
 'מוסיפים לכל יום דברים לעשות עם השורה "להוסיף…", ומסמנים וי כשעשיתם.',
 'כשבוחרים בסיס, הוא מתעדכן גם ב"איפה אנחנו במסע" בדף הבית.'],tip:'אפשר גם להוסיף מקום ליום ישר מהמפה, עם "הוספה ליום".'},
 {k:'flights',ic:'ti-plane',bg:'#8EE0D8',t:'טיסות',go:'flights',s:[
@@ -1219,7 +1220,7 @@ const GUIDE=[
 '"מצב הים היום": לחיצה אחת (שטוח, קטן ונעים, טוב!, ענק) ולויזו רואה את זה אצלו בדף הבית. אפשר להוסיף הערה.',
 '"דיווח מהשטח": מצאת מקום טוב, מסעדה או שובר? כותבים ושולחים, וזה מופיע אצל לויזו.',
 'שמעת המלצה טובה? רושמים אותה ב"רשימות" ← "פתקים והמלצות מהשטח".',
-'צילמת? ב"מסלול ויומן", ביום הרלוונטי, לוחצים "תמונות, סרטונים ויומן" ועל ריבוע המצלמה.'],tip:null},
+'צילמת? ב"יומן מסלול", ביום הרלוונטי, לוחצים "תמונות, סרטונים ויומן" ועל ריבוע המצלמה.'],tip:null},
 {k:'info',ic:'ti-info-circle',bg:'#D9C7FF',t:'מידע שימושי',go:'info',s:[
 'מחשבון כסף: כותבים רופי ומקבלים שקלים, או הפוך. השער ניתן לעדכון.',
 'מוניות ואוכל: PickMe ו־Uber.',
@@ -1253,8 +1254,8 @@ function renderGuide(){
   $('#guide-body').innerHTML=`<div class="bubble"><p style="margin:0">${jg?'חורחה, ':''}האתר הזה הוא החבר שלכם לכל הטיול: לאן ללכת, איפה לאכול, איך מגיעים, והיומן שנשאר לכם לתמיד. אין פה מה לשבור, הכל נשמר לבד.</p></div>
   <h3 style="margin:6px 0 0">כל יום בטיול, 3 דברים</h3>
   <div class="gday">
-    <div class="gs" style="background:#FFD45C"><b>☀️ בבוקר</b><span>פותחים <b style="font-size:16px">מסלול</b> ורואים מה היום. אין תוכנית? <b style="font-size:16px">מפה</b> ובוחרים מה בא לכם.</span><a class="btn sm" href="#plan">למסלול</a></div>
-    <div class="gs" style="background:#8EE0D8"><b>📸 במהלך היום</b><span>${jg?'צילמת? ב<b style="font-size:16px">מסלול ויומן</b>, ביום של היום, לוחצים "תמונות, סרטונים ויומן" ועל ריבוע המצלמה.':'צילמתם? בדף הבית לוחצים <b style="font-size:16px">"צילמתי משהו"</b>.'} התמונה נכנסת ליומן ולמפה לבד.</span><a class="btn sm" href="#${jg?'plan':'today'}">${jg?'ליומן':'לדף הבית'}</a></div>
+    <div class="gs" style="background:#FFD45C"><b>☀️ בבוקר</b><span>פותחים <b style="font-size:16px">יומן מסלול</b> ורואים מה היום. אין תוכנית? <b style="font-size:16px">מפה</b> ובוחרים מה בא לכם.</span><a class="btn sm" href="#plan">למסלול</a></div>
+    <div class="gs" style="background:#8EE0D8"><b>📸 במהלך היום</b><span>${jg?'צילמת? ב<b style="font-size:16px">יומן מסלול</b>, ביום של היום, לוחצים "תמונות, סרטונים ויומן" ועל ריבוע המצלמה.':'צילמתם? בדף הבית לוחצים <b style="font-size:16px">"צילמתי משהו"</b>.'} התמונה נכנסת ליומן ולמפה לבד.</span><a class="btn sm" href="#${jg?'plan':'today'}">${jg?'ליומן':'לדף הבית'}</a></div>
     <div class="gs" style="background:#FFB3A7"><b>🌙 בערב</b><span>ביומן של היום: משפט אחד, רגע של לב פתוח, כמה גלים היה. דקה אחת.</span><a class="btn sm" href="#plan">ליומן</a></div>
   </div>
   <h3 style="margin:10px 0 0">מה צריך עכשיו? לוחצים וזה לוקח אתכם לשם</h3>
