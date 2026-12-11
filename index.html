@@ -379,7 +379,7 @@ let code='';try{code=localStorage.getItem('lk-code')||''}catch(e){}
 const sb=supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-trip-code':code}},auth:{persistSession:false}});
 window.SBX={sb,url:SB_URL,code,ev:[]};
 window.BLOB=id=>SB_URL+'/storage/v1/object/public/media/'+encodeURIComponent(id);
-const M={},L=[];let ready=false,loading=null;
+const M={},L=[];let ready=false,loading=null;SBX.M=M;SBX.L=L;
 const snapCol=col=>({docs:Object.keys(M).filter(p=>p.startsWith(col+'/')&&!p.slice(col.length+1).includes('/')).map(p=>({id:p.slice(col.length+1),data:()=>M[p]})),metadata:{fromCache:false}});
 const snapDoc=p=>({exists:p in M,data:()=>M[p]});
 const fire=p=>L.forEach(l=>{try{if(l.doc?l.path===p:(p===null||(p.startsWith(l.path+'/')&&!p.slice(l.path.length+1).includes('/'))))l.cb(l.doc?snapDoc(l.path):snapCol(l.path))}catch(e){SBX.ev.push('ERR '+e.message)}});
