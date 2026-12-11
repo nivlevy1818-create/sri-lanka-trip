@@ -169,7 +169,7 @@ body.menu-open #scrim{display:block}
 .mmk b{position:absolute;top:-2px;left:-2px;background:var(--coral);color:#fff;font:700 12px Rubik,sans-serif;border-radius:999px;padding:1px 6px}
 </style>
 <section id="v-map" class="wrap grid" hidden>
-  <div class="row"><h2 class="grow">המפה</h2><span class="muted" style="font-size:14px">גוררים, עושים זום עד רמת הרחוב, לוחצים על נקודה</span></div>
+  <div class="row"><h2 class="grow">המפה</h2><span class="muted m-hide" style="font-size:14px">גוררים, עושים זום עד רמת הרחוב, לוחצים על נקודה</span></div>
   <div class="panel mlwrap"><div id="ml" dir="ltr"></div><div id="mlload">טוען את המפה…</div></div>
   <div class="row" id="presets"></div>
   <div id="legend" class="legend"></div>
@@ -179,7 +179,7 @@ body.menu-open #scrim{display:block}
 </section>
 
 <section id="v-places" class="wrap grid" hidden>
-  <div class="row" style="flex-wrap:wrap;gap:10px"><h2 class="grow" style="margin:0">אטרקציות</h2><input id="psearch" type="search" placeholder="חיפוש: אלה, לווייתנים, גלישה…"></div>
+  <div class="row" style="flex-wrap:wrap;gap:10px"><h2 class="grow" style="margin:0">אטרקציות</h2><input id="psearch" type="search" placeholder="חיפוש: אלה, לווייתנים, גלישה…"><button class="btn sm hot" data-act="nearme"><i class="ti ti-current-location"></i> הכי קרוב אליי</button></div>
 <style>#psearch{flex:0 1 320px;min-width:0}@media (max-width:700px){#psearch{flex:1 1 100%;width:100%}}</style>
   <div class="row" id="rfilter"></div>
   <div id="plist" class="plist"></div>
@@ -1041,7 +1041,7 @@ function buildMap(){
   ${sl(6.6,79.7,'האוקיינוס ההודי')}${sl(5.78,80.9,'האוקיינוס ההודי',2)}${sl(8.9,81.6,'מפרץ בנגל')}${sl(9.6,79.6,'מצר פאלק')}
   ${rl(7.05,80.85,'ארץ ההרים והתה',0,4)}${rl(8.15,80.55,'המשולש התרבותי',0,3)}${rl(6.18,80.47,'חוף הגלישה (בעונה)',0,2.2)}${rl(7.35,81.55,'החוף המזרחי (לא בעונה)',0,3)}
   <g id="pins">${pins}</g>`;
-  $('#presets').innerHTML=PRESETS.map(p=>`<button class="btn sm" data-act="pre" data-k="${p[0]}">${p[1]}</button>`).join('');
+  $('#presets').innerHTML=`<button class="btn sm hot" data-act="whereami"><i class="ti ti-current-location"></i> איפה אני?</button>`+PRESETS.map(p=>`<button class="btn sm" data-act="pre" data-k="${p[0]}">${p[1]}</button>`).join('');
   mapBuilt=true;
 }
 function legendHTML(){return `<button class="chip" data-act="cat" data-k="" style="cursor:pointer;min-height:36px;${!soloCat?'background:var(--sun);color:#1B1A2E':''}">הכל</button>`+Object.entries(CATS).map(([k,v])=>`<button class="chip" data-act="cat" data-k="${k}" aria-pressed="${soloCat===k}" style="cursor:pointer;min-height:36px;${soloCat===k?'background:var(--sun);color:#1B1A2E':''}"><span class="dotc" style="background:${k==='town'?'#FFF4DC':v[1]}"></span>${v[0]}</button>`).join('')}
@@ -1107,7 +1107,7 @@ function renderDetail(){
   const p=PI[selId],st=PL[p.id]||{},b=curBase(),k=b&&b.id!==p.id?Math.round(km(b,p)*1.3):null,pl=inPlan(p);
   const opts=range().map(s=>`<option value="${s}">${dlabel(s).wd} ${dlabel(s).dm}${dayOf(s)&&PI[dayOf(s).base]?' · '+esc(PI[dayOf(s).base].n):''}</option>`).join('');
   const H=(i,t)=>`<h3 style="font-size:17px;margin:16px 0 8px"><i class="ti ${i}"></i> ${t}</h3>`;
-  el.innerHTML=`<div class="panel"><div class="row"><span class="chip"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span>${CATS[p.c][0]}</span><span class="chip">${REG[p.r]}</span>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}${k?`<span class="chip"><i class="ti ti-ruler-2"></i> ~${k} ק״מ מ${esc(b.n)}</span>`:''}<button class="x" data-act="unsel" aria-label="סגירה" style="margin-inline-start:auto"><i class="ti ti-x"></i></button></div>
+  el.innerHTML=`<div class="panel"><div class="row"><span class="chip"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span>${CATS[p.c][0]}</span><span class="chip">${REG[p.r]}</span>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}${(()=>{const f=fromMe(p);return f?`<span class="chip" style="background:#DBEAFE"><i class="ti ti-current-location"></i> ~${f.km} ק״מ ממך · ~${fmtMin(f.min)} נסיעה</span>`:(k?`<span class="chip"><i class="ti ti-ruler-2"></i> ~${k} ק״מ מ${esc(b.n)}</span>`:'')})()}<button class="x" data-act="unsel" aria-label="סגירה" style="margin-inline-start:auto"><i class="ti ti-x"></i></button></div>
   <h2 style="margin:10px 0 6px">${esc(p.n)}</h2><p style="margin:0 0 8px;font-size:17px">${esc(p.d)}</p>
   ${p.t.length?`<div class="row" style="margin-bottom:6px">${p.t.map(x=>`<span class="chip" style="background:var(--sun);color:#1B1A2E"><i class="ti ti-bulb"></i>${esc(x)}</span>`).join('')}</div>`:''}
   <a class="btn sea" href="${gdir(p)}" target="_blank" rel="noopener" style="margin-top:6px"><i class="ti ti-brand-google-maps"></i> ניווט לשם בגוגל מפות</a>
@@ -1121,10 +1121,12 @@ function renderDetail(){
 function renderPlist(){
   const qv=($('#psearch').value||'').trim();
   const b=curBase();
-  const list=P.filter(p=>vis(p)&&(regOn==='all'||p.r===regOn)&&(!qv||(p.n+p.d+p.en+CATS[p.c][0]+REG[p.r]).includes(qv))).sort((x,y)=>(b?km(b,x)-km(b,y):0));
-  $('#plist').innerHTML=list.map(p=>{const st=PL[p.id]||{};return `<div class="pcard ${st.s?'st-'+st.s:''}" id="pc-${p.id}"><div class="row" style="gap:6px"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span><b class="grow">${esc(p.n)}</b>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}</div><div class="muted" style="font-size:13px;margin:2px 0 6px">${(()=>{const n=placeMedia(p).length;return n?`<span class="chip" style="margin-inline-end:6px"><i class="ti ti-camera"></i> ${n}</span>`:''})()}${CATS[p.c][0]} · ${REG[p.r]}${b?` · ~${Math.max(1,Math.round(km(b,p)*1.3))} ק״מ מ${esc(b.n)}`:''}</div><p class="pd" style="margin:0 0 8px;font-size:15px">${esc(p.d)}</p><div class="row" style="gap:6px"><button class="btn sm" data-act="fly" data-id="${p.id}"><i class="ti ti-map-2"></i> במפה</button><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i> ניווט בגוגל מפות</a></div></div>`}).join('')||'<p class="muted">לא נמצא כלום.</p>';
+  const list=P.filter(p=>vis(p)&&(regOn==='all'||p.r===regOn)&&(!qv||(p.n+p.d+p.en+CATS[p.c][0]+REG[p.r]).includes(qv))).sort((x,y)=>(MYPOS?km(MYPOS,x)-km(MYPOS,y):b?km(b,x)-km(b,y):0));
+  $('#plist').innerHTML=list.map(p=>{const st=PL[p.id]||{};return `<div class="pcard ${st.s?'st-'+st.s:''}" id="pc-${p.id}"><div class="row" style="gap:6px"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span><b class="grow">${esc(p.n)}</b>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}</div><div class="muted" style="font-size:13px;margin:2px 0 6px">${(()=>{const n=placeMedia(p).length;return n?`<span class="chip" style="margin-inline-end:6px"><i class="ti ti-camera"></i> ${n}</span>`:''})()}${CATS[p.c][0]} · ${REG[p.r]}${(()=>{const f=fromMe(p);return f?` · ~${f.km} ק״מ ממך (${fmtMin(f.min)})`:b?` · ~${Math.max(1,Math.round(km(b,p)*1.3))} ק״מ מ${esc(b.n)}`:''})()}</div><p class="pd" style="margin:0 0 8px;font-size:15px">${esc(p.d)}</p><div class="row" style="gap:6px"><button class="btn sm" data-act="fly" data-id="${p.id}"><i class="ti ti-map-2"></i> במפה</button><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i> ניווט בגוגל מפות</a></div></div>`}).join('')||'<p class="muted">לא נמצא כלום.</p>';
 }
-let ML=null,MK={};
+let ML=null,MK={},MYPOS=null,GEO=null;
+const fromMe=p=>{if(!MYPOS)return null;const d=km(MYPOS,p)*1.3;return {km:Math.max(1,Math.round(d)),min:Math.max(5,Math.round(d/32*60/5)*5)}};
+const fmtMin=m=>m<60?m+' דק׳':Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' שע׳';
 const BOX={all:[[79.55,5.85],[81.95,9.88]],south:[[80.15,5.9],[80.78,6.07]],ella:[[80.97,6.8],[81.09,6.9]],hills:[[80.5,6.7],[81.15,7.45]],tri:[[80.35,7.78],[81.1,8.38]],east:[[81.55,6.6],[81.95,7.1]]};
 let MLinit=false;
 async function initMap(){
@@ -1143,6 +1145,10 @@ async function initMap(){
   ML=new maplibregl.Map({container:'ml',style:{version:8,glyphs:'glyph://{fontstack}/{range}',sprite:base+'sprites/light',sources:{protomaps:{type:'vector',tiles:['lk://{z}/{x}/{y}'],minzoom:0,maxzoom:14,attribution:'© OpenStreetMap'}},layers},bounds:BOX.all,maxBounds:[[78.6,5.2],[82.9,10.4]],minZoom:6,maxZoom:18,attributionControl:{compact:true},cooperativeGestures:false});
   ML.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
   ML.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+  GEO=new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true,showUserLocation:true,showAccuracyCircle:false,fitBoundsOptions:{maxZoom:13}});
+  ML.addControl(GEO,'top-left');
+  GEO.on('geolocate',e=>{const f=!MYPOS;MYPOS={la:e.coords.latitude,lo:e.coords.longitude};if(f||selId)renderDetail()});
+  GEO.on('error',()=>toast('לא הצלחתי לקבל מיקום. צריך לאשר גישה למיקום בטלפון'));
   ML.on('load',()=>{$('#mlload').hidden=true;zoomLbl();refreshMedia()});
   ML.on('error',e=>console.warn(e&&e.error));
   ML.on('zoomend',zoomLbl);
@@ -1164,7 +1170,7 @@ function renderGM(){
 }
 
 function renderMap(){
-  $('#presets').innerHTML=PRESETS.map(p=>`<button class="btn sm" data-act="pre" data-k="${p[0]}">${p[1]}</button>`).join('');
+  $('#presets').innerHTML=`<button class="btn sm hot" data-act="whereami"><i class="ti ti-current-location"></i> איפה אני?</button>`+PRESETS.map(p=>`<button class="btn sm" data-act="pre" data-k="${p[0]}">${p[1]}</button>`).join('');
   $('#legend').innerHTML=legendHTML();renderDetail();
   if(!ML)initMap();else{setTimeout(()=>ML.resize(),50);refreshMedia()}
 }
@@ -1494,6 +1500,8 @@ document.addEventListener('click',e=>{
   else if(a==='zin'){const r=svg.getBoundingClientRect();zoomAt(1/1.6,r.left+r.width/2,r.top+r.height/2)}
   else if(a==='zout'){const r=svg.getBoundingClientRect();zoomAt(1.6,r.left+r.width/2,r.top+r.height/2)}
   else if(a==='gogo'){const v=el.dataset.v,c=el.dataset.c;if(!v){const g=$('#guide-full');g&&g.scrollIntoView({behavior:'smooth'});return}if(v==='map'||v==='places'){soloCat=c||null;Object.keys(CATS).forEach(k=>catOn[k]=!soloCat||k===soloCat)}location.hash=v;if(v==='map')setTimeout(()=>{try{$('#legend').innerHTML=legendHTML();filterMarkers()}catch(e){}},500)}
+  else if(a==='nearme'){if(!navigator.geolocation){toast('אין גישה למיקום');return}toast('מחפש איפה אתם…');navigator.geolocation.getCurrentPosition(p=>{MYPOS={la:p.coords.latitude,lo:p.coords.longitude};renderPlist();toast('ממוין לפי מה שהכי קרוב אליכם')},()=>toast('צריך לאשר גישה למיקום בטלפון'),{enableHighAccuracy:true,timeout:15000})}
+  else if(a==='whereami'){if(GEO){try{GEO.trigger()}catch(e){}}}
   else if(a==='cat'){const k=el.dataset.k;soloCat=(!k||soloCat===k)?null:k;Object.keys(CATS).forEach(c=>catOn[c]=!soloCat||c===soloCat);if(view==='places')renderPlaces();else{$('#legend').innerHTML=legendHTML();filterMarkers()}}
   else if(a==='unsel'){selId=null;renderDetail();filterMarkers()}
   else if(a==='pst'){const cur=PL[el.dataset.id]||{};const v=cur.s===el.dataset.v?'':el.dataset.v;PL[el.dataset.id]={...cur,s:v};put('pl/'+el.dataset.id,PL[el.dataset.id]);renderDetail();renderPlist()}
