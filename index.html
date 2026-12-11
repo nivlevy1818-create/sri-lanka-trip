@@ -1555,7 +1555,7 @@ async function initGlobe(){
   gTimeline();gCard();
   if(!GLB.raf)GLB.raf=requestAnimationFrame(gLoop);
 }
-function gProj(){const cv=$('#glc');if(!cv)return null;const w=cv.clientWidth,h=cv.clientHeight;return d3.geoOrthographic().scale((Math.min(w,h)/2-6)*1.55).translate([w/2,h/2]).clipAngle(90).rotate(GLB.rot)}
+function gProj(){const cv=$('#glc');if(!cv)return null;const w=cv.clientWidth,h=cv.clientHeight;return d3.geoOrthographic().scale((Math.min(w,h)/2-6)*1.2).translate([w/2,h/2]).clipAngle(90).rotate(GLB.rot)}
 function gState(){
   const fl=gFlights(),now=Date.now();
   const live=fl.find(f=>{const a=toMs(f.dep)-((({TLV:2,AUH:4,CMB:5.5})[f.from]||0)*3600e3),b=toMs(f.arr)-((({TLV:2,AUH:4,CMB:5.5})[f.to]||0)*3600e3);return now>=a&&now<=b});
