@@ -67,7 +67,7 @@ body.menu-open #scrim{display:block}
   <a href="#map" data-v="map"><i class="ti ti-map-2"></i>מפה</a>
   <a href="#places" data-v="places"><i class="ti ti-sparkles"></i>אטרקציות</a>
   <a href="#gear" data-v="gear"><i class="ti ti-backpack"></i>ציוד</a>
-  <a href="#lists" data-v="lists"><i class="ti ti-checklist"></i>רשימות</a>
+  <a href="#lists" data-v="lists"><i class="ti ti-notes"></i>פתקים לעצמנו</a>
   <a href="#info" data-v="info"><i class="ti ti-info-circle"></i>מידע שימושי</a>
   <a href="#guide" data-v="guide"><i class="ti ti-help-circle"></i>מדריך לאתר</a>
   <div class="foot">צ׳אקרה פתוחה, ליש קשור.</div>
@@ -259,7 +259,7 @@ body.menu-open #scrim{display:block}
   <div id="gear-body"></div>
 </section>
 <section id="v-lists" class="wrap grid" hidden>
-  <h2>רשימות</h2>
+  <h2>📝 פתקים לעצמנו</h2>
   <div id="lists-body" class="grid g2"></div>
 </section>
 
@@ -888,7 +888,7 @@ const DEF_ITEMS={todo:[['טיסות הוזמנו באתיחאד (9ACCD8)','a'],[
 pack:[['גלשן: להביא או לשכור? להחליט','ab'],['ליש ושעווה','ab'],['לייקרה או חולצת UV','ab'],['נעלי ריף','ab'],['קרם הגנה ידידותי לשונית','ab'],['מסכה, שנורקל וציוד צלילה חופשית','a'],['פנס ראש (חובה לנילדיה פוקונה)','ab'],['מעיל קל לערבים באלה','ab'],['מעיל גשם','ab'],['נעלי הליכה','ab'],['מתאם חשמל Type D/G','ab'],['סוללה ניידת','ab'],['תיק יבש','ab'],['מגבת מיקרופייבר','ab'],['דוחה יתושים','ab'],['ערכת עזרה ראשונה ותרופות','ab'],['בגדים שמכסים כתפיים וברכיים (למקדשים)','ab']],
 scout:[['לסגור לינה לשניכם בווליגמה מה־22.12','b'],['לסגור נהג מהשדה ל־22.12 בשעה 14:50','b'],['לבדוק בית ספר לגלישה והשכרת גלשנים','b'],['לבדוק את מועדון הצלילה החופשית','b'],['למצוא כביסה ולשמור את המספר','b'],['לבדוק איפה הכי טוב לגלוש השבוע','b']],
 must:[['שייט לווייתנים','ab'],['רכבת אלה–קנדי','ab'],['זריחה בליטל אדמס פיק','ab'],['קורס צלילה חופשית','a'],['לטפס על סלע האריה','ab'],['גל ראשון בהירקטיה','ab']]};
-const LISTS={must:['חייבים לעשות','ti-flame','דברים שאנחנו חייבים לעשות בהמשך הטיול'],notes:['פתקים והמלצות מהשטח','ti-notes','מישהו המליץ על משהו? מקום, מסעדה, טיפ? רושמים פה שלא נשכח']};
+const LISTS={notes:['פתקים לעצמנו','ti-notes','כל מה שעולה לראש: דברים שמצאנו בדרך, המלצות, רעיונות, דברים שחייבים לעשות']};
 const DEF_CON=[['כביסה בווליגמה','',''],['נהג / מונית','',''],['בית ספר לגלישה','',''],['צלילה חופשית','','']];
 
 let S={rate:108,start:'2026-12-22',end:'2027-01-14',a:'לויזו',b:'חורחה',hero:''};
@@ -1396,12 +1396,12 @@ const GUIDE=[
 {k:'gear',ic:'ti-backpack',bg:'#B7E59B',t:'ציוד ורשימות',go:'gear',s:[
 'ב"ציוד": כל הציוד לפי קטגוריות. וי = ארוז. לוחצים על השם כדי לשנות אותו, ועל הפח כדי למחוק.',
 'שורת "להוסיף…" בכל קטגוריה מוסיפה פריט. למטה אפשר לפתוח קטגוריה חדשה.',
-'ב"רשימות": "חייבים לעשות", ו"פתקים והמלצות מהשטח". מישהו המליץ על מקום? רושמים שם שלא נשכח. לוחצים על הטקסט כדי לשנות אותו.'],tip:null},
+'ב"פתקים לעצמנו" רושמים כל מה שעולה לראש: דברים שמצאנו, המלצות ורעיונות.'],tip:null},
 {k:'jorge',ic:'ti-binoculars',bg:'#FFB3A7',t:'חורחה: הכלים שלך',go:'today',s:[
 'כשנכנסים בתור חורחה, דף הבית מראה כמה זמן נשאר עד שלויזו נוחת, עם סטטוס הטיסה שלו.',
 '"מצב הים היום": לחיצה אחת (שטוח, קטן ונעים, טוב!, ענק) ולויזו רואה את זה אצלו בדף הבית. אפשר להוסיף הערה.',
 '"דיווח מהשטח": מצאת מקום טוב, מסעדה או שובר? כותבים ושולחים, וזה מופיע אצל לויזו.',
-'שמעת המלצה טובה? רושמים אותה ב"רשימות" ← "פתקים והמלצות מהשטח".',
+'שמעת המלצה טובה? רושמים אותה ב"פתקים לעצמנו".',
 'צילמת? ב"יומן מסע", ביום הרלוונטי, לוחצים "הוספה" בחלק התמונות.'],tip:null},
 {k:'info',ic:'ti-info-circle',bg:'#D9C7FF',t:'מידע שימושי',go:'info',s:[
 'מחשבון כסף: כותבים רופי ומקבלים שקלים, או הפוך. השער ניתן לעדכון.',
@@ -1440,7 +1440,7 @@ const GS=[
 ['🏄','גלישה','כל השוברים','map','surf'],
 ['✈️','טיסות','מתי טסים','flights',''],
 ['🎒','ציוד','וי = ארוז','gear',''],
-['📝','פתקים','המלצות ששמעתם','lists',''],
+['📝','פתקים לעצמנו','המלצות ורעיונות','lists',''],
 ['🆘','קרה משהו?','ביטוח ומספרי חירום','info',''],
 ];
 
@@ -1462,7 +1462,7 @@ const KB=[
  [['רכבת','תחנה','אוטובוס'],'במפה לוחצים על "תחנות רכבת". תחנות אוטובוס נמצאות תחת "מעשי".','map','train'],
  [['טיסה','טיסות','מתי טסים','מושב','סטטוס'],'בדף "טיסות" יש את כל הטיסות עם שעות ומושבים, וכפתור "סטטוס חי".','flights'],
  [['ציוד','לארוז','ארוז','תיק'],'בדף "ציוד": וי = ארוז. לוחצים על שם כדי לשנות, ועל הפח כדי למחוק.','gear'],
- [['פתק','המלצה','המליץ','לזכור','רשימה','חייבים'],'בדף "רשימות" יש "חייבים לעשות" ו"פתקים והמלצות מהשטח". כותבים ולוחצים +.','lists'],
+ [['פתק','המלצה','המליץ','לזכור','רשימה','חייבים'],'בדף "פתקים לעצמנו" כותבים ולוחצים +. אפשר לסמן וי, לשנות ולמחוק.','lists'],
  [['ביטוח','רופא','חולה','בית חולים','פספורט','קרה משהו','חירום','תאונה','נפצעתי'],'ב"מידע שימושי" ← "ביטוח: PassportCard" יש כפתור וואטסאפ וחיוג למוקד 24/7. מסכן חיים? אמבולנס 1990.','info'],
  [['טלפון','מספר','משטרה','אמבולנס'],'ב"מידע שימושי" יש "רשימת טלפונים חשובים" ו"חירום". אמבולנס: 1990. משטרה: 119.','info'],
  [['כסף','רופי','שקל','להמיר','מחשבון','כמה עולה'],'ב"מידע שימושי" יש מחשבון: כותבים רופי ומקבלים שקלים.','info'],
@@ -1472,7 +1472,7 @@ const KB=[
  [['מי אני','להחליף','חורחה','לויזו','שם'],'בפינה למעלה יש בחירה של מי אתה: לויזו או חורחה.',''],
  [['למה','מה זה','האתר','בשביל מה'],'זה האתר של הטיול שלנו: לדעת מה עושים כל יום, למצוא לאן ללכת, ולשמור את כל הזיכרונות במקום אחד.','guide'],
 ];
-const NAVL={plan:'יומן מסע',map:'מפה',info:'מידע שימושי',flights:'טיסות',gear:'ציוד',lists:'רשימות',guide:'מדריך'};
+const NAVL={plan:'יומן מסע',map:'מפה',info:'מידע שימושי',flights:'טיסות',gear:'ציוד',lists:'פתקים לעצמנו',guide:'מדריך'};
 function botAnswer(q){const t=q.toLowerCase().replace(/[?!.,]/g,' ');let best=null,bs=0;KB.forEach(k=>{let sc=0;k[0].forEach(w=>{if(t.includes(w.toLowerCase()))sc+=w.length>4?2:1});if(sc>bs){bs=sc;best=k}});return bs?best:null}
 function chatSay(cls,html){const l=$('#chatlog');if(!l)return;const d=document.createElement('div');d.className='cm '+cls;d.innerHTML=html;l.appendChild(d);l.scrollTop=l.scrollHeight}
 function chatAsk(q){chatSay('me',esc(q));setTimeout(()=>{const a=botAnswer(q);if(a){chatSay('bot',esc(a[1])+(a[2]?` <br><button class="btn sm sea" style="margin-top:6px" data-act="gogo" data-v="${a[2]}" data-c="${a[3]||''}">ל${NAVL[a[2]]||'שם'} ←</button>`:''))}else chatSay('bot','לא בטוח שהבנתי 🤔 נסה במילים אחרות, למשל: "איך מעלים תמונה?", "איפה יש אוכל?", "מה התחזית?". ואפשר תמיד לשאול את לויזו 😉')},350)}
@@ -1481,7 +1481,7 @@ function renderGuide(){
   const flow=[
     ['☀️','בבוקר','פותחים את "יומן מסע" ורואים מה מתוכנן היום ואיפה ישנים.','plan',''],
     ['🗺️','מחליטים לאן','במפה בוחרים סוג (גלישה, אוכל, טבע…), בוחרים מקום, ולוחצים "ניווט בגוגל מפות".','map',''],
-    ['📸','במהלך היום','מצלמים? מעלים ליומן מסע. מישהו המליץ על משהו? רושמים בפתקים.','plan',''],
+    ['📸','במהלך היום','מצלמים? מעלים ליומן מסע. מישהו המליץ על משהו? רושמים בפתקים לעצמנו.','plan',''],
     ['🌙','בערב','ביומן מסע כותבים סיכום יומי, מה עברנו היום, ובוחרים איך היה הים.','plan',''],
     ['📖','בסוף הטיול','יש לנו סיפור של כל המסע: תמונות, מקומות ורגעים. לכל החיים.','plan',''],
   ];
@@ -1506,8 +1506,8 @@ function renderGuide(){
      'רשימת הציוד, מחולקת לתיקים.',
      'לא לשכוח כלום, גם בדרך הביתה.',
      'וי = ארוז. לוחצים על שם כדי לשנות, על הפח כדי למחוק, ו"להוסיף" לפריט חדש.'],
-    ['📝','רשימות','lists','',
-     'שתי רשימות: "חייבים לעשות" ו"פתקים והמלצות מהשטח".',
+    ['📝','פתקים לעצמנו','lists','',
+     'רשימה אחת של כל מה שעולה לנו לראש.',
      'כשמישהו ממליץ על מקום או שעולה לכם רעיון, שלא ילך לאיבוד.',
      'כותבים בשורה ולוחצים +. וי כשעשיתם.'],
     ['🆘','מידע שימושי','info','',
@@ -1534,7 +1534,7 @@ function renderLists(){
   const all=Object.values(ITEMS);
   let h='';
   h+=Object.entries(LISTS).map(([l,[t,ic,sub]])=>{
-    const its=all.filter(i=>i.l===l).sort((a,b)=>(a.o||0)-(b.o||0)),dn=its.filter(i=>i.d).length,pct=its.length?Math.round(dn/its.length*100):0;
+    const its=all.filter(i=>i.l===l||(l==='notes'&&i.l==='must')).sort((a,b)=>(a.o||0)-(b.o||0)),dn=its.filter(i=>i.d).length,pct=its.length?Math.round(dn/its.length*100):0;
     return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ${ic}"></i> ${t}</h3><span class="muted">${dn}/${its.length}</span></div><p class="muted m-hide" style="margin:4px 0 0;font-size:14px">${sub||''}</p><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
     ${its.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="בוצע"><input class="grow ${i.d?'done':''}" data-act="iset" data-id="${esc(i.id)}" value="${esc(i.t)}" aria-label="טקסט" style="border:0;background:transparent;padding:4px 0;min-width:0"><button class="chip who w-${i.w}" data-act="iwho" data-id="${esc(i.id)}" title="למי זה שייך">${esc(nm(i.w))}</button><button class="x" data-act="idel" data-id="${esc(i.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
     <form class="row" data-act="iadd" data-l="${l}" style="margin-top:8px"><input name="t" placeholder="${l==='notes'?'למשל: מישהו המליץ על…':'להוסיף…'}" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>`}).join('');
@@ -1884,7 +1884,7 @@ document.addEventListener('change',async e=>{
 document.addEventListener('submit',e=>{
   const f=e.target;const a=f.dataset.act;if(!a)return;e.preventDefault();
   const t=f.t.value.trim();if(!t)return;
-  if(a==='scadd'){const id='s'+Date.now().toString(36);const r={t,note:(f.note&&f.note.value.trim())||'',ts:Date.now(),by:me};SC[id]={...r,id};put('scout/'+id,r);const iid='n'+id;const it={t:r.t+(r.note?' – '+r.note:''),l:'notes',w:me==='a'||me==='b'?me:'b',d:false,o:Date.now(),src:'scout'};ITEMS[iid]={...it,id:iid};put('items/'+iid,it);renderToday();toast('נשלח ללויזו ונשמר בפתקים');return}
+  if(a==='scadd'){const id='s'+Date.now().toString(36);const r={t,note:(f.note&&f.note.value.trim())||'',ts:Date.now(),by:me};SC[id]={...r,id};put('scout/'+id,r);const iid='n'+id;const it={t:r.t+(r.note?' – '+r.note:''),l:'notes',w:me==='a'||me==='b'?me:'b',d:false,o:Date.now(),src:'scout'};ITEMS[iid]={...it,id:iid};put('items/'+iid,it);renderToday();toast('נשלח ללויזו ונשמר בפתקים לעצמנו');return}
   if(a==='dadd'){saveDay(f.dataset.date,d=>d.items.push({t,p:'',d:false}));renderPlan()}
   if(a==='chat'){f.t.value='';chatAsk(t);return}
   if(a==='gsecadd'){if(!GSEC.includes(t))GSEC.push(t);R[view]();return}
