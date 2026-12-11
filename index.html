@@ -45,7 +45,7 @@ textarea{min-height:70px;resize:vertical}
 .side a i{font-size:22px}
 .side a:hover{transform:translateX(-4px);border-color:var(--ink)}
 .side a[aria-current=page]{background:var(--sun);color:#1B1A2E;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.side .foot{margin-top:auto;font-family:'Secular One',sans-serif;font-size:24px;font-weight:700;line-height:1.25;color:var(--ink);padding:12px 8px;text-align:center}
+.side .foot{margin-top:auto;font-family:'Secular One',sans-serif;font-size:20px;font-weight:700;line-height:1.25;color:var(--ink);padding:12px 0;text-align:center;white-space:nowrap;overflow:hidden}
 #menu-btn,#scrim{display:none}
 @media(max-width:899px){
 .shell{grid-template-columns:minmax(0,1fr)}
@@ -1597,6 +1597,8 @@ function gateStep(w){const g=$('#gate-in');
   if(!w){g.innerHTML=`<h1 class="hw">מי אתה?</h1><button class="btn big-btn hot pressable" data-act="gpick" data-w="a">אני ${esc(S.a)}</button><button class="btn big-btn sea pressable" data-act="gpick" data-w="b">אני ${esc(S.b)}</button>`}
   else g.innerHTML=`<h1 class="hw">${esc(nm(w))},</h1><h1 class="hw" style="animation-delay:.25s">אתה מוכן?</h1><button class="btn big-btn hot pressable" data-act="gyes" data-w="${w}">כן!</button><button class="btn sm" data-act="gpick" data-w="" style="margin-top:18px">אחורה</button>`}
 if(LS.get('lk-gate','')!=='1'){$('#gate').hidden=false;gateStep('')}
+function fitFoot(){const f=document.querySelector('.side .foot');if(!f||!f.clientWidth)return;let z=22;f.style.fontSize=z+'px';while(f.scrollWidth>f.clientWidth&&z>12){z-=.5;f.style.fontSize=z+'px'}}
+addEventListener('resize',fitFoot);document.fonts&&document.fonts.ready.then(fitFoot);setTimeout(fitFoot,300);document.addEventListener('click',()=>setTimeout(fitFoot,320));
 /* ---------- boot ---------- */
 fillMe();show(location.hash.slice(1)||'today');
 const setSync=(t,ic)=>{$('#sync').innerHTML=`<i class="ti ${ic}" aria-hidden="true"></i> ${t}`};
