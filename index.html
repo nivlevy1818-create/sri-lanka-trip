@@ -173,7 +173,7 @@ body.menu-open #scrim{display:block}
   <div class="panel mlwrap"><div id="ml" dir="ltr"></div><div id="mlload">טוען את המפה…</div></div>
   <div class="row" id="presets"></div>
   <div id="legend" class="legend"></div>
-  <p class="muted" style="margin:-6px 0 0;font-size:14px"><i class="ti ti-info-circle"></i> לחיצה על סוג מציגה במפה רק אותו, ולחיצה נוספת (או "הכל") מחזירה את כל הנקודות. לחיצה על נקודה במפה פותחת למטה כרטיס עם הסבר, ניווט, המסלול שלכם, הערות ותמונות מהמקום.</p>
+  <p class="muted m-hide" style="margin:-6px 0 0;font-size:14px"><i class="ti ti-info-circle"></i> לחיצה על סוג מציגה במפה רק אותו, ולחיצה נוספת (או "הכל") מחזירה את כל הנקודות. לחיצה על נקודה במפה פותחת למטה כרטיס עם הסבר, ניווט, המסלול שלכם, הערות ותמונות מהמקום.</p>
   <div id="pdetail"></div>
   <div id="gm" class="grid"></div>
 </section>
@@ -213,7 +213,7 @@ body.menu-open #scrim{display:block}
 @media(max-width:560px){.day{grid-template-columns:64px minmax(0,1fr);gap:10px}.dnum{font-size:24px}}
 </style>
 <section id="v-plan" class="wrap grid" hidden>
-  <div class="row"><h2 class="grow">יומן מסלול</h2><span class="chip"><i class="ti ti-camera"></i> בכל יום: תוכנית, תמונות ויומן</span></div>
+  <div class="row"><h2 class="grow">יומן מסלול</h2><span class="chip m-hide"><i class="ti ti-camera"></i> בכל יום: תוכנית, תמונות ויומן</span></div>
   <div id="plan-body" class="grid"></div>
 </section>
 
@@ -365,6 +365,12 @@ nav.tabs a[aria-current=page]{color:#1B1A2E;background:var(--sun);border:2px sol
  #rfilter>*{flex:none}
  .legend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.legend>*{flex:none}
  #presets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#presets>*{flex:none}
+ .m-hide{display:none!important}
+ .pcard .pd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .pcard .pd.open{display:block}
+ .wrap{gap:16px}
+ .panel{padding:14px}
+ h2{font-size:28px}
 }
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.hw,.rv{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
@@ -858,11 +864,11 @@ function renderToday(){
   }else if(n>0){
     const td=Object.values(ITEMS).filter(i=>i.l==='todo'),open=td.filter(i=>!i.d);
     const pk=Object.values(ITEMS).filter(i=>i.l==='gear'),pct=pk.length?Math.round(pk.filter(i=>i.d).length/pk.length*100):0;
-    main=`<div class="bubble"><div class="big">עוד ${n} ימים</div><p style="margin:6px 0 0;font-size:18px">לנחיתה בקולומבו (${dlabel(S.start).dm}). הגלים כבר מחכים, הלב עוד מתחמם.</p></div>
+    main=`<div class="bubble m-hide"><div class="big">עוד ${n} ימים</div><p style="margin:6px 0 0;font-size:18px">לנחיתה בקולומבו (${dlabel(S.start).dm}). הגלים כבר מחכים, הלב עוד מתחמם.</p></div>
       <div class="panel"><div class="row"><h3 class="grow">הציוד</h3><a class="btn sm" href="#gear">לרשימת הציוד</a></div>
       <p style="margin:12px 0 4px" class="muted">ארוז: ${pct}%</p><div class="prog"><i style="width:${pct}%"></i></div></div>`;
-    side=`<div class="grid">${seaHTML()}${Object.keys(SC).length?scoutFeedHTML(3,false):''}${nextFlightHTML()}<div class="panel"><h3>המסלול בקצרה</h3>${phasesHTML()}<p class="muted" style="margin:10px 0 0">דרום ← הרים ← דרום. ${diff(S.start,S.end)+1} ימים.</p><a class="btn" style="margin-top:10px" href="#plan">למסלול המלא</a></div>
-      <div class="panel"><h3>העונה</h3><p style="margin:6px 0 0"><span class="ok">החוף הדרומי בעונה</span> (נובמבר–מרץ). ארוגם וטרינקומלי לא בעונה עכשיו.</p></div></div>`;
+    side=`<div class="grid">${seaHTML()}${Object.keys(SC).length?scoutFeedHTML(3,false):''}${nextFlightHTML()}<div class="panel m-hide"><h3>המסלול בקצרה</h3>${phasesHTML()}<p class="muted" style="margin:10px 0 0">דרום ← הרים ← דרום. ${diff(S.start,S.end)+1} ימים.</p><a class="btn" style="margin-top:10px" href="#plan">למסלול המלא</a></div>
+      <div class="panel m-hide"><h3>העונה</h3><p style="margin:6px 0 0"><span class="ok">החוף הדרומי בעונה</span> (נובמבר–מרץ). ארוגם וטרינקומלי לא בעונה עכשיו.</p></div></div>`;
   }else{
     main=`<div class="bubble"><div class="big">היה אגדי.</div><p style="margin:6px 0 0;font-size:18px">הטיול נגמר, והיומן נשאר. כל הימים, התמונות והגלים מחכים שם.</p><a class="btn hot" style="margin-top:10px" href="#plan"><i class="ti ti-notebook"></i> למסלול וליומן</a></div>`;
     side=`<div class="panel"><h3>במספרים</h3><p>${Object.values(PL).filter(x=>x.s==='done').length} מקומות שהייתם בהם · ${Object.keys(JR).length} ימים ביומן</p></div>`;
@@ -897,10 +903,10 @@ function renderTodayX(){
   const kmTot=Math.round(range().reduce((acc,s,i,a)=>{const d1=dayOf(s),d0=i?dayOf(a[i-1]):null;return acc+(d1&&d0&&PI[d1.base]&&PI[d0.base]?km(PI[d0.base],PI[d1.base])*1.3:0)},0));
   const next=range().filter(s=>s>=(before?S.start:t)).slice(0,7);
   const jorge=me==='b'&&t<=S.start;
-  $('#today-x').innerHTML=`${me==='b'?`<a class="panel pressable" href="#guide" style="background:#FFD45C;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit"><i class="ti ti-help-circle" style="font-size:40px"></i><div class="grow"><h3 style="margin:0">חורחה, איך משתמשים באתר?</h3><p style="margin:4px 0 0;font-size:15px">כל מה שצריך לדעת בשתי דקות. לוחצים כאן.</p></div><i class="ti ti-arrow-left" style="font-size:26px"></i></a>`:`<div class="panel" style="background:#8EE0D8;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:180px"><h3 style="margin:0">צילמתם משהו?</h3><p style="margin:4px 0 0;font-size:15px">מעלים מהגלריה, וזה נכנס ליומן ולמפה לבד.</p></div><label class="btn hot pressable" style="font-size:18px;padding:12px 18px"><i class="ti ti-camera-plus"></i> צילמתי משהו<input type="file" accept="image/*,video/*" multiple data-act="quickph" hidden></label><a class="btn sm" href="#guide"><i class="ti ti-help-circle"></i> איך משתמשים באתר?</a></div>`}${jorge?jorgeHTML():''}${before&&!jorge?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-departure"></i> ממריאים בעוד</h3><span class="chip">EY 600 · נתב״ג</span></div><div class="cd" id="cd"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div></div>`:''}
+  $('#today-x').innerHTML=`${me==='b'?`<a class="panel pressable" href="#guide" style="background:#FFD45C;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit"><i class="ti ti-help-circle" style="font-size:40px"></i><div class="grow"><h3 style="margin:0">חורחה, איך משתמשים באתר?</h3><p style="margin:4px 0 0;font-size:15px">כל מה שצריך לדעת בשתי דקות. לוחצים כאן.</p></div><i class="ti ti-arrow-left" style="font-size:26px"></i></a>`:`<div class="panel" style="background:#8EE0D8;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:180px"><h3 style="margin:0">צילמתם משהו?</h3><p class="m-hide" style="margin:4px 0 0;font-size:15px">מעלים מהגלריה, וזה נכנס ליומן ולמפה לבד.</p></div><label class="btn hot pressable" style="font-size:18px;padding:12px 18px"><i class="ti ti-camera-plus"></i> צילמתי משהו<input type="file" accept="image/*,video/*" multiple data-act="quickph" hidden></label><a class="btn sm m-hide" href="#guide"><i class="ti ti-help-circle"></i> איך משתמשים באתר?</a></div>`}${jorge?jorgeHTML():''}${before&&!jorge?`<div class="panel"><div class="row"><h3 class="grow"><i class="ti ti-plane-departure"></i> ממריאים בעוד</h3><span class="chip">EY 600 · נתב״ג</span></div><div class="cd" id="cd"><div><b data-u="d">0</b><span>ימים</span></div><div><b data-u="h">0</b><span>שעות</span></div><div><b data-u="m">0</b><span>דקות</span></div><div><b data-u="s">0</b><span>שניות</span></div></div></div>`:''}
   <div class="panel"><div class="row"><h3 class="grow">איפה אנחנו במסע</h3><span class="muted" style="font-size:14px">${before?'את האמצע נכתוב בדרך':inTrip?'שלב '+(cur+1)+' מתוך '+st.length:'המסע הושלם'}</span></div>
   <div class="trk">${st.map(x=>`<div class="st ${t>S.end?'ok':x.st}"><div class="c">${(t>S.end||x.st==='ok')?'<i class="ti ti-check"></i>':x.i==='q'?'<b style="font-family:Secular One,sans-serif;font-size:20px">?</b>':`<i class="ti ${x.i}"></i>`}</div><span>${esc(x.l)}</span></div>`).join('')}</div></div>
-  <div class="stats">${[[diff(S.start,S.end)+1,'ימים בסרי לנקה'],[P.length,'מקומות על המפה'],[Object.keys(FL).length||4,'טיסות'],[inTrip||!before?visited:kmTot,inTrip||!before?'מקומות שהיינו בהם':'ק״מ בדרכים (בערך)']].map(([n,l])=>`<div class="panel stat"><b data-to="${n}">0</b><span>${l}</span></div>`).join('')}</div>
+  <div class="stats m-hide">${[[diff(S.start,S.end)+1,'ימים בסרי לנקה'],[P.length,'מקומות על המפה'],[Object.keys(FL).length||4,'טיסות'],[inTrip||!before?visited:kmTot,inTrip||!before?'מקומות שהיינו בהם':'ק״מ בדרכים (בערך)']].map(([n,l])=>`<div class="panel stat"><b data-to="${n}">0</b><span>${l}</span></div>`).join('')}</div>
   <div><div class="row" style="margin-bottom:8px"><h3 class="grow">${before?'השבוע הראשון':'הימים הקרובים'}</h3><span class="muted" style="font-size:13px">החליקו לצדדים ←</span></div>
   <div class="strip">${next.map((s,i)=>{const d=dayOf(s),b=d&&PI[d.base],l=dlabel(s);return `<a href="#plan" class="panel dcard pressable ${s===t?'today':''}" data-day="${s}" style="text-decoration:none"><div class="muted" style="font-size:13px">${l.wd} · יום ${diff(S.start,s)+1}</div><div class="dt">${l.dm} ${b?'· '+esc(b.n):''}</div><ul>${(d&&d.items||[]).slice(0,3).map(it=>`<li>${esc(it.t)}</li>`).join('')}</ul></a>`}).join('')}</div></div>`;
   countUp();tickCd(true);tickPick(true);
@@ -1098,7 +1104,7 @@ function renderPlist(){
   const qv=($('#psearch').value||'').trim();
   const b=curBase();
   const list=P.filter(p=>vis(p)&&(regOn==='all'||p.r===regOn)&&(!qv||(p.n+p.d+p.en+CATS[p.c][0]+REG[p.r]).includes(qv))).sort((x,y)=>(b?km(b,x)-km(b,y):0));
-  $('#plist').innerHTML=list.map(p=>{const st=PL[p.id]||{};return `<div class="pcard ${st.s?'st-'+st.s:''}" id="pc-${p.id}"><div class="row" style="gap:6px"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span><b class="grow">${esc(p.n)}</b>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}</div><div class="muted" style="font-size:13px;margin:2px 0 6px">${(()=>{const n=placeMedia(p).length;return n?`<span class="chip" style="margin-inline-end:6px"><i class="ti ti-camera"></i> ${n}</span>`:''})()}${CATS[p.c][0]} · ${REG[p.r]}${b?` · ~${Math.max(1,Math.round(km(b,p)*1.3))} ק״מ מ${esc(b.n)}`:''}</div><p style="margin:0 0 8px;font-size:15px">${esc(p.d)}</p><div class="row" style="gap:6px"><button class="btn sm" data-act="fly" data-id="${p.id}"><i class="ti ti-map-2"></i> במפה</button><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i> ניווט בגוגל מפות</a></div></div>`}).join('')||'<p class="muted">לא נמצא כלום.</p>';
+  $('#plist').innerHTML=list.map(p=>{const st=PL[p.id]||{};return `<div class="pcard ${st.s?'st-'+st.s:''}" id="pc-${p.id}"><div class="row" style="gap:6px"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span><b class="grow">${esc(p.n)}</b>${p.gf?'<span class="chip" style="background:#DCFCE7;color:#14532D"><i class="ti ti-wheat-off"></i> ללא גלוטן</span>':''}</div><div class="muted" style="font-size:13px;margin:2px 0 6px">${(()=>{const n=placeMedia(p).length;return n?`<span class="chip" style="margin-inline-end:6px"><i class="ti ti-camera"></i> ${n}</span>`:''})()}${CATS[p.c][0]} · ${REG[p.r]}${b?` · ~${Math.max(1,Math.round(km(b,p)*1.3))} ק״מ מ${esc(b.n)}`:''}</div><p class="pd" style="margin:0 0 8px;font-size:15px">${esc(p.d)}</p><div class="row" style="gap:6px"><button class="btn sm" data-act="fly" data-id="${p.id}"><i class="ti ti-map-2"></i> במפה</button><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener"><i class="ti ti-navigation"></i> ניווט בגוגל מפות</a></div></div>`}).join('')||'<p class="muted">לא נמצא כלום.</p>';
 }
 let ML=null,MK={};
 const BOX={all:[[79.55,5.85],[81.95,9.88]],south:[[80.15,5.9],[80.78,6.07]],ella:[[80.97,6.8],[81.09,6.9]],hills:[[80.5,6.7],[81.15,7.45]],tri:[[80.35,7.78],[81.1,8.38]],east:[[81.55,6.6],[81.95,7.1]]};
@@ -1168,7 +1174,7 @@ function gearHTML(all){
   const secs=[];its.forEach(i=>{const g=i.g||'כללי';if(!secs.includes(g))secs.push(g)});GSEC.forEach(g=>{if(!secs.includes(g))secs.push(g)});
   const dn=its.filter(i=>i.d).length,pct=its.length?Math.round(dn/its.length*100):0;
   return `<div class="panel" style="grid-column:1/-1"><div class="row"><h3 class="grow"><i class="ti ti-backpack"></i> רשימת ציוד</h3><span class="muted">${dn}/${its.length} ארוז</span></div><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
-  <p class="muted" style="margin:0 0 6px;font-size:14px">לוחצים על שם הפריט כדי לשנות אותו. וי = ארוז.</p>
+  <p class="muted m-hide" style="margin:0 0 6px;font-size:14px">לוחצים על שם הפריט כדי לשנות אותו. וי = ארוז.</p>
   <div class="grid g2" style="gap:12px">${secs.map(g=>{const li=its.filter(i=>(i.g||'כללי')===g);const d=li.filter(i=>i.d).length;
     return `<div class="gsec" style="border:2px solid var(--ink);border-radius:14px;padding:10px 12px"><div class="row"><input class="grow" data-act="gren" data-g="${esc(g)}" value="${esc(g)}" aria-label="שם הקטגוריה" style="font-family:'Secular One',sans-serif;font-size:18px;border:0;background:transparent;padding:2px 0"><span class="muted">${d}/${li.length}</span><button class="x" data-act="gsecdel" data-g="${esc(g)}" aria-label="מחיקת קטגוריה"><i class="ti ti-trash"></i></button></div>
     ${li.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="ארוז"><input class="grow ${i.d?'done':''}" data-act="iset" data-id="${esc(i.id)}" value="${esc(i.t)}" aria-label="שם הפריט" style="border:0;background:transparent;padding:4px 0;min-width:0"><button class="x" data-act="idel" data-id="${esc(i.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
@@ -1268,7 +1274,7 @@ function renderLists(){
   let h='';
   h+=Object.entries(LISTS).map(([l,[t,ic,sub]])=>{
     const its=all.filter(i=>i.l===l).sort((a,b)=>(a.o||0)-(b.o||0)),dn=its.filter(i=>i.d).length,pct=its.length?Math.round(dn/its.length*100):0;
-    return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ${ic}"></i> ${t}</h3><span class="muted">${dn}/${its.length}</span></div><p class="muted" style="margin:4px 0 0;font-size:14px">${sub||''}</p><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+    return `<div class="panel"><div class="row"><h3 class="grow"><i class="ti ${ic}"></i> ${t}</h3><span class="muted">${dn}/${its.length}</span></div><p class="muted m-hide" style="margin:4px 0 0;font-size:14px">${sub||''}</p><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div>
     ${its.map(i=>`<div class="todo-li"><input type="checkbox" class="ck" data-act="itog" data-id="${esc(i.id)}" ${i.d?'checked':''} aria-label="בוצע"><input class="grow ${i.d?'done':''}" data-act="iset" data-id="${esc(i.id)}" value="${esc(i.t)}" aria-label="טקסט" style="border:0;background:transparent;padding:4px 0;min-width:0"><button class="chip who w-${i.w}" data-act="iwho" data-id="${esc(i.id)}" title="למי זה שייך">${esc(nm(i.w))}</button><button class="x" data-act="idel" data-id="${esc(i.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
     <form class="row" data-act="iadd" data-l="${l}" style="margin-top:8px"><input name="t" placeholder="${l==='notes'?'למשל: מישהו המליץ על…':'להוסיף…'}" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>`}).join('');
   $('#lists-body').innerHTML=h;
@@ -1443,6 +1449,7 @@ document.addEventListener('click',e=>{
   else if(a==='jdelph'){saveJ(el.dataset.date,j=>j.photos.splice(+el.dataset.k,1));R[view]()}
   else if(a==='seed')seed(el.dataset.k,el);
 });
+document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.pcard .pd');if(d)d.classList.toggle('open')});
 document.addEventListener('change',async e=>{
   const el=e.target;const a=el.dataset&&el.dataset.act;if(!a)return;
   if(a==='dtog')saveDay(el.dataset.date,d=>{d.items[+el.dataset.i].d=el.checked}),R[view]();
