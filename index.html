@@ -174,6 +174,7 @@ body.menu-open #scrim{display:block}
   <div class="row" id="presets"></div>
   <div id="legend" class="legend"></div>
   <p class="muted m-hide" style="margin:-6px 0 0;font-size:14px"><i class="ti ti-info-circle"></i> לחיצה על סוג מציגה במפה רק אותו, ולחיצה נוספת (או "הכל") מחזירה את כל הנקודות. לחיצה על נקודה במפה פותחת למטה כרטיס עם הסבר, ניווט, המסלול שלכם, הערות ותמונות מהמקום.</p>
+  <div id="catlist"></div>
   <div id="pdetail"></div>
   <div id="gm" class="grid"></div>
 </section>
@@ -220,6 +221,13 @@ body.menu-open #scrim{display:block}
 .dchip.on{background:var(--sun);transform:translateY(-2px)}
 .dchip.tod{outline:3px solid var(--coral);outline-offset:2px}
 .dchip .dotc{width:10px;height:10px}
+.catl h3{display:flex;align-items:center;gap:6px;font-size:20px}
+.catl-list{display:grid;gap:8px;max-height:520px;overflow:auto;padding:2px}
+.catl-it{display:flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;background:var(--panel)}
+.catl-main{all:unset;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.catl-main b{font-size:17px}
+.catl-d{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.catl-it .btn{flex:none}
 .pday .psec{border-top:2px dashed var(--ink);padding-top:12px;margin-top:14px}
 .pday .pst{font-family:'Secular One',sans-serif;font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .pday .pnav .btn{min-width:44px;justify-content:center}
@@ -1103,7 +1111,7 @@ function refreshMedia(){if(!ML)return;MMK.forEach(m=>m.remove());MMK=[];const gr
 function inPlan(p){return range().map(s=>{const d=dayOf(s);if(!d)return null;const base=d.base===p.id,its=(d.items||[]).filter(i=>i.p===p.id);return base||its.length?{s,base,its}:null}).filter(Boolean)}
 function renderDetail(){
   const el=$('#pdetail');if(!el)return;el.classList.toggle('on',!!selId);
-  if(!selId){el.innerHTML=view==='map'?`<div class="panel" style="text-align:center;padding:22px"><i class="ti ti-hand-finger" style="font-size:30px"></i><p style="margin:6px 0 0">בחרו נקודה במפה כדי לראות כאן מה יש שם.</p></div>`:'';return}
+  if(!selId){el.innerHTML=view==='map'&&!soloCat?`<div class="panel" style="text-align:center;padding:22px"><i class="ti ti-hand-finger" style="font-size:30px"></i><p style="margin:6px 0 0">בחרו נקודה במפה כדי לראות כאן מה יש שם.</p></div>`:'';return}
   const p=PI[selId],st=PL[p.id]||{},b=curBase(),k=b&&b.id!==p.id?Math.round(km(b,p)*1.3):null,pl=inPlan(p);
   const opts=range().map(s=>`<option value="${s}">${dlabel(s).wd} ${dlabel(s).dm}${dayOf(s)&&PI[dayOf(s).base]?' · '+esc(PI[dayOf(s).base].n):''}</option>`).join('');
   const H=(i,t)=>`<h3 style="font-size:17px;margin:16px 0 8px"><i class="ti ${i}"></i> ${t}</h3>`;
@@ -1147,7 +1155,7 @@ async function initMap(){
   ML.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
   GEO=new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true,showUserLocation:true,showAccuracyCircle:false,fitBoundsOptions:{maxZoom:13}});
   ML.addControl(GEO,'top-left');
-  GEO.on('geolocate',e=>{const f=!MYPOS;MYPOS={la:e.coords.latitude,lo:e.coords.longitude};if(f||selId)renderDetail()});
+  GEO.on('geolocate',e=>{const f=!MYPOS;MYPOS={la:e.coords.latitude,lo:e.coords.longitude};if(f){renderCatList();renderDetail()}else if(selId)renderDetail()});
   GEO.on('error',()=>toast('לא הצלחתי לקבל מיקום. צריך לאשר גישה למיקום בטלפון'));
   ML.on('load',()=>{$('#mlload').hidden=true;zoomLbl();refreshMedia()});
   ML.on('error',e=>console.warn(e&&e.error));
@@ -1169,9 +1177,19 @@ function renderGM(){
   ord.map(r=>{const ps=P.filter(p=>p.r===r);if(!ps.length)return '';return `<div class="panel"><h3>${REG[r]}</h3>${ps.map(p=>`<div class="todo-li" style="align-items:center"><span class="dotc" style="background:${p.c==='town'?'#FFF4DC':CATS[p.c][1]}"></span><span class="grow"><b>${esc(p.n)}</b> <span class="muted" style="font-size:13px">· ${CATS[p.c][0]}</span></span><a class="btn sm" href="${gmap(p)}" target="_blank" rel="noopener"><i class="ti ti-brand-google-maps"></i> מפה</a><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener" aria-label="ניווט אל ${esc(p.n)}"><i class="ti ti-navigation"></i></a></div>`).join('')}</div>`}).join('');
 }
 
+function renderCatList(){
+  const el=$('#catlist');if(!el)return;
+  if(!soloCat){el.innerHTML='';return}
+  const b=curBase(),c=CATS[soloCat]||['ללא גלוטן','#15803D'];
+  const list=P.filter(vis).sort((x,y)=>(MYPOS?km(MYPOS,x)-km(MYPOS,y):b?km(b,x)-km(b,y):0));
+  el.innerHTML=`<div class="panel catl"><div class="row"><h3 class="grow" style="margin:0"><span class="dotc" style="background:${c[1]}"></span> ${esc(c[0])} <span class="muted" style="font-size:15px">· ${list.length} מקומות</span></h3><button class="x" data-act="cat" data-k="" aria-label="סגירה"><i class="ti ti-x"></i></button></div>
+  <p class="muted" style="margin:4px 0 8px;font-size:14px">${MYPOS?'מסודר מהקרוב אליכם לרחוק':'לוחצים על מקום כדי לראות אותו במפה'}</p>
+  <div class="catl-list">${list.map(p=>{const f=fromMe(p),k=!f&&b&&b.id!==p.id?Math.max(1,Math.round(km(b,p)*1.3)):null;
+    return `<div class="catl-it"><button class="catl-main" data-act="catpick" data-id="${p.id}"><b>${esc(p.n)}${p.gf?' <i class="ti ti-wheat-off" style="color:#15803D"></i>':''}</b><span class="catl-d">${esc(p.d)}</span><span class="muted" style="font-size:13px">${REG[p.r]}${f?` · ~${f.km} ק״מ ממך (${fmtMin(f.min)})`:k?` · ~${k} ק״מ מ${esc(b.n)}`:''}</span></button><a class="btn sm sea" href="${gdir(p)}" target="_blank" rel="noopener" aria-label="ניווט בגוגל מפות ל${esc(p.n)}"><i class="ti ti-navigation"></i></a></div>`}).join('')}</div></div>`;
+}
 function renderMap(){
   $('#presets').innerHTML=`<button class="btn sm hot" data-act="whereami"><i class="ti ti-current-location"></i> איפה אני?</button>`+PRESETS.map(p=>`<button class="btn sm" data-act="pre" data-k="${p[0]}">${p[1]}</button>`).join('');
-  $('#legend').innerHTML=legendHTML();renderDetail();
+  $('#legend').innerHTML=legendHTML();renderCatList();renderDetail();
   if(!ML)initMap();else{setTimeout(()=>ML.resize(),50);refreshMedia()}
 }
 /* ---------- plan ---------- */
@@ -1499,10 +1517,11 @@ document.addEventListener('click',e=>{
   else if(a==='pre'){if(ML)ML.fitBounds(BOX[el.dataset.k],{padding:30,duration:900})}
   else if(a==='zin'){const r=svg.getBoundingClientRect();zoomAt(1/1.6,r.left+r.width/2,r.top+r.height/2)}
   else if(a==='zout'){const r=svg.getBoundingClientRect();zoomAt(1.6,r.left+r.width/2,r.top+r.height/2)}
-  else if(a==='gogo'){const v=el.dataset.v,c=el.dataset.c;if(!v){const g=$('#guide-full');g&&g.scrollIntoView({behavior:'smooth'});return}if(v==='map'||v==='places'){soloCat=c||null;Object.keys(CATS).forEach(k=>catOn[k]=!soloCat||k===soloCat)}location.hash=v;if(v==='map')setTimeout(()=>{try{$('#legend').innerHTML=legendHTML();filterMarkers()}catch(e){}},500)}
+  else if(a==='gogo'){const v=el.dataset.v,c=el.dataset.c;if(!v){const g=$('#guide-full');g&&g.scrollIntoView({behavior:'smooth'});return}if(v==='map'||v==='places'){soloCat=c||null;Object.keys(CATS).forEach(k=>catOn[k]=!soloCat||k===soloCat)}location.hash=v;if(v==='map')setTimeout(()=>{try{$('#legend').innerHTML=legendHTML();filterMarkers();renderCatList()}catch(e){}},500)}
   else if(a==='nearme'){if(!navigator.geolocation){toast('אין גישה למיקום');return}toast('מחפש איפה אתם…');navigator.geolocation.getCurrentPosition(p=>{MYPOS={la:p.coords.latitude,lo:p.coords.longitude};renderPlist();toast('ממוין לפי מה שהכי קרוב אליכם')},()=>toast('צריך לאשר גישה למיקום בטלפון'),{enableHighAccuracy:true,timeout:15000})}
+  else if(a==='catpick'){const id=el.dataset.id;$('#ml').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>pickPlace(id),350)}
   else if(a==='whereami'){if(GEO){try{GEO.trigger()}catch(e){}}}
-  else if(a==='cat'){const k=el.dataset.k;soloCat=(!k||soloCat===k)?null:k;Object.keys(CATS).forEach(c=>catOn[c]=!soloCat||c===soloCat);if(view==='places')renderPlaces();else{$('#legend').innerHTML=legendHTML();filterMarkers()}}
+  else if(a==='cat'){const k=el.dataset.k;soloCat=(!k||soloCat===k)?null:k;Object.keys(CATS).forEach(c=>catOn[c]=!soloCat||c===soloCat);if(view==='places')renderPlaces();else{$('#legend').innerHTML=legendHTML();filterMarkers();renderCatList();if(soloCat&&matchMedia('(max-width:700px)').matches){const c=$('#catlist');c&&c.scrollIntoView({behavior:'smooth',block:'start'})}}}
   else if(a==='unsel'){selId=null;renderDetail();filterMarkers()}
   else if(a==='pst'){const cur=PL[el.dataset.id]||{};const v=cur.s===el.dataset.v?'':el.dataset.v;PL[el.dataset.id]={...cur,s:v};put('pl/'+el.dataset.id,PL[el.dataset.id]);renderDetail();renderPlist()}
   else if(a==='addday'){const s=$('#addday').value,p=PI[el.dataset.id];saveDay(s,d=>d.items.push({t:p.n,p:p.id,d:false}));toast('נוסף ל'+dlabel(s).wd+' '+dlabel(s).dm);renderDetail()}
