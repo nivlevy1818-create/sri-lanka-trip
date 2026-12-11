@@ -283,6 +283,18 @@ body.menu-open #scrim{display:block}
 .ok{color:var(--leaf);font-weight:700}.no{color:var(--coral);font-weight:700}
 </style>
 <style>
+.wxnow{display:flex;gap:14px;align-items:center;margin-top:12px;line-height:1.5}
+.wxbig{flex:none;width:86px;height:86px;border:3px solid var(--ink);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1B1A2E}
+.wxbig b{font-family:'Secular One',sans-serif;font-size:32px;font-weight:400;line-height:1}
+.wxl{font-family:'Secular One',sans-serif}
+.wxh{font-weight:700;margin:14px 0 6px}
+.wxbars{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
+.wxbars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+.wxbars i{display:block;width:100%;max-width:34px;border:2px solid var(--ink);border-radius:6px 6px 2px 2px}
+.wxv{font-weight:700}
+.wxdays{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.wxdays>div{flex:1 0 64px;border:2px solid var(--ink);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;color:#1B1A2E}
+.wxdays b{font-size:16px}
 .gintro{background:#FFD45C;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px;text-align:center}
 .gintro .ge{font-size:40px}.gintro h3{margin:6px 0 4px;font-size:24px}.gintro p{margin:0 0 12px;font-size:17px;line-height:1.5}
 .gwhy{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.gwhy span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px}
@@ -1471,6 +1483,35 @@ function renderPlaces(){
 }
 
 /* ---------- info ---------- */
+
+const SPOTS=[['weligama','ווליגמה',5.968,80.423],['midigama','מידיגמה',5.958,80.392],['ahangama','אהנגמה',5.968,80.365],['kabalana','קבלנה',5.975,80.348],['mirissa','מיריסה',5.941,80.458],['madiha','מדיהה',5.936,80.510],['hiriketiya','הירקטיה',5.958,80.707],['unawatuna','אונוואטונה',6.004,80.249],['hikkaduwa','היקדואה',6.134,80.094],['arugam','ארוגם ביי',6.838,81.842]];
+let WXS=null;try{WXS=localStorage.getItem('lk-wx')}catch(e){};WXS=WXS||'weligama';
+const WXC={};
+const dirTxt=d=>['צפון','צפון־מזרח','מזרח','דרום־מזרח','דרום','דרום־מערב','מערב','צפון־מערב'][Math.round(((d%360)+360)%360/45)%8];
+const wvLbl=h=>h<0.5?['שטוח','#9AA7B8']:h<1?['קטן ונעים','#8EE0D8']:h<1.8?['טוב!','#1FB5AD']:['ענק','#FF5A36'];
+async function loadWx(id){
+  const sp=SPOTS.find(x=>x[0]===id)||SPOTS[0];const ck=WXC[id];if(ck&&Date.now()-ck.t<20*60000)return ck.d;
+  const q=`latitude=${sp[2]}&longitude=${sp[3]}&timezone=Asia%2FColombo&forecast_days=6`;
+  const [m,w]=await Promise.all([fetch(`https://marine-api.open-meteo.com/v1/marine?${q}&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period&daily=wave_height_max,wave_period_max&current=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period`).then(r=>r.json()),fetch(`https://api.open-meteo.com/v1/forecast?${q}&current=wind_speed_10m,wind_direction_10m,temperature_2m&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh`).then(r=>r.json())]);
+  const d={m,w};WXC[id]={t:Date.now(),d};return d;
+}
+async function renderWx(){
+  const el=$('#wx');if(!el)return;
+  el.innerHTML=`<select id="wxsel" aria-label="בחירת חוף" style="font-size:17px">${SPOTS.map(x=>`<option value="${x[0]}" ${x[0]===WXS?'selected':''}>${x[1]}</option>`).join('')}</select><div id="wxb" class="muted" style="margin-top:10px">טוען תחזית…</div>`;
+  $('#wxsel').onchange=e=>{WXS=e.target.value;try{localStorage.setItem('lk-wx',WXS)}catch(_){}renderWx()};
+  try{
+    const {m,w}=await loadWx(WXS);const c=m.current||{},cw=w.current||{};
+    const h=c.wave_height??0,L=wvLbl(h);
+    const hrs=(m.hourly&&m.hourly.time||[]).map((t,i)=>({t,h:m.hourly.wave_height[i],p:m.hourly.wave_period[i]})).filter(x=>x.t>=new Date(Date.now()-3600e3).toISOString().slice(0,13)).filter((x,i)=>i%3===0).slice(0,8);
+    const days=(m.daily&&m.daily.time||[]).map((t,i)=>({t,h:m.daily.wave_height_max[i],p:m.daily.wave_period_max[i]}));
+    const mx=Math.max(...days.map(x=>x.h||0),...hrs.map(x=>x.h||0),0.5);
+    const WDs=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+    $('#wxb').innerHTML=`<div class="wxnow"><div class="wxbig" style="background:${L[1]}"><b>${(h||0).toFixed(1)}</b><span>מטר</span></div><div><div class="wxl" style="font-size:22px">${L[0]}</div><div>מחזור ${Math.round(c.wave_period||0)} שניות · מגיע מ${dirTxt(c.wave_direction||0)}</div><div>רוח ${Math.round(cw.wind_speed_10m||0)} קמ״ש מ${dirTxt(cw.wind_direction_10m||0)}${cw.temperature_2m!=null?` · ${Math.round(cw.temperature_2m)}°`:''}</div></div></div>
+    <div class="wxh">היום, כל 3 שעות</div><div class="wxbars">${hrs.map(x=>`<div><span class="wxv">${(x.h||0).toFixed(1)}</span><i style="height:${Math.max(6,(x.h||0)/mx*70)}px;background:${wvLbl(x.h||0)[1]}"></i><small>${x.t.slice(11,13)}:00</small></div>`).join('')}</div>
+    <div class="wxh">הימים הבאים</div><div class="wxdays">${days.map(x=>{const dd=new Date(x.t+'T12:00');const l=wvLbl(x.h||0);return `<div style="background:${l[1]}"><small>${WDs[dd.getDay()]} ${dd.getDate()}.${dd.getMonth()+1}</small><b>${(x.h||0).toFixed(1)}מ׳</b><small>${l[0]}</small></div>`}).join('')}</div>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">מתעדכן כל הזמן · Open‑Meteo</p>`;
+  }catch(e){$('#wxb').textContent='לא הצלחתי לטעון תחזית. בדקו אינטרנט ונסו שוב.'}
+}
 const OPENF={};
 function renderInfo(){
   const cons=Object.values(CON).sort((a,b)=>(a.o||0)-(b.o||0));
@@ -1497,7 +1538,7 @@ function renderInfo(){
   <div class="todo-li"><span class="grow"><b>Uber ו־Uber Eats</b><br><span class="muted" style="font-size:14px">נסיעות ומשלוחי אוכל, בעיקר בקולומבו ובערים הגדולות.</span></span><a class="btn sm" href="https://www.uber.com/cities/colombo" target="_blank" rel="noopener">פתיחה</a></div>
   <p class="muted" style="font-size:14px;margin:8px 0 0">באזור ווליגמה והדרום האפליקציות פחות זמינות. שמרו מספרים של נהגים וטוק־טוקים טובים ב״טלפונים שלנו״.</p></div>
 `+`
-  <div class="panel"><h3><i class="ti ti-waves"></i> עונות הגלישה</h3><table class="info-t"><tr><th>איפה</th><th>עונה</th><th>בטיול שלנו</th></tr><tr><td>ווליגמה והדרום־מערב</td><td>נובמבר–מרץ</td><td class="ok">בעונה</td></tr><tr><td>ארוגם / טרינקומלי</td><td>מאי–ספטמבר</td><td class="no">לא בעונה</td></tr><tr><td>אוקטובר, אפריל</td><td>עונות מעבר</td><td class="muted">—</td></tr></table><p class="muted" style="font-size:14px;margin:8px 0 0">אוקטובר הוא החודש הכי גרוע. שייט לווייתנים במיריסה: בערך נובמבר–אפריל.</p><a class="btn sm" style="margin-top:8px" href="https://www.google.com/search?q=Weligama+surf+forecast" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> תחזית גלים לווליגמה</a></div>
+  <div class="panel" id="wxp"><h3><i class="ti ti-ripple"></i> תחזית גלים</h3><div id="wx"></div></div>
   <div class="panel"><h3><i class="ti ti-phone"></i> רשימת טלפונים חשובים</h3>
   ${dbState==='on'&&got.con&&!cons.length?`<button class="btn hot" data-act="seed" data-k="con" style="margin:8px 0"><i class="ti ti-wand"></i> יצירת רשימת טלפונים</button>`:''}
   ${cons.map(c=>`<div class="row" style="padding:6px 0;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)"><input data-act="cset" data-id="${esc(c.id)}" data-f="n" value="${esc(c.n)}" aria-label="שם" style="flex:1 1 140px"><input data-act="cset" data-id="${esc(c.id)}" data-f="ph" value="${esc(c.ph)}" placeholder="מספר" inputmode="tel" dir="ltr" aria-label="מספר" style="flex:1 1 120px">${c.ph?`<a class="btn sm" href="https://wa.me/${esc(String(c.ph).replace(/\D/g,''))}" target="_blank" rel="noopener" aria-label="וואטסאפ"><i class="ti ti-brand-whatsapp"></i></a>`:''}<button class="x" data-act="cdel" data-id="${esc(c.id)}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
@@ -1510,7 +1551,8 @@ function renderInfo(){
   <div class="grid" style="gap:10px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label>כינוי ראשון<input data-act="sset" data-f="a" value="${esc(S.a)}"></label><label>כינוי שני<input data-act="sset" data-f="b" value="${esc(S.b)}"></label><label>נחיתה<input type="date" data-act="sset" data-f="start" value="${S.start}"></label><label>טיסה חזרה<input type="date" data-act="sset" data-f="end" value="${S.end}"></label></div>
   <p class="muted" style="font-size:14px;margin:10px 0 0">כל מי שיש לו את הקישור יכול לראות ולערוך. שלחו את הקישור רק למי שאתם רוצים.</p></div>`;
   $('#info-body').insertAdjacentHTML('beforeend',ins);
-  [...$('#info-body').children].forEach((p,i)=>{if(!p.classList||!p.classList.contains('panel'))return;const hd=p.firstElementChild;if(!hd)return;const key=hd.innerText.trim().slice(0,30);p.classList.add('fold');p.dataset.fk=key;hd.classList.add('fhd');if(OPENF[key]===undefined?i===0:OPENF[key])p.classList.add('open')});
+  renderWx();
+  [...$('#info-body').children].forEach((p,i)=>{if(!p.classList||!p.classList.contains('panel'))return;const hd=p.firstElementChild;if(!hd)return;const key=hd.innerText.trim().slice(0,30);p.classList.add('fold');p.dataset.fk=key;hd.classList.add('fhd');if(OPENF[key]===undefined?(i===0||p.id==='wxp'):OPENF[key])p.classList.add('open')});
 }
 
 /* ---------- router ---------- */
