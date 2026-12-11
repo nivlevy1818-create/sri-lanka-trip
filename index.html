@@ -212,6 +212,24 @@ body.menu-open #scrim{display:block}
 .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;min-width:36px;min-height:36px}
 @media(max-width:560px){.day{grid-template-columns:64px minmax(0,1fr);gap:10px}.dnum{font-size:24px}}
 </style>
+<style>
+.dstrip{display:flex;gap:8px;overflow-x:auto;padding:6px 4px 12px;scrollbar-width:none;scroll-behavior:smooth}
+.dstrip::-webkit-scrollbar{display:none}
+.dchip{flex:none;min-width:64px;border:2.5px solid var(--ink);border-radius:14px;background:var(--panel);padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;color:inherit;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.dchip b{font-size:17px;font-family:'Secular One',sans-serif;font-weight:400}.dchip small{font-size:12px;color:var(--muted)}
+.dchip.on{background:var(--sun);transform:translateY(-2px)}
+.dchip.tod{outline:3px solid var(--coral);outline-offset:2px}
+.dchip .dotc{width:10px;height:10px}
+.pday .psec{border-top:2px dashed var(--ink);padding-top:12px;margin-top:14px}
+.pday .pst{font-family:'Secular One',sans-serif;font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pday .pnav .btn{min-width:44px;justify-content:center}
+.pday .pnav .btn[disabled]{opacity:.3}
+.addph{aspect-ratio:1;border:2.5px dashed var(--ink);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;gap:4px;background:#FFF4C2}
+.pday textarea{min-height:0}
+.ovrow{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px dashed var(--muted);cursor:pointer}
+.ovrow.on{background:#FFF4C2;border-radius:8px}
+@media (max-width:700px){.pday .photos{grid-template-columns:repeat(3,1fr)}}
+</style>
 <section id="v-plan" class="wrap grid" hidden>
   <div class="row"><h2 class="grow">יומן מסלול</h2><span class="chip m-hide"><i class="ti ti-camera"></i> בכל יום: תוכנית, תמונות ויומן</span></div>
   <div id="plan-body" class="grid"></div>
@@ -1151,16 +1169,40 @@ function renderMap(){
   if(!ML)initMap();else{setTimeout(()=>ML.resize(),50);refreshMedia()}
 }
 /* ---------- plan ---------- */
+let PSEL=null;
+function goDay(s){PSEL=s;if(view==='plan'){renderPlan();scrollTo({top:0,behavior:'smooth'})}else location.hash='plan'}
 function renderPlan(){
   const t=today(),days=range();
-  let h=`<div class="panel"><div class="row"><h3 class="grow">${dlabel(S.start).dm} → ${dlabel(S.end).dm} · ${days.length} ימים</h3></div><div style="margin-top:10px">${phasesHTML()}</div><div class="row" style="margin-top:10px;font-size:13px">${['south','hills','culture','west'].map(r=>`<span class="chip"><span class="dotc r-${r}"></span>${REG[r]}</span>`).join('')}</div></div>`;
-  if(dbState==='on'&&got.days&&!Object.keys(DAYS).length)h+=`<div class="bubble"><p style="margin:0 0 10px">המסלול ריק ומחכה לכם. אפשר להתחיל מהימים הקבועים: הנחיתה והטיסה הביתה.</p><button class="btn hot" data-act="seed" data-k="days"><i class="ti ti-plane"></i> הוספת הימים הקבועים</button></div>`;
-  h+=days.map((s,i)=>{const d=dayOf(s)||{base:'',items:[]},b=PI[d.base],l=dlabel(s);
-    return `<div class="day ${s===t?'today':''}" id="d-${s}"><div class="dnum r-${b?b.r:'west'}">${l.dm}<small>${l.wd}</small><small>יום ${i+1}</small></div>
-    <div class="panel"><div class="row"><select data-act="dbase" data-date="${s}" aria-label="איפה ישנים" style="width:auto;flex:1;max-width:260px"><option value="">איפה ישנים?</option>${BASES.map(id=>`<option value="${id}" ${d.base===id?'selected':''}>${esc(PI[id].n)}</option>`).join('')}</select>${b?`<button class="btn sm" data-act="fly" data-id="${b.id}"><i class="ti ti-map-2"></i></button>`:''}</div>
-    <div style="margin-top:6px">${(d.items||[]).map((it,j)=>`<div class="ditem"><input type="checkbox" class="ck" data-act="dtog" data-date="${s}" data-i="${j}" ${it.d?'checked':''} aria-label="בוצע"><span class="grow ${it.d?'done':''}">${it.p&&PI[it.p]?`<button class="plink" data-act="fly" data-id="${it.p}">${esc(it.t)}</button>`:esc(it.t)}</span><button class="x" data-act="ddel" data-date="${s}" data-i="${j}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}</div>
-    <form class="row" data-act="dadd" data-date="${s}" style="margin-top:6px"><input name="t" placeholder="מה עושים ביום הזה?" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form>${jBlock(s)}</div></div>`}).join('');
+  if(!PSEL||!days.includes(PSEL))PSEL=days.includes(t)?t:days[0];
+  const s=PSEL,i=days.indexOf(s),d=dayOf(s)||{base:'',items:[]},b=PI[d.base],l=dlabel(s),j=JR[s]||{},ph=j.photos||[],ed=editJ===s;
+  let h='';
+  if(dbState==='on'&&got.days&&!Object.keys(DAYS).length)h+=`<div class="bubble"><p style="margin:0 0 10px">המסלול ריק ומחכה לכם.</p><button class="btn hot" data-act="seed" data-k="days"><i class="ti ti-plane"></i> הוספת הימים הקבועים</button></div>`;
+  h+=`<div class="dstrip" id="dstrip" role="tablist" aria-label="בחירת יום">${days.map((x,k)=>{const dd=dayOf(x)||{},bb=PI[dd.base],jj=JR[x]||{},has=(jj.photos||[]).length||jj.text||jj.heart||jj.wave,ll=dlabel(x);
+    return `<button class="dchip ${x===s?'on':''} ${x===t?'tod':''}" role="tab" aria-selected="${x===s}" data-act="pday" data-day="${x}"><small>${ll.wd.replace('יום ','')}</small><b>${ll.dm}</b><span class="dotc ${bb?'r-'+bb.r:''}" style="${bb?'':'background:transparent;border-style:dashed'}"></span>${has?'<i class="ti ti-notebook" style="font-size:13px"></i>':'<i style="height:13px"></i>'}</button>`}).join('')}</div>`;
+  const photos=ph.map((x,k)=>{const m=mItem(x),u=BLOB(m.id);return `<figure data-act="lb" data-date="${s}" data-k="${k}" style="cursor:zoom-in">${m.v?`<video src="${u}#t=0.1" muted playsinline preload="metadata"></video><span class="vbadge"><i class="ti ti-player-play"></i></span>`:`<img src="${u}" alt="תמונה מ${l.dm}" loading="lazy">`}${ed?`<button class="x" data-act="jdelph" data-date="${s}" data-k="${k}" aria-label="הסרה"><i class="ti ti-x"></i></button>`:''}</figure>`}).join('');
+  const waves=`<div class="waves" role="group" aria-label="כמה טוב היה הים">${[1,2,3,4,5].map(v=>`<button class="${v<=(j.wave||0)?'on':''}" data-act="jwave" data-date="${s}" data-v="${v}" aria-label="${v} גלים"><i class="ti ti-ripple"></i></button>`).join('')}</div>`;
+  h+=`<div class="panel pday" id="pday">
+    <div class="row pnav"><button class="btn sm" data-act="pprev" ${i>0?'':'disabled'} aria-label="יום קודם"><i class="ti ti-chevron-right"></i></button>
+      <div class="grow" style="text-align:center"><div class="disp" style="font-size:24px;line-height:1.1">${l.wd} ${l.dm}</div><div class="muted" style="font-size:14px">יום ${i+1} מתוך ${days.length}${s===t?' · <b style="color:var(--coral)">היום</b>':''}</div></div>
+      <button class="btn sm" data-act="pnext" ${i<days.length-1?'':'disabled'} aria-label="יום הבא"><i class="ti ti-chevron-left"></i></button></div>
+    <div class="psec"><div class="pst"><i class="ti ti-bed"></i> איפה ישנים</div><div class="row"><select data-act="dbase" data-date="${s}" aria-label="איפה ישנים" style="flex:1"><option value="">לבחור מקום…</option>${BASES.map(id=>`<option value="${id}" ${d.base===id?'selected':''}>${esc(PI[id].n)}</option>`).join('')}</select>${b?`<button class="btn sm" data-act="fly" data-id="${b.id}" aria-label="במפה"><i class="ti ti-map-2"></i></button>`:''}</div></div>
+    <div class="psec"><div class="row"><div class="pst grow"><i class="ti ti-camera"></i> תמונות וסרטונים</div>${ph.length?`<button class="btn sm" data-act="jedit" data-date="${s}">${ed?'סיום':'<i class="ti ti-trash"></i> מחיקה'}</button>`:''}</div>
+      <div class="photos">${photos}${assets?`<label class="addph"><i class="ti ti-camera-plus" style="font-size:30px"></i>הוספה<input type="file" accept="image/*,video/*" multiple data-act="jphoto" data-date="${s}" hidden></label>`:''}</div></div>
+    <div class="psec"><div class="pst"><i class="ti ti-checklist"></i> מה עושים</div>
+      ${(d.items||[]).map((it,k)=>`<div class="ditem"><input type="checkbox" class="ck" data-act="dtog" data-date="${s}" data-i="${k}" ${it.d?'checked':''} aria-label="בוצע"><span class="grow ${it.d?'done':''}">${it.p&&PI[it.p]?`<button class="plink" data-act="fly" data-id="${it.p}">${esc(it.t)}</button>`:esc(it.t)}</span><button class="x" data-act="ddel" data-date="${s}" data-i="${k}" aria-label="מחיקה"><i class="ti ti-trash"></i></button></div>`).join('')}
+      <form class="row" data-act="dadd" data-date="${s}" style="margin-top:6px"><input name="t" placeholder="להוסיף משהו ליום הזה" class="grow"><button class="btn sm" aria-label="הוספה"><i class="ti ti-plus"></i></button></form></div>
+    <div class="psec"><div class="row"><div class="pst grow"><i class="ti ti-notebook"></i> יומן</div>${j.by&&(j.text||j.heart||j.wave)?`<span class="chip who w-${j.by}">${esc(nm(j.by))}</span>`:''}</div>
+      <textarea data-act="jtext" data-date="${s}" placeholder="משפט אחד על היום" rows="2">${esc(j.text||'')}</textarea>
+      <textarea data-act="jheart" data-date="${s}" placeholder="רגע של לב פתוח" rows="2" style="margin-top:8px">${esc(j.heart||'')}</textarea>
+      <div class="row" style="margin-top:8px"><span class="muted grow" style="font-size:15px">כמה טוב היה הים?</span>${waves}</div></div>
+  </div>
+  <details class="panel"><summary style="cursor:pointer;font-family:'Secular One',sans-serif;font-size:18px">כל הטיול במבט אחד</summary>
+    <div style="margin-top:10px">${phasesHTML()}</div><div class="row" style="margin-top:10px;font-size:13px">${['south','hills','culture','west'].map(r=>`<span class="chip"><span class="dotc r-${r}"></span>${REG[r]}</span>`).join('')}</div>
+    <div style="margin-top:10px">${days.map((x,k)=>{const dd=dayOf(x)||{},bb=PI[dd.base],jj=JR[x]||{},np=(jj.photos||[]).length,ni=(dd.items||[]).length,ll=dlabel(x);return `<button class="ovrow ${x===s?'on':''}" data-act="pday" data-day="${x}"><b style="min-width:54px">${ll.dm}</b><span class="dotc ${bb?'r-'+bb.r:''}"></span><span class="grow" style="text-align:start">${bb?esc(bb.n):'<span class="muted">עוד לא נקבע</span>'}</span>${ni?`<span class="muted" style="font-size:13px"><i class="ti ti-checklist"></i> ${ni}</span>`:''}${np?`<span class="muted" style="font-size:13px"><i class="ti ti-camera"></i> ${np}</span>`:''}</button>`}).join('')}</div>
+  </details>`;
   $('#plan-body').innerHTML=h;
+  const on=document.querySelector('#dstrip .dchip.on');if(on){const st=$('#dstrip');st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.clientWidth/2}
+  const pdv=$('#pday');if(pdv){let x0=null,y0=null;pdv.addEventListener('touchstart',e=>{if(e.target.closest('input,textarea,select,.photos'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});pdv.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const k=days.indexOf(PSEL)+(dx>0?1:-1);if(k>=0&&k<days.length){PSEL=days[k];editJ=null;renderPlan()}}},{passive:true})}
 }
 function saveDay(s,mut){
   const cur=dayOf(s)||{base:'',items:[]};const d={base:cur.base||'',items:(cur.items||[]).map(x=>({...x})),note:cur.note||''};
@@ -1401,7 +1443,7 @@ function show(v){
   document.querySelectorAll('nav.tabs a,.side a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.body.classList.remove('menu-open');
   R[v]();reveal();if(v==='today')headline();
-  $('#fab').hidden=v!=='plan';
+  $('#fab').hidden=true;
 }
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
 function reveal(){if(!io)return;document.querySelectorAll('main>section:not([hidden]) :is(.panel,.bubble,.pcard,.day,.heroband):not(.mapbox):not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i,6)*60+'ms';io.observe(el)})}
@@ -1415,7 +1457,7 @@ addEventListener('hashchange',()=>{show(location.hash.slice(1));scrollTo({top:0}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  if(e.target.closest('.dcard')){e.preventDefault();const s=e.target.closest('.dcard').dataset.day;location.hash='plan';setTimeout(()=>{const d=document.getElementById('d-'+s);if(d)d.scrollIntoView({behavior:'smooth',block:'center'})},250);return}
+  if(e.target.closest('.dcard')){e.preventDefault();goDay(e.target.closest('.dcard').dataset.day);return}
   const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='sea'){if(!db){toast('אין חיבור לאינטרנט כרגע');return}SEA={lvl:+el.dataset.v,note:'',ts:Date.now(),by:me};put('meta/sea',{...SEA});renderToday();toast('נשלח ללויזו');return}
   if(a==='scdel'){delete SC[el.dataset.id];put('scout/'+el.dataset.id,null);renderToday();return}
@@ -1436,8 +1478,10 @@ document.addEventListener('click',e=>{
     const d=new Date(),st=d.toISOString().slice(0,10);const out={site:'לויזו וחורחה כובשים את סרי לנקה',created:d.toISOString(),docs:rows,media};
     await dls.save({filename:'srilanka-backup-'+st+'.json',data:new Blob([JSON.stringify(out,null,1)],{type:'application/json'})});
     S.lastBackup=d.toLocaleDateString('he-IL');put('meta/settings',{...S});toast('הגיבוי ירד לטלפון. '+rows.length+' פריטים, '+media.length+' תמונות');}catch(e){toast('הגיבוי נכשל, בדקו אינטרנט')}el.disabled=false;el.innerHTML=old;renderInfo()})();return}
-  if(a==='goday'){location.hash='plan';const s=el.dataset.day;setTimeout(()=>{const d=document.getElementById('d-'+s);if(d)d.scrollIntoView({behavior:'smooth',block:'center'})},250);return}
-  if(a==='jumptoday'){e.preventDefault();const t=today()<S.start?S.start:today();const d=document.getElementById('d-'+t);if(d)d.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(a==='goday'){goDay(el.dataset.day);return}
+  if(a==='pday'){editJ=null;goDay(el.dataset.day);return}
+  if(a==='pprev'||a==='pnext'){const ds=range(),k=ds.indexOf(PSEL)+(a==='pnext'?1:-1);if(k>=0&&k<ds.length){editJ=null;goDay(ds[k])}return}
+  if(a==='jumptoday'){e.preventDefault();const t=today();goDay(t<S.start?S.start:t>S.end?S.end:t);return}
   if(a==='menu'){document.body.classList.toggle('menu-open');return}
   if(a==='tilt'){const m=$('#mapbox');const on=m.classList.toggle('tilt');el.innerHTML=on?'<i class="ti ti-map"></i> מבט מלמעלה':'<i class="ti ti-3d-cube-sphere"></i> מבט תלת־ממדי';return}
   if(a==='reg'){regOn=el.dataset.k;renderPlaces();return}
