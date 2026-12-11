@@ -471,6 +471,17 @@ nav.tabs a[aria-current=page]{color:#1B1A2E;background:var(--sun);border:2px sol
 }
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 
+/* ---------- reveal ---------- */
+.rvl{all:unset;cursor:pointer;display:block;position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);animation:rvlin .6s cubic-bezier(.2,1.4,.4,1)}
+.rvl img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(22px) saturate(1.2);transform:scale(1.15);transition:filter 1s ease,transform 1.1s cubic-bezier(.2,1.3,.3,1)}
+.rvl-tap{position:absolute;inset:0;display:grid;place-items:center;font-family:'Secular One',sans-serif;font-size:34px;color:#fff;text-shadow:0 3px 0 #1B1A2E;transition:opacity .4s;animation:pulse 1.4s ease-in-out infinite}
+.rvl.open{animation:rise .9s cubic-bezier(.2,1.3,.3,1) both}
+.rvl.open img{filter:none;transform:scale(1)}
+.rvl.open .rvl-tap{opacity:0;animation:none}
+@keyframes rvlin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes rise{0%{transform:translateY(40px) scale(.9)}60%{transform:translateY(-14px) scale(1.04)}100%{transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.burst.big{width:12px;height:16px}
 /* ---------- motion & delight ---------- */
 @keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 main>section.vin{animation:vin .38s cubic-bezier(.2,.8,.2,1)}
@@ -1812,7 +1823,9 @@ document.addEventListener('click',e=>{
   if(a==='lbs'){lbSave();return}
   if(a==='cvq'){const n=+el.dataset.v,r=+S.rate||108;$('#cv-lkr').value=n.toLocaleString('en-US');$('#cv-ils').value=(n/r).toFixed(0);return}
   if(a==='gpick'){gateStep(el.dataset.w);return}
-  if(a==='gyes'){me=el.dataset.w;LS.set('lk-me',me);LS.set('lk-gate','1');fillMe();$('#gate').hidden=true;const gv=el.dataset.guide?'guide':'today';location.hash=gv;show(gv);return}
+  if(a==='gyes'){me=el.dataset.w;LS.set('lk-me',me);fillMe();gateStep('reveal');return}
+  if(a==='greveal'){const c=el.closest('.rvl');if(!c||c.classList.contains('open'))return;c.classList.add('open');const r=c.getBoundingClientRect();bigBurst(r.left+r.width/2,r.top+r.height/2);buzz();setTimeout(()=>{const g=$('#genter');if(g)g.hidden=false},900);return}
+  if(a==='genter'){LS.set('lk-gate','1');$('#gate').hidden=true;location.hash='today';show('today');return}
   if(a==='gskip'){$('#gate').hidden=true;return}
   if(a==='askcode'){askCode();return}
   if(a==='backup'){(async()=>{el.disabled=true;const old=el.innerHTML;el.textContent='מכין…';try{let rows=[],from=0;for(;;){const {data,error}=await SBX.sb.from('docs').select('path,data,updated_at').range(from,from+999);if(error)throw error;rows=rows.concat(data);if(data.length<1000)break;from+=1000}
@@ -1912,6 +1925,7 @@ let lbx0=null;$('#lb').addEventListener('touchstart',e=>{lbx0=e.touches[0].clien
 function askCode(){$('#gate').hidden=false;gateStep('code')}
 async function tryCode(){const i=$('#codein');const c=(i.value||'').trim().toLowerCase();if(!c)return;const b=$('#codego');b.disabled=true;b.textContent='בודק…';const ok=await checkCode(c);if(ok){LS.set('lk-code',c);location.reload()}else{b.disabled=false;b.textContent='כניסה';$('#codeerr').hidden=false}}
 function gateStep(w){const g=$('#gate-in');
+  if(w==='reveal'){g.innerHTML=`<h1 class="hw">יש לנו הפתעה</h1><p style="font-size:19px;margin:4px 0 14px">לוחצים על התמונה כדי לגלות</p><button class="rvl" data-act="greveal" aria-label="לגלות את התמונה"><img src="hero.jpg" alt="לויזו וחורחה על צוק מעל הג׳ונגל, עם גלשנים"><span class="rvl-tap">לגלות</span></button><button id="genter" class="btn big-btn hot pressable" data-act="genter" hidden>יאללה, נכנסים</button>`;return}
   if(w==='code'){g.innerHTML=`<h1 class="hw">קוד הטיול</h1><p style="font-size:18px;margin:0 0 14px">כדי לערוך ולהעלות תמונות, מכניסים פעם אחת את הקוד. הטלפון יזכור אותו.</p><input id="codein" inputmode="text" autocomplete="off" autocapitalize="off" dir="ltr" style="font-size:24px;text-align:center;max-width:260px;width:100%" placeholder="הקוד" onkeydown="if(event.key==='Enter')tryCode()"><p id="codeerr" hidden style="color:#C0392B;font-weight:700;margin:8px 0 0">הקוד לא נכון, נסו שוב</p><button id="codego" class="btn big-btn hot pressable" onclick="tryCode()" style="margin-top:14px">כניסה</button><button class="btn sm" data-act="gskip" style="margin-top:14px">רק להסתכל בינתיים</button>`;setTimeout(()=>{const i=$('#codein');i&&i.focus()},50);return}
   if(!w){g.innerHTML=`<h1 class="hw">מי אתה?</h1><button class="btn big-btn hot pressable" data-act="gpick" data-w="a">אני ${esc(S.a)}</button><button class="btn big-btn sea pressable" data-act="gpick" data-w="b">אני ${esc(S.b)}</button>`}
   else g.innerHTML=`<h1 class="hw">${esc(nm(w))},</h1><h1 class="hw" style="animation-delay:.25s">אתה מוכן?</h1><button class="btn big-btn hot pressable" data-act="gyes" data-w="${w}">כן!</button><button class="btn sm" data-act="gpick" data-w="" style="margin-top:18px">אחורה</button>`}
@@ -1922,6 +1936,7 @@ addEventListener('resize',fitFoot);document.fonts&&document.fonts.ready.then(fit
 /* ---------- fx ---------- */
 
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function bigBurst(x,y){if(RM)return;const E=['#FF5A36','#FFD45C','#1FB5AD','#8EE0D8','#B18CF0','#7CCB6B','#fff'];for(let i=0;i<70;i++){const d=document.createElement('span');d.className='burst big';d.style.background=E[i%E.length];const a=Math.random()*Math.PI*2,r=120+Math.random()*260;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',(Math.sin(a)*r-120)+'px');d.style.setProperty('--r',(Math.random()*720-360)+'deg');d.style.animationDuration=(1+Math.random()*.8)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}}
 function burst(x,y){if(RM)return;const E=['#FF5A36','#FFD45C','#1FB5AD','#8EE0D8','#B18CF0'];for(let i=0;i<12;i++){const d=document.createElement('span');d.className='burst';d.style.background=E[i%E.length];const a=Math.random()*Math.PI*2,r=50+Math.random()*70;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',(Math.sin(a)*r-40)+'px');d.style.setProperty('--r',(Math.random()*360-180)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),950)}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('ck')&&t.checked){const r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);buzz()}},true);
