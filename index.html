@@ -1542,7 +1542,7 @@ async function initGlobe(){
   const host=$('#globe');if(!host)return;
   if(!window.d3||!window.topojson){host.hidden=true;return}
   if(!GLB||!host.querySelector('canvas')){
-    host.innerHTML=`<div class="row" style="margin-bottom:6px"><h3 class="grow" style="margin:0">✈️ המסע שלנו באוויר</h3><span class="chip" id="glst"></span></div><div class="gstage"><canvas id="glc"></canvas><div class="ghint">גוררים לסובב · לוחצים על מסלול</div></div><div id="gltl" class="gltl"></div><div id="glcard"></div>`;
+    host.innerHTML=`<div class="row" style="margin-bottom:6px"><h3 class="grow" style="margin:0">✈️ הטיסות שלנו</h3><span class="chip" id="glst"></span></div><div class="gstage"><canvas id="glc"></canvas><div class="ghint">גוררים לסובב · לוחצים על מסלול</div></div><div id="gltl" class="gltl"></div><div id="glcard"></div>`;
     let land=null;try{const tj=await (await fetch('lib/land.json')).json();land=topojson.feature(tj,tj.objects.land)}catch(e){}
     GLB={land,rot:[-60,-18,0],sel:null,t:0,last:performance.now(),drag:false,hold:0,raf:0};
     const cv=$('#glc');
